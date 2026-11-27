@@ -275,15 +275,29 @@
   ],
   "prompt": "5e97d4b8dfc3"
  },
+ "review": {
+  "state": "published",
+  "note": null,
+  "into": null,
+  "at": "2026-11-14",
+  "log": [
+   {
+    "date": "2026-11-14",
+    "state": "published"
+   }
+  ]
+ },
  "page": {
   "id": "BIF-04",
   "title": "Causal molecular network reconstruction",
   "definition": "A method reconstructs context-dependent networks of causal influence among cellular molecules from measurements and interventions. It distinguishes direct influences from paths through measured intermediates, retains unresolved alternatives, and transfers across gene regulation and protein signaling.",
   "goal": {
-   "need": "CausalBench evaluates networks using 325,484 cells from two cell lines and 1,005 cell-line-specific gene interventions. Its statistical metrics cannot distinguish direct effects from indirect paths. Reconstructing those routes would turn perturbation responses into mechanistic explanations, the capability DARPA prioritizes in its cancer-signaling programme.",
+   "need": "Choosing which cancer drugs to test together takes many experiments. One screen used 11,576 experiments to assess 910 combinations across 85 cancer cell lines. A perturbation can show that changing one molecule affects another while leaving the route between them unknown. Tracing that route can explain why blocking one pathway activates another and identify a second target to test. A combination that works in cells or mice still needs clinical testing to establish benefit in patients.",
    "need_refs": [
+    11,
     1,
-    2
+    9,
+    10
    ],
    "figures": {
     "caption": "Datasets evaluated in CausalBench, published on 11 March 2025",
@@ -317,20 +331,20 @@
      "checked": true
     },
     {
-     "body": "NIH Common Fund, Bridge2AI Cell Maps for AI programme",
-     "year": "2022",
-     "quote": "seeks to map the spatiotemporal architecture of human cells and use these maps toward the grand challenge of interpretable genotype-phenotype learning.",
-     "context": "The abstract for award OT2OD032742 describes integrating proteomic measurements, cellular imaging and genetic perturbations; the award began on 1 September 2022.",
-     "ref": 3,
-     "checked": true
-    },
-    {
      "body": "NICHD, Developmental Biology and Congenital Anomalies Branch",
      "year": "2024",
      "quote": "allowing causal relationships to be identified and predictively understood.",
      "context": "The Systems Developmental Biology programme links molecular and mechanistic descriptions into computational models. The page was reviewed on 30 April 2024.",
      "ref": 4,
      "checked": true
+    },
+    {
+     "body": "HPN-DREAM Consortium",
+     "year": "2016",
+     "quote": "the task was to infer causal signaling networks using protein time-course data.",
+     "context": "The experimental task covered 32 combinations of breast cancer cell line and stimulus, with a separate network for each combination.",
+     "ref": 7,
+     "checked": false
     }
    ]
   },
@@ -363,7 +377,7 @@
    {
     "id": "m1",
     "title": "A predicted molecular intervention–response pair satisfies the strong intervention effect criterion.",
-    "criterion": "A predicted intervention–response pair qualifies as a strong intervention effect when the intervened variable lies outside its range in all other experiments without intervention on it, and the response lies outside its range in all other experiments without intervention on the response. In the 5 July 2016 PNAS issue, ICP's four highest-ranked edges met this test in yeast: 6,170 measured genes, 160 observational samples and 1,479 single-gene-deletion experiments, assessed by fivefold intervention holdout. This validates a total effect.",
+    "criterion": "In a held-out intervention on X, the measured value of X must fall strictly outside the range of X in all other observational and interventional samples without an intervention on X. In that same experiment, the response Y must fall strictly outside the range of Y in all other samples without an intervention on Y. Both conditions must hold for the predicted pair to qualify as a strong total intervention effect.",
     "set_by": "Meinshausen and colleagues, published strong intervention effect validation protocol; demonstrated for yeast gene regulation.",
     "set_by_kind": "protocol",
     "threshold_quote": "the response variable Y has a value below or above the range of values of Y in all other interventional/observational data",
@@ -377,8 +391,8 @@
    },
    {
     "id": "m2",
-    "title": "An inferred cellular network's intervention-prediction AUROC is significant at FDR < 0.05.",
-    "criterion": "Compare a network's predicted downstream nodes with held-out intervention data. Its area under the receiver operating characteristic curve (AUROC) must exceed the random-network null at Benjamini–Hochberg FDR < 0.05, correcting across teams within each context. The 22 February 2016 report assessed 74 teams in 32 breast-cancer-cell-line/stimulus contexts using withheld mTOR inhibition; a mean 11.8 teams per context met this test. It validates downstream influence rather than each direct edge.",
+    "title": "A network predicts downstream responses to mTOR inhibition with AUROC significant at FDR < 0.05.",
+    "criterion": "In one cell-line and stimulus context, use the held-out mTOR inhibition data. A phosphoprotein counts as responsive if its challenge-adjusted q < 0.05 and its absolute mean log-abundance difference from vehicle control exceeds the pooled replicate standard deviation. Vary the network's edge-score cutoff to rank nodes reachable from mTOR and score them against those responses by area under the receiver operating characteristic curve (AUROC). Compare the AUROC with a Gaussian fit to scores from 100,000 networks with independent uniform random edge scores. Require a Benjamini–Hochberg adjusted P value < 0.05 across teams within that context.",
     "set_by": "HPN-DREAM Consortium, network inference challenge statistical evaluation; published for protein signaling.",
     "set_by_kind": "protocol",
     "threshold_quote": "a statistically significant (FDR < 0.05) AUROC score",
@@ -393,7 +407,7 @@
    {
     "id": "m3",
     "title": "A cellular network explains an intervention through a pathway that meets MITRE's plausibility criteria.",
-    "criterion": "A model explains an intervention's measured response, fully connects the perturbation to the measured molecule, gives an information source for every interaction, respects biological constraints and cell-line context, and uses the same network for other explanations in that cell line. MITRE's 2018 report found that the two leading systems explained 19/20 and 17/20 selected drug–phosphoprotein observations under these criteria. These are plausibility judgments, not prospective confirmation of the routes.",
+    "criterion": "Simulation or reasoning over the model must agree with the experimental observation. The explanatory pathway must connect the drug perturbation to the measured phosphoprotein. Each interaction must be biologically possible and have an identified source. For a machine-read interaction, at least one supplied sentence must support it. The explanation must respect the cell-line context, and all explanations for that cell line must use the same model network.",
     "set_by": "MITRE, Phase III evaluation protocol for DARPA Big Mechanism; published for cancer protein signaling.",
     "set_by_kind": "protocol",
     "threshold_quote": "The explanatory pathway(s) had to fully connect the experimental perturbation to the experimentally measured phosphoprotein.",
@@ -408,7 +422,7 @@
    {
     "id": "m4",
     "title": "Interventions distinguish an inferred cellular network's direct influences and mediated routes.",
-    "criterion": "In one declared cellular context, interventions distinguish a reconstructed network's claimed direct influences and mediated routes from competing explanations; indistinguishable structures remain unresolved. Directness is relative to measured variables. Transfer and independent replication remain for completion. RENGE's 28 December 2023 study used a 103-gene network with 23 knockout targets and reported mean held-out expression-change correlation of approximately 0.3; that result does not itself establish this structural test.",
+    "criterion": "In one declared cellular context, intervention data must distinguish each claimed direct influence or mediated route from competing explanations. A direct influence is direct relative to the measured variables. Where the observations are compatible both with a direct influence and with a route through a measured intermediary, report both possibilities as unresolved.",
     "set_by": "Technology Atlas fallback: no prospective acceptance criterion for direct and mediated network reconstruction was found in ICP, HPN-DREAM, RENGE, CausalBench or DARPA evaluations.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
@@ -419,6 +433,21 @@
      8,
      1,
      5
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m5",
+    "title": "More than 40% of predicted directed interactions are correct in the five-gene IRMA yeast circuit.",
+    "criterion": "Infer directed interactions from an IRMA perturbation dataset and compare them with the original five-gene circuit diagram. Score each predicted connection by its endpoints and direction, irrespective of activation or inhibition. The fraction of predicted connections that are correct must exceed 0.40, the expected fraction for randomly assigned directed connections in this circuit. Report sensitivity, the fraction of true connections recovered, alongside this score.",
+    "set_by": "Cantone and colleagues, IRMA benchmark for directed network reconstruction in yeast",
+    "set_by_kind": "protocol",
+    "threshold_quote": "PPV = 0.40 (40%), so any value higher than 0.4 will be significant.",
+    "threshold_ref": 12,
+    "refs": [
+     12
     ],
     "status": "active",
     "replaced_by": [],
@@ -570,43 +599,142 @@
     "issue": "1",
     "pages": null,
     "citation_source": "crossref"
+   },
+   {
+    "id": 11,
+    "kind": "journal",
+    "url": "https://repo.lib.semmelweis.hu/bitstream/handle/123456789/8007/s41467-019-09799-2.pdf?sequence=1",
+    "doi": "10.1038/s41467-019-09799-2",
+    "title": "Community assessment to advance computational prediction of cancer drug combinations in a pharmacogenomic screen",
+    "authors": "Menden MP, Wang D, Mason MJ, Szalai B, Bulusu KC, Guan Y, et al.",
+    "container": "Nat Commun",
+    "year": "2019",
+    "volume": "10",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://www.academia.edu/102780075/A_Yeast_Synthetic_Network_for_In_Vivo_Assessment_of_Reverse_Engineering_and_Modeling_Approaches",
+    "doi": "10.1016/j.cell.2009.01.055",
+    "title": "A Yeast Synthetic Network for In Vivo Assessment of Reverse-Engineering and Modeling Approaches",
+    "authors": "Cantone I, Marucci L, Iorio F, Ricci MA, Belcastro V, Bansal M, et al.",
+    "container": "Cell",
+    "year": "2009",
+    "volume": "137",
+    "issue": "1",
+    "pages": "172-181",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 13,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7359369/",
+    "doi": "10.1038/s41467-020-17217-1",
+    "title": "Gene regulatory network inference from sparsely sampled noisy data",
+    "authors": "Aalto A, Viitasaari L, Ilmonen P, Mombaerts L, Gonçalves J",
+    "container": "Nat Commun",
+    "year": "2020",
+    "volume": "11",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0090781&type=printable",
+    "doi": "10.1371/journal.pone.0090781",
+    "title": "CaSPIAN: A Causal Compressive Sensing Algorithm for Discovering Directed Interactions in Gene Networks",
+    "authors": "Emad A, Milenkovic O",
+    "container": "PLoS ONE",
+    "year": "2014",
+    "volume": "9",
+    "issue": "3",
+    "pages": "e90781",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 15,
+    "kind": "journal",
+    "url": "https://link.springer.com/article/10.15252/msb.20177651",
+    "doi": null,
+    "title": "From word models to executable models of signaling networks using automated assembly",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "journal",
+    "url": "https://web.stanford.edu/group/pritchardlab/publications/pdfs/Weinstock24.pdf",
+    "doi": null,
+    "title": "Gene regulatory network inference from CRISPR perturbations in primary CD4+ T cells elucidates the genomic basis of immune disease",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1175993/",
+    "doi": "10.1186/gb-2005-6-7-r62",
+    "title": "Validation and refinement of gene-regulatory pathways on a network of physical interactions",
+    "authors": "Yeang CH, Mak HC, McCuine S, Workman C, Jaakkola T, Ideker T",
+    "container": "Genome Biol",
+    "year": "2005",
+    "volume": "6",
+    "issue": "7",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 18,
+    "kind": "journal",
+    "url": "https://edoc.hu-berlin.de/server/api/core/bitstreams/8c605a37-af21-4abe-b74e-ed57a8947a02/content",
+    "doi": "10.1093/bioinformatics/btz326",
+    "title": "Robust network inference using response logic",
+    "authors": "Gross T, Wongchenko MJ, Yan Y, Blüthgen N",
+    "container": "Bioinformatics",
+    "year": "2019",
+    "volume": "35",
+    "issue": "14",
+    "pages": "i634-i642",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 19,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7319280/",
+    "doi": "10.1371/journal.pcbi.1007901",
+    "title": "A systematic approach to decipher crosstalk in the p53 signaling pathway using single cell dynamics",
+    "authors": "Konrath F, Mittermeier A, Cristiano E, Wolf J, Loewer A",
+    "container": "PLoS Comput Biol",
+    "year": "2020",
+    "volume": "16",
+    "issue": "6",
+    "pages": "e1007901",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m5",
    "m1",
    "m2",
    "m3",
    "m4"
   ],
   "results": [
-   {
-    "milestone": "m1",
-    "case": "Gene regulation",
-    "verdict": "partial",
-    "finding": "Mean Difference’s top 1,000 K562 predictions had mean Wasserstein distance 0.590 across a dataset of 162,751 cells.",
-    "detail": "The score measures intervention-associated distribution shifts across predicted interactions. It does not establish that any individual pair meets the specified outside-range criterion.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m4",
-    "case": "Gene regulation",
-    "verdict": "partial",
-    "finding": "Guanlab’s top 5,000 predictions achieved biological-evaluation F1 of 0.223 on the 162,751-cell K562 dataset.",
-    "detail": "The benchmark compares predicted edges with biological databases filtered using differential expression. It does not use interventions to distinguish direct influences from mediated routes or competing structures.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
    {
     "milestone": "m4",
     "case": "Gene regulation",
@@ -624,238 +752,714 @@
    {
     "milestone": "m1",
     "case": "Gene regulation",
-    "verdict": "met",
-    "finding": "In yeast, ICP's four highest-ranked intervention–response pairs met the strong intervention effect criterion.",
-    "detail": "The study measured 6,170 genes across 160 observational samples and 1,479 single-gene deletions, using fivefold intervention holdout. The test validates a total effect.",
-    "quote": "With ICP (allowing for hidden variables or not), the first four top edges correspond to an SIE.",
+    "verdict": "partial",
+    "finding": "For 102 genes after held-out NANOG knockout in human iPSCs, predicted and measured day-5 expression changes had a Pearson correlation of 0.70.",
+    "detail": "The criterion requires comparing measured NANOG and each candidate response with their respective ranges across all samples without intervention on that variable.",
+    "quote": "KO data was able to accurately predict (correlation = 0.70,\np\n-value < 10\n−15\n) changes in the expression of the other 102 genes in the network on day 5 after\nNANOG\nKO (Supplementary Fig.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Gene regulation",
     "verdict": "partial",
-    "finding": "In yeast, 4 of ICP's top 20 gene pairs had an indicated interaction in genome-database scores.",
-    "detail": "The database scores provide indirect evidence for direct effects. The paper cautions that interaction direction may differ from causal direction, and the held-out strong intervention effects measure total effects rather than distinguishing direct from mediated routes.",
+    "finding": "In the human iPSC RENGE network, 43% of the 237 highest-confidence predictions matched direct edges in the ChIP-seq reference.",
+    "detail": "The reference represents transcription-factor binding, which alone cannot establish functional regulation or determine which route carried a knockout effect.",
+    "quote": "RENGE had the highest percentage (43%) of direct regulation and the lowest (23%) of no path regulation",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Gene regulation",
+    "verdict": "met",
+    "finding": "In budding yeast, 7 of the 20 highest-ranked ICP pairs met the strong intervention effect criterion in held-out deletion data.",
+    "detail": null,
+    "quote": "Out of the top 20 pairs from the ICP method, 7 show an SIE (measuring a total effect)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Gene regulation",
+    "verdict": "partial",
+    "finding": "In budding yeast, 4 of ICP’s 20 highest-ranked gene pairs had database interaction support.",
+    "detail": "Database interaction direction may differ from the direction of influence on gene expression. The highest-ranked pair passed the total-effect test, which leaves its route unresolved.",
     "quote": "Four pairs correspond to an indication of an interaction based on the scores A–F derived from the\nyeastgenome.org\ndatabase.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Protein signaling",
     "verdict": "partial",
-    "finding": "In flow-cytometry data measuring 11 biochemical agents, 12 of 15 ICP-inferred edges had been previously reported.",
-    "detail": "The network was compared with literature rather than validated with held-out interventions. The result does not establish that direct influences were distinguished from mediated routes or competing structures.",
+    "finding": "In flow cytometry across eight environments, 12 of the 15 inferred signaling links had been reported previously.",
+    "detail": "The three additional links imply possible feedback. The paper reports uncertainty about the feedback structure and uses no held-out interventions in this application.",
     "quote": "Of the 15 edges found by invariant prediction (with or without hidden variables), 12 have been previously reported in the literature.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m2",
-    "case": "Protein signaling",
-    "verdict": "met",
-    "finding": "Protein signaling networks: 74 teams across 32 contexts; mean 11.8 teams per context achieved significant intervention-prediction AUROC.",
-    "detail": "Held-out mTOR inhibition supplied the intervention data. Multiple-testing correction was performed across teams within each context. The assessment measures downstream influence, not the validity of each direct edge.",
-    "quote": "a mean of 11.8 teams (s.d. = 7.3;\nSupplementary Fig. 7\nincludes a full set of counts by context) achieved statistically significant AUROC scores (FDR < 0.05; multiple testing correction performed within each context with respect to the number of teams; Online\nMethods\n).",
-    "checked": true,
+    "milestone": "m1",
+    "case": "Gene regulation",
+    "verdict": "partial",
+    "finding": "In RPE1 (162,733 cells, 20% held out), the top 1,000 Mean Difference gene pairs had a mean Wasserstein distance of 0.712.",
+    "detail": "The split held out cells within intervention targets, so an intervention target could appear in both training and evaluation. The reported score averages across pairs.",
+    "quote": null,
+    "checked": null,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": "Protein signaling",
-    "verdict": "met",
-    "finding": "A leading system provided plausible explanations for 19 of 20 drug–phosphoprotein observations.",
-    "detail": "MITRE evaluated explanations for selected observations in a melanoma cell line. The judgments establish plausibility under its criteria, not prospective confirmation of the pathways.",
-    "quote": "The\ttop\ttwo\tsystems\tindividually\tgenerated\tnineteen\tand\t\nseventeen\tplausible\texplanations\t(Appendix\tA\tFigure\t8).",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Gene regulation",
     "verdict": "partial",
-    "finding": "In HEK293 cells, 2 synthetic 3-node gene networks showed topology-dependent responses to siRNA perturbations.",
-    "detail": "Differential perturbations produced distinct patterns for feed-forward and cascade motifs, but the study used known benchmark topologies and did not demonstrate that indistinguishable structures remain unresolved. Population-level analysis also inferred a spurious inhibitory X-to-Z link in the cascade.",
-    "quote": "The reconstruction results reproduced the benchmark network\ntopologies.",
+    "finding": "In a six-gene RPE1 subnetwork, Mean Difference predicted RUVBL1 links that the authors flagged as potentially mediated.",
+    "detail": null,
+    "quote": "that are more uncertain, and that are more likely indirect rather than direct.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "Held-out mTOR inhibition across 32 contexts: the top-ranked submission predicted phosphoproteins with larger measured responses less accurately.",
+    "detail": "Effect size in Supplementary Figure 10 was based on inhibitor–vehicle differences pooled across time points and stimuli within a cell line. The three plotted examples show serum stimulation only.",
+    "quote": "The strong positive correlation indicates that phosphoproteins showing little or no change under mTORi were predicted relatively well but phosphoproteins that showed large changes under mTORi were predicted badly.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Protein signaling",
+    "verdict": "met",
+    "finding": "Among 32 HPN-DREAM contexts evaluated by 74 teams, 30 had at least one significant held-out mTOR-response AUROC.",
+    "detail": "BT549 with NRG1 and BT20 with insulin were the two contexts without a significant submission. The challenge used a peak-detection heuristic when computing the phosphoprotein response q-values.",
+    "quote": "There were two contexts (BT549, NRG1 and BT20, insulin) for which no team achieved a statistically significant (FDR < 0.05) AUROC score",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "The top SkMel-133 model submission provided supported explanations for 5 of 5 selected mTOR-inhibition responses.",
+    "detail": "Table 7 identifies observations 14–18 as mTOR inhibitor responses. Figure 7 marks all five as supported for submission 2.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Protein signaling",
+    "verdict": "met",
+    "finding": "The top Big Mechanism system provided MITRE-rated plausible explanations for 19 of 20 SkMel-133 drug-response observations.",
+    "detail": null,
+    "quote": "The\ttop\ttwo\tsystems\tindividually\tgenerated\tnineteen\tand\t\nseventeen\tplausible\texplanations\t(Appendix\tA\tFigure\t8).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Protein signaling",
     "verdict": "partial",
-    "finding": "In 2 colorectal cancer cell lines, MEK inhibition increased stimulated AKT phosphorylation 2–3-fold.",
-    "detail": "Follow-up perturbations support EGFR-mediated ERK–AKT cross talk over shared-receptor-adaptor explanations. The study does not establish direct versus mediated influences across the reconstructed network or retain indistinguishable structures; EGFR itself was not among the measured signaling proteins.",
-    "quote": "In line with the cross talk hypothesis, we found that AKT phosphorylation was significantly increased (\nP\n<0.05) by a factor of 2–3 when cells were pre-treated with the MEK inhibitor, confirming that the cross talk operates irrespective of mutations in\nBRAF\nor RAS.",
+    "finding": "For one S6 phosphorylation response pattern across five melanoma cell lines, teams proposed two competing kinase routes.",
+    "detail": "Teams used expression or other cell-line information to favor a route. MITRE presented the competing explanations as hypotheses for laboratory testing.",
+    "quote": "For\tFinding\t#1,\tcollectively\tteams\tproposed\ttwo\tpossible\tmechanisms\tfor\tthe\tchange\tin\t\nphosphorylation\t–\tone\tgoing\tthrough\tP90\tS6\tKinase,\tand\tthe\tother\tgoing\tthrough\tP70\tS6\t\nkinase.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Gene regulation",
+    "verdict": "partial",
+    "finding": "Across two three-node HEK293 circuits, the inferred direct X→Z coefficient in the feed-forward circuit fell by 1.24 from low to high perturbation.",
+    "detail": "Table S1 reports the coefficient difference. Ligand controls validated the engineered routes. The cascade still yielded an apparent inhibitory X→Z coefficient, which the authors tentatively attributed to retroactivity.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "In 2 colorectal cancer cell lines, phospho-AKT fell as predicted in 8 of 10 held-out combination-by-cell-line tests.",
+    "detail": "The count follows from five combinations in each line and two exceptions in HT29. The paper does not give the required range comparisons for the inhibited target and phospho-AKT.",
+    "quote": "Measurement of phospho-AKT confirmed the predictions, except for combinations of MEK/RAF inhibitors and PI3K inhibitors in HT29 cells",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "In 2 colorectal cancer cell lines, phospho-AKT rose 2–3-fold after MEK inhibitor pretreatment with EGFR stimulation.",
+    "detail": "The starting network was literature-derived and the discussion cites several possible feedback mechanisms. The supplied text does not document interaction-by-interaction provenance for the full explanation.",
+    "quote": "Consequently, when inhibiting MAPK, AKT activity is increased in an EGFR-dependent manner.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "ERK-to-EGFR feedback was inferred in 5 modeled colorectal cancer cell lines and detected within 15 minutes in HCT116.",
+    "detail": "HGF and IGF showed no significant potentiation from MEK inhibition, and FGF showed at most a weak effect. EGFR phosphorylation was not among the eight measured signals, and the paper discusses multiple possible feedback mechanisms.",
+    "quote": "Despite the diversity of mutations in the EGFR signaling network, we found a conserved strong feedback from ERK to EGFR in all five cell lines.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Gene regulation",
+    "verdict": "met",
+    "finding": "BINGO achieved 83.3% directed-link precision in the five-gene IRMA yeast circuit using two averaged perturbation time series.",
+    "detail": "The six-link prediction was obtained at posterior probability thresholds between 0.25 and 0.45. Both percentages are calculated from the reported counts.",
+    "quote": "The best predicted network by BINGO using the averaged data has five out of eight links correct, and one false positive.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Gene regulation",
+    "verdict": "met",
+    "finding": "CaSPIAN achieved 0.83 directed-edge precision on the five-gene IRMA yeast circuit using five switch-on experiments.",
+    "detail": "The reported run combined the five expression profiles and used D=3 and k=3.",
+    "quote": "As can be seen in Figure 1, CaSPIAN with\nD~2 and k~3 matches the performance of TSNI, while it\noutperforms TSNI with D~3 and k~3 (P~0:83, S~0:625,\nF ~0:71).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "Across 3 INDRA melanoma models, MEMI1.2 reproduced pERK rebound after vemurafenib to ~30% of its simulated maximum.",
+    "detail": "The authors set kinetic rates manually and report no formal model calibration or verification. The 30% value is a simulation result.",
+    "quote": "Following a period of pERK suppression, rebound in pERK levels to ~30% of their maximum is observed",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Gene regulation",
+    "verdict": "partial",
+    "finding": "In primary human CD4+ T cells from 3 donors, fitted direct effects among 84 perturbed genes explained approximately 99% of the variation in total effects.",
+    "detail": "The 99% is a model-based summary across gene pairs. The direct-effect analysis was restricted to perturbed genes, so routes through other measured transcripts could contribute to inferred direct effects.",
+    "quote": "Vdnardqudcsg‘ssgdatkjneu‘qh‘shnmhm\nsns‘kdeedbsr’Q1<88#(hrdwok‘hmdcaxchqdbsdeedbsr’EhftqdR5(",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Gene regulation",
+    "verdict": "partial",
+    "finding": "In budding yeast, four follow-up single-gene knockouts supported two of three candidate SWI4 regulatory cascades.",
+    "detail": "Separate single-gene deletions showed that the candidate intermediates affected downstream expression. They did not establish whether the upstream effect depended on those intermediates.",
+    "quote": "The new data support two out of three novel regulatory pathways predicted to mediate expression changes downstream of the yeast transcriptional regulator\nSWI4\n.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "Parental SW-48 cells (10 phosphoprotein readouts) yielded 4 compatible networks spanning direct and SHC-mediated EGFR-to-AKT routes.",
+    "detail": "The replicate count is unspecified in the supplied text. A separate parental-cell analysis using generic signaling constraints yielded 666 compatible networks.",
+    "quote": "In the\ncase of the parental cell line, the four conforming networks consist\nof the combined options of whether or not SHC feeds back to EGFR\nand whether EGFR signals directly to AKT or via SHC.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Protein signaling",
+    "verdict": "partial",
+    "finding": "In hundreds of irradiated A549 cells, IKK2 inhibition and follow-up measurements left 2 candidate mechanisms for altered p53 dynamics.",
+    "detail": "Both mechanisms predict reduced p53 activation. One predicts increased basal Mdm2 degradation and increased Mdm2-mediated degradation of inactive p53. The other predicts decreased ATM-mediated Mdm2 degradation and decreased Mdm2-mediated degradation of active p53. The supplied text gives no exact cell count.",
+    "quote": "With our approach, we predicted two possible mechanisms how the p53 network is modulated by the applied pharmacological perturbations.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://www.nature.com/articles/s42003-025-07764-y.pdf",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42003-025-07764-y.pdf",
     "milestone": "m1",
-    "hash": "707073714ee9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42003-025-07764-y.pdf",
     "milestone": "m2",
-    "hash": "df3b239eb3c1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42003-025-07764-y.pdf",
     "milestone": "m3",
-    "hash": "5bd965eeb333",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42003-025-07764-y.pdf",
     "milestone": "m4",
-    "hash": "bdeea224b37a",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42003-025-07764-y.pdf",
     "milestone": "completion",
     "hash": "e980e9785dac",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10754834/",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10754834/",
     "milestone": "m1",
-    "hash": "707073714ee9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10754834/",
     "milestone": "m2",
-    "hash": "df3b239eb3c1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10754834/",
     "milestone": "m3",
-    "hash": "5bd965eeb333",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10754834/",
     "milestone": "m4",
-    "hash": "bdeea224b37a",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10754834/",
     "milestone": "completion",
     "hash": "e980e9785dac",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941490/",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941490/",
     "milestone": "m1",
-    "hash": "707073714ee9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941490/",
     "milestone": "m2",
-    "hash": "df3b239eb3c1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941490/",
     "milestone": "m3",
-    "hash": "5bd965eeb333",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941490/",
     "milestone": "m4",
-    "hash": "bdeea224b37a",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941490/",
     "milestone": "completion",
     "hash": "e980e9785dac",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897147/",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897147/",
+    "milestone": "m1",
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897147/",
+    "milestone": "m2",
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897147/",
+    "milestone": "m3",
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897147/",
+    "milestone": "m4",
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11897147/",
+    "milestone": "completion",
+    "hash": "e980e9785dac",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854847/",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854847/",
+    "milestone": "m1",
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854847/",
     "milestone": "m2",
-    "hash": "df3b239eb3c1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854847/",
+    "milestone": "m3",
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854847/",
+    "milestone": "m4",
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4854847/",
+    "milestone": "completion",
+    "hash": "e980e9785dac",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2211.03943",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2211.03943",
+    "milestone": "m1",
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2211.03943",
+    "milestone": "m2",
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2211.03943",
     "milestone": "m3",
-    "hash": "5bd965eeb333",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2211.03943",
+    "milestone": "m4",
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2211.03943",
+    "milestone": "completion",
+    "hash": "e980e9785dac",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sontaglab.org/FTPDIR/kang_moore_li_sontag_bleris2015.pdf",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sontaglab.org/FTPDIR/kang_moore_li_sontag_bleris2015.pdf",
+    "milestone": "m1",
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sontaglab.org/FTPDIR/kang_moore_li_sontag_bleris2015.pdf",
+    "milestone": "m2",
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sontaglab.org/FTPDIR/kang_moore_li_sontag_bleris2015.pdf",
+    "milestone": "m3",
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://sontaglab.org/FTPDIR/kang_moore_li_sontag_bleris2015.pdf",
     "milestone": "m4",
-    "hash": "bdeea224b37a",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sontaglab.org/FTPDIR/kang_moore_li_sontag_bleris2015.pdf",
+    "milestone": "completion",
+    "hash": "e980e9785dac",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964313/",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964313/",
+    "milestone": "m1",
+    "hash": "8cc28c50c907",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964313/",
+    "milestone": "m2",
+    "hash": "edfe1a3adcaa",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964313/",
+    "milestone": "m3",
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964313/",
     "milestone": "m4",
-    "hash": "bdeea224b37a",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964313/",
+    "milestone": "completion",
+    "hash": "e980e9785dac",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7359369/",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0090781&type=printable",
+    "milestone": "m5",
+    "hash": "c6f870699454",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://link.springer.com/article/10.15252/msb.20177651",
+    "milestone": "m3",
+    "hash": "a3945a57031c",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://web.stanford.edu/group/pritchardlab/publications/pdfs/Weinstock24.pdf",
+    "milestone": "m4",
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1175993/",
+    "milestone": "m4",
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://edoc.hu-berlin.de/server/api/core/bitstreams/8c605a37-af21-4abe-b74e-ed57a8947a02/content",
+    "milestone": "m4",
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7319280/",
+    "milestone": "m4",
+    "hash": "d9285be622bc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -897,20 +1501,93 @@
     "date": "2026-11-14",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 8 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"Choosing which cancer drugs to test together takes many experiments. One screen used 11,576 experiments to assess 910 combinations across 85 cancer cell lines. A perturbation can show that changing one molecule affects another while leaving the route between them unknown. Tracing that route can explain why blocking one pathway activates another and identify a second target to test. A combination that works in cells or mice still needs clinical testing to establish benefit in patients.\". Reason: The current rationale gives the size of a benchmark but omits the experimental burden of choosing drug combinations and the decision a causal explanation could inform."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by HPN-DREAM Consortium, 2016: \"the task was to infer causal signaling networks using protein time-course data.\". Reason: HPN-DREAM explicitly set causal signaling network reconstruction as a challenge task across defined cell-line and stimulus contexts."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"More than 40% of predicted directed interactions are correct in the five-gene IRMA yeast circuit.\". Reason: The existing milestones omit a laboratory benchmark in which the directed interactions can be checked against the known wiring of a living circuit."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"In a held-out intervention on X, the measured value of X must fall strictly outside the range of X in all other observational and interventional samples without an intervention on X. In that same experiment, the response Y must fall strictly outside the range of Y in all other samples without an intervention on Y. Both conditions must hold for the predicted pair to qualify as a strong total intervention effect.\". Reason: The current criterion mixes the yeast result into the test and leaves the held-out status of the intervention inside that result."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: title = \"A network predicts downstream responses to mTOR inhibition with AUROC significant at FDR < 0.05.\"; criterion = \"In one cell-line and stimulus context, use the held-out mTOR inhibition data. A phosphoprotein counts as responsive if its challenge-adjusted q < 0.05 and its absolute mean log-abundance difference from vehicle control exceeds the pooled replicate standard deviation. Vary the network's edge-score cutoff to rank nodes reachable from mTOR and score them against those responses by area under the receiver operating characteristic curve (AUROC). Compare the AUROC with a Gaussian fit to scores from 100,000 networks with independent uniform random edge scores. Require a Benjamini\\u2013Hochberg adjusted P value < 0.05 across teams within that context.\"; threshold_quote = \"a statistically significant (FDR < 0.05) AUROC score\"; threshold_ref = 7. Reason: The current test reports team performance without specifying how the challenge identified downstream responses or calibrated the network score."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"Simulation or reasoning over the model must agree with the experimental observation. The explanatory pathway must connect the drug perturbation to the measured phosphoprotein. Each interaction must be biologically possible and have an identified source. For a machine-read interaction, at least one supplied sentence must support it. The explanation must respect the cell-line context, and all explanations for that cell line must use the same model network.\". Reason: The current criterion includes team scores and omits MITRE's requirement that a supplied sentence support each interaction attributed to machine reading."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: criterion = \"In one declared cellular context, intervention data must distinguish each claimed direct influence or mediated route from competing explanations. A direct influence is direct relative to the measured variables. Where the observations are compatible both with a direct influence and with a route through a measured intermediary, report both possibilities as unresolved.\". Reason: The RENGE expression-prediction result belongs with the evidence and obscures what an intervention must resolve for this structural milestone."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove statement 1. Reason: The CM4AI award names cell mapping and interpretable genotype–phenotype prediction as its goals, which is insufficient support for attributing causal network reconstruction to that programme."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 8 of 8 proposed operations from BIF-04-revise-20261127T132440426916Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m5, m1, m2, m3, m4."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 1 found, 1 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 8 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 7 candidates returned, 0 dropped as sources already used, 7 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 of 7 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: none. Replaced 11 earlier rows. Added 25 results: 18 from sources already used, 7 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 5 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 21 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-14"
- },
- "review": {
-  "state": "published",
-  "note": null,
-  "into": null,
-  "at": "2026-11-14",
-  "log": [
-   {
-    "date": "2026-11-14",
-    "state": "published"
-   }
-  ]
+  "results_run": "2026-11-27"
  }
 }
