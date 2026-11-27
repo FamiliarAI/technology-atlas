@@ -243,14 +243,30 @@
   ],
   "prompt": "5e97d4b8dfc3"
  },
+ "review": {
+  "state": "published",
+  "note": null,
+  "into": null,
+  "at": "2026-11-15",
+  "log": [
+   {
+    "date": "2026-11-15",
+    "state": "published"
+   }
+  ]
+ },
  "page": {
   "id": "FIN-07",
   "title": "Privacy-preserving offline central bank digital currency",
-  "definition": "Retail central bank digital currency, money issued by a central bank for public payments, lets disconnected users pay and re-spend receipts without later network approval. It restricts routine disclosure of payment details to payer and payee, enforces payment integrity and legal controls, and recovers interrupted transfers.",
+  "definition": "Retail central bank digital currency is digital money issued by a central bank for public use. In this design, two disconnected wallets settle a payment, and the recipient can spend the proceeds before either wallet reconnects. Personal payment details stay between payer and payee in ordinary use. Checks against money laundering apply when users load or withdraw funds. The wallets enforce spending controls and can complete an interrupted transfer if the link between them is immediately restored.",
   "goal": {
-   "need": "BIS surveyed 55 central banks representing 71% of the global population. Respondents favoured offline payments and restoration of offline holdings. Offline settlement allows payments during network outages.",
+   "need": "The April 2025 blackout cut Spaniards’ in-person card spending in mainland Spain by an estimated 42% that day. A shop can accept some card payments during a network outage, but it must wait for settlement before it can spend the proceeds. With working devices and funds loaded in advance, customers could pay and shopkeepers could use their takings to pay someone else while the network is down. Purchase details could stay between buyer and seller. The same option would serve communities with unreliable coverage.",
    "need_refs": [
-    1
+    14,
+    4,
+    5,
+    2,
+    15
    ],
    "figures": {
     "caption": "BIS central-bank survey, published on 11 May 2023",
@@ -293,10 +309,18 @@
      "checked": true
     },
     {
+     "body": "European Central Bank",
+     "year": "2020",
+     "quote": "the possibility of offline private payments would be an attractive feature that the Eurosystem could provide",
+     "context": "Report on a digital euro, section 5.1. The design option depends on the legal classification of the digital euro and the applicable financial-crime obligations.",
+     "ref": 16,
+     "checked": true
+    },
+    {
      "body": "Bank of England",
      "year": "2025",
-     "quote": "Clear rules would be required for what happens if a device is lost or stolen",
-     "context": "The exploratory note identifies liability and consumer protection conditions for use at scale; it says a UK case for device offline payments has not been established.",
+     "quote": "In the UK, a clear case for device offline payments has not yet been established.",
+     "context": "Design note – Offline payments. The Bank identified uncertain benefits, implementation costs and additional risks, and proposed keeping the option open for the future.",
      "ref": 4,
      "checked": true
     }
@@ -304,19 +328,18 @@
   },
   "completion": {
    "title": "A retail CBDC is issued with private offline re-spending and recovery of interrupted transfers.",
-   "criterion": "A central bank issues a retail CBDC for ordinary use beyond a restricted pilot. Both disconnected users can settle payments and re-spend receipts without routinely disclosing payment details beyond payer and payee; funding and defunding remain subject to legal checks. Under its published secure-device assumptions, the same system rejects replay and redirected payment instructions, enforces the issuer's offline risk limits, and restores interrupted transfers when the wallet connection is immediately restored. Applicable law specifies access to identity and payment data.",
-   "set_by": "Technology Atlas synthesis; the cited programmes do not publish a combined acceptance test.",
+   "criterion": "A central bank issues a retail CBDC for ordinary public use. With both wallets disconnected from the CBDC network, a payment settles and the recipient can spend the proceeds offline. Personal payment details are routinely known only to payer and payee. Legal checks apply to funding and withdrawals, and applicable law governs access to identity and payment data. Under its published device-security assumptions, the same system rejects replay, a second spend of the same value and redirection to another wallet. It enforces applicable offline limits and completes an interrupted transfer if the two wallets immediately re-establish their link.",
+   "set_by": "Technology Atlas synthesis. No cited authority defines the combined test.",
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "Searched BIS Polaris/Aurum, ECB design and pilot documents, Bank of England offline reports, EU digital-euro proposals and BSI TR-03179. No combined acceptance test or common numerical scale/failure limits was found in accessible documents. The Council's draft Article 23 requires offline availability “as of the first issuance of the digital euro.” This Atlas test uses public issuance and Polaris's interrupted-transfer recovery condition.",
+   "basis": "The Council’s 2025 negotiating mandate links offline availability to first issuance in Article 23 and settlement to both devices’ records in Article 30. Polaris specifies the integrity checks and the condition for completing an interrupted transfer. The ECB describes privacy and funding checks. Public issuance and all these functions in one system form the Atlas threshold. Finland’s publicly available Avant card had offline card-to-card transfers disabled.",
    "refs": [
     1,
     2,
-    3,
-    4,
     5,
-    6
+    6,
+    17
    ],
    "threshold_checked": null
   },
@@ -327,13 +350,13 @@
    {
     "id": "m1",
     "title": "A digital-cash prototype validates payments without revealing their private inputs.",
-    "criterion": "A prototype validates payments with zero-knowledge proofs, which establish validity without revealing private inputs, and restricts identity and transaction data by actor. Aurum Phase 2 reports this implemented design on 13 October 2026. Its privacy evaluation is a team self-assessment against linking and profiling risks. On an NVIDIA Tesla T4, proof generation took 0.4 seconds for 1 input coin and 1.76 seconds for 20 input coins. These are component timings in an exploratory report, not peer-reviewed deployment results.",
-    "set_by": "BIS Innovation Hub, Project Aurum Phase 2, executive summary and Annexes D–E; a prototype objective.",
+    "criterion": "A digital-cash prototype verifies that a payment is valid using a zero-knowledge proof, which lets the verifier check a claim without seeing its private inputs. Each participant in the system sees only the identity and payment data required for its role.",
+    "set_by": "BIS Innovation Hub, Project Aurum Phase 2 prototype.",
     "set_by_kind": "government_programme",
-    "threshold_quote": "allowing transactions to be validated without revealing sensitive payment details.",
-    "threshold_ref": 3,
+    "threshold_quote": "zero-knowledge proofs (ZKPs) to support privacy-preserving payments while maintaining mechanisms for compliance.",
+    "threshold_ref": 10,
     "refs": [
-     3
+     10
     ],
     "status": "active",
     "replaced_by": [],
@@ -341,11 +364,11 @@
    },
    {
     "id": "m2",
-    "title": "Offline CBDC recipients can immediately re-spend funds with final and irrevocable settlement.",
-    "criterion": "Demonstrate final, irrevocable settlement with neither party connected to the CBDC network and receipts immediately re-spendable offline. On 10 April 2025, the Bank of England reported this in all four experimental solutions across smartphones and smart cards; no real money was used. Federal Reserve working paper 2025-105 reports tested iOS/Bluetooth transfers; it is preliminary and not peer reviewed.",
+    "title": "An offline recipient can immediately spend a payment that is final on both devices.",
+    "criterion": "With neither device connected to the CBDC network, transfer value from the payer to the payee with immediate confirmation and irrevocable settlement on the devices. The payee can spend the value received in a subsequent offline payment.",
     "set_by": "Bank of England, offline-payment experiment report, project objectives and findings; written for the digital pound.",
     "set_by_kind": "government_programme",
-    "threshold_quote": "final and irrevocable offline CBDC payments.",
+    "threshold_quote": "with immediate confirmation and settlement, enabling the payee to spend those funds immediately without having to reconnect to the network.",
     "threshold_ref": 7,
     "refs": [
      7,
@@ -358,14 +381,13 @@
    {
     "id": "m3",
     "title": "Offline CBDC wallets reject replayed payments, duplicate spending and redirection to another wallet.",
-    "criterion": "Under Polaris's protected-key and tamper-resistant-device assumptions, wallets reject replay, repeated spending of the same value and redirection to another recipient. The peer-reviewed PayOff paper, published at ASIA CCS in June 2026, reports identifying creators and recipients of counterfeit money after secure-element compromise, providing accountability after hardware breaches.",
+    "criterion": "With keys and payment data protected on tamper-resistant devices, a receiving wallet accepts an instruction only once. It rejects a repeated instruction, a second spend of the same value and an instruction addressed to a different wallet.",
     "set_by": "BIS Innovation Hub, Project Polaris handbook, section 5.5.8, Measures to mitigate double-spending risks.",
     "set_by_kind": "government_programme",
     "threshold_quote": "Any specific payment instruction should be accepted only once and by only one receiving purse.",
     "threshold_ref": 1,
     "refs": [
-     1,
-     9
+     1
     ],
     "status": "active",
     "replaced_by": [],
@@ -373,33 +395,82 @@
    },
    {
     "id": "m4",
-    "title": "Funds are recovered when a synchronous offline CBDC payment fails.",
-    "criterion": "A synchronous offline payment flow recovers funds if a payment fails. The recipient acknowledges the transfer. The Bank of England reported this behaviour on 10 April 2025. Its asynchronous flow could lose unclaimed funds; device-loss recovery was outside the experiment.",
-    "set_by": "Bank of England, offline-payment experiment report, Synchronous payment flow and Asynchronous payment flow.",
-    "set_by_kind": "government_programme",
-    "threshold_quote": "the synchronous payment flow allowed funds to be recovered if payments failed.",
-    "threshold_ref": 7,
+    "title": "Both wallets regain their prior state after a synchronous offline payment is aborted.",
+    "criterion": "Abort a synchronous offline transfer after it has begun. As soon as the devices can recover, both wallets must return to their pre-transfer state. Further payments must remain blocked until restoration is complete.",
+    "set_by": "German Federal Office for Information Security, BSI TR-03179-1, transaction requirement Txn.Req.8, applied to an aborted synchronous transfer.",
+    "set_by_kind": "standards_body",
+    "threshold_quote": "on all involved wallets as soon as the situation allows, and subsequent transactions SHALL NOT be possible before the state is fully restored.",
+    "threshold_ref": 19,
     "refs": [
+     19,
      7
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
+   },
+   {
+    "id": "m5",
+    "title": "Users settle and re-spend offline CBDC payments in a central-bank operational pilot.",
+    "criterion": "In a central-bank field pilot, a participant receives a settled payment on a disconnected device and uses the value received to pay another participant before reconnecting to the CBDC network. Both transfers must take place offline.",
+    "set_by": "Bank of Ghana, The eCedi Report, section 3.2, and European Central Bank, digital euro pilot FAQs, question 75.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "support consecutive payments without access to the network or internet",
+    "threshold_ref": 18,
+    "refs": [
+     18,
+     5
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": true
    },
    {
-    "id": "m5",
-    "title": "Users settle and re-spend offline CBDC payments in a central-bank operational pilot.",
-    "criterion": "Execute the ECB pilot's offline person-to-person use case through near-field communication between disconnected devices, with immediate settlement and re-spending without reconnection. Users are Eurosystem staff; beta money is issued by Eurosystem central banks against funds from payment service providers. The published operational phase lasts 12 months. The FAQ updated on 28 October 2026 describes development, without reporting completed operational payment tests.",
-    "set_by": "European Central Bank, digital-euro pilot FAQs Q1, Q3–4, Q8 and Q75; this programme's pilot is for the digital euro.",
+    "id": "m6",
+    "title": "Only the payer and payee learn the personal details of an ordinary offline payment.",
+    "criterion": "Make an offline payment and examine what each party can learn, including when the wallets next connect to their providers. Personal details of that purchase must remain known only to payer and payee. Providers may process the separate records of money loaded into or withdrawn from the wallets for anti-money-laundering checks.",
+    "set_by": "European Central Bank, FAQs on the digital euro, question 9. The Council’s draft Article 37 distinguishes purchase records from funding and withdrawal records.",
     "set_by_kind": "government_programme",
-    "threshold_quote": "beta digital euro received offline can be re-spent offline without needing to reconnect to the network first.",
-    "threshold_ref": 5,
+    "threshold_quote": "When paying offline, only the payer and the payee would know the personal transaction details of the payments made.",
+    "threshold_ref": 2,
     "refs": [
-     5
+     2,
+     6
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": true
+   },
+   {
+    "id": "m7",
+    "title": "An offline wallet refuses a payment above its applicable transaction limit.",
+    "criterion": "Configure the wallet with the applicable offline transaction limit. With the wallet disconnected, attempt an otherwise valid payment above that limit. The transfer must be refused on the device before settlement.",
+    "set_by": "Council of the European Union, 2025 digital euro negotiating mandate, draft Article 37(7). The applicable limit depends on the user’s Member State of residence.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "respect the offline digital euro transaction limits applicable in the territory of the Member State in which their clients reside.",
+    "threshold_ref": 6,
+    "refs": [
+     6,
+     1
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
+   },
+   {
+    "id": "m8",
+    "title": "An interrupted offline transfer completes when the two wallets immediately reconnect.",
+    "criterion": "Interrupt the local connection during value transfer and immediately restore the connection between the same wallets. The pending transfer must resume and complete while both wallets remain offline from the CBDC network.",
+    "set_by": "BIS Innovation Hub, Project Polaris handbook, section on torn transactions.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "The value transfer should resume and be completed if the connection between purses can be immediately restored.",
+    "threshold_ref": 1,
+    "refs": [
+     1
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
    }
   ],
   "measures": [],
@@ -407,7 +478,7 @@
    "No common numerical acceptance limits were found for population, throughput, outage duration, offline transfer depth or failure rates across the combined capability.",
    "No common requirement guaranteeing recovery from a lost or destroyed offline device was found.",
    "No opened source establishes production operation of all completion functions in one CBDC.",
-   "The BSI TR-03179-1 guideline and ETH-hosted PayOff full text returned HTTP 403."
+   "The Avant, eCedi and digital euro records do not document private offline re-spending and interrupted-transfer recovery together in ordinary public use."
   ],
   "references": [
    {
@@ -591,13 +662,142 @@
     "issue": null,
     "pages": null,
     "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "report",
+    "url": "https://www.caixabankresearch.com/en/sectoral-analysis/consumption/economic-impact-blackout-detail",
+    "doi": null,
+    "title": "The economic impact of the blackout in detail",
+    "authors": "Josep Mestres Domènech and Zoel Martín Vilató",
+    "container": "CaixaBank Research",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 15,
+    "kind": "report",
+    "url": "https://www.bankofcanada.ca/2023/02/staff-analytical-note-2023-2/",
+    "doi": "10.34989/san-2023-2",
+    "title": "A central bank digital currency for offline payments",
+    "authors": "Cyrus Minwalla, John Miedema, Sebastian Hernandez and Alexandra Sutton-Lalani",
+    "container": "Bank of Canada Staff Analytical Note 2023-2",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "report",
+    "url": "https://www.ecb.europa.eu/euro/digital_euro/timeline/profuse/shared/pdf/Report_on_a_digital_euro~4d7268b458.en.pdf",
+    "doi": null,
+    "title": "Report on a digital euro",
+    "authors": "European Central Bank",
+    "container": null,
+    "year": "2020",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "report",
+    "url": "https://publications.bof.fi/server/api/core/bitstreams/43e6f64b-6d46-4cf8-94c5-e2e376e2c4c4/content",
+    "doi": null,
+    "title": "Lessons learned from the world’s first CBDC",
+    "authors": "Aleksi Grym",
+    "container": "BoF Economics Review",
+    "year": "2020",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 18,
+    "kind": "report",
+    "url": "https://www.bog.gov.gh/wp-content/uploads/2024/10/The-eCedi-Report-221024.pdf",
+    "doi": null,
+    "title": "The eCedi Report",
+    "authors": "Bank of Ghana",
+    "container": null,
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 19,
+    "kind": "report",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03179/TR03179-1.pdf?__blob=publicationFile&v=2",
+    "doi": null,
+    "title": "Technical Guideline BSI TR-03179-1: Central Bank Digital Currency Part 1: Requirements on backend systems",
+    "authors": "Federal Office for Information Security",
+    "container": null,
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 20,
+    "kind": "report",
+    "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2023/20231030e3a1.pdf",
+    "doi": null,
+    "title": "e-HKD Pilot Programme • Phase 1 Report",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 21,
+    "kind": "report",
+    "url": "https://www.bot.or.th/content/dam/bot/documents/en/financial-innovation/cbdc-digital-currency/Update_Release_ENrCBDC%20Conclusion%20Report.pdf",
+    "doi": null,
+    "title": "Retail CBDC Pilot Program – Conclusion Report",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 22,
+    "kind": "journal",
+    "url": "https://www.mdpi.com/1424-8220/24/24/8034",
+    "doi": "10.3390/s24248034",
+    "title": "ElasticPay: Instant Peer-to-Peer Offline Extended Digital Payment System",
+    "authors": "Reddy AVSK, Banda G",
+    "container": "Sensors",
+    "year": "2024",
+    "volume": "24",
+    "issue": "24",
+    "pages": "8034",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
    "m1",
    "m2",
+   "m6",
    "m3",
+   "m7",
    "m4",
+   "m8",
    "m5"
   ],
   "results": [
@@ -605,433 +805,895 @@
     "milestone": "m1",
     "case": null,
     "verdict": "partial",
-    "finding": "Aurum Phase 2 developed one exploratory digital-cash proof of concept using zero-knowledge proofs.",
-    "detail": "The page describes privacy-preserving payments and separated data access, but does not state that zero-knowledge proofs validate payments or give proof-generation timings.",
+    "finding": "Aurum Phase 2 implemented one digital-cash prototype using zero-knowledge proofs. The payment test count was unreported.",
+    "detail": "The page summarizes the prototype architecture without giving a verifier transcript or a participant-by-participant account of data visibility.",
     "quote": "The project developed an exploratory proof of concept (PoC) that combines encryption, BBS+ signatures, pseudonym-based ownership and zero-knowledge proofs (ZKPs) to support privacy-preserving payments while maintaining mechanisms for compliance.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "PayOff proposes transferable offline payments with offline settlement; sample size not stated.",
-    "detail": "The source does not report a demonstration of immediate offline re-spending with final, irrevocable settlement.",
-    "quote": "We propose PayOff, an account-based CBDC design for anonymous and transferable offline payments with offline settlement.",
+    "finding": "PayOff’s evaluation found offline payments fast. The abstract gives no sample size or latency figure.",
+    "detail": "The supplied source is an ETH Zürich publication page. Its DOI identifies the ACM conference paper, and the evaluation appears in the paper’s abstract.",
+    "quote": "Our evaluation shows that offline payments are fast and that the central bank can handle high payment loads using moderate computing resources.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": false,
     "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "PayOff identifies creators and recipients of counterfeit money; sample size not stated.",
-    "detail": "The source describes accountability after secure-element compromise but does not report wallets rejecting replay, duplicate spending and redirection.",
-    "quote": "To increase robustness against compromised secure elements and facilitate subsequent prosecution, PayOff ensures that the central bank can identify the creators and recipients of counterfeit money.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": false,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "A two-smart-card prototype supports offline settlement and re-spending.",
-    "detail": "Payment performance was evaluated over five iterations, but the text does not establish final, irrevocable settlement.",
-    "quote": "value exchangeandtransaction settlement\n(i.e.,funds are available for re-spending) occur without the\nneed for the user(s) to connect to the online ledger.",
+    "finding": "Offline CBDC payments on two smart cards averaged about 3.9 seconds in V.2 over five iterations per condition.",
+    "detail": "The benchmark used simulated terminals. The protocol describes local settlement, but the evaluation does not separately verify irrevocability or track a received credit into a subsequent offline payment.",
+    "quote": "while payment latency\nremains constant at around 4.8 seconds for𝑉.1and 3.9 seconds\nfor𝑉.2, irrespective of𝑛.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In the two-card prototype, synchronization disclosed at least the amount of each logged payment in both tracking modes.",
+    "detail": "The authors' most private configuration assumes anonymous withdrawals and omits both forms of tracking. Anonymous withdrawals are described as a proposed extension.",
+    "quote": "which responds with its current balance and either only\nthe amounts of the stored transactions or with all the metadata",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": null,
     "verdict": "partial",
-    "finding": "A security analysis reports rejection of replayed payments and prevention of double spending; sample size not stated.",
-    "detail": "The analysis assumes secure elements cannot be compromised. It does not establish rejection of payment redirection to another wallet.",
+    "finding": "The secure-element protocol analysis found that a receiving wallet accepts a credit only for its one current pending transaction.",
+    "detail": "This is a protocol-analysis result. The paper gives no sample size for attack trials.",
     "quote": "Therefore, intercepted<Receive>messages from previous\ntransactions cannot be replayed and will be rejected. An\nimmediate corollary is that an adversary cannot double spend.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m4",
+    "milestone": "m7",
     "case": null,
     "verdict": "partial",
-    "finding": "A retransmission protocol addresses interrupted offline transfers; sample size not stated.",
-    "detail": "The analysis assumes a non-adversarial recipient. The text does not report a failure-recovery experiment or a recipient acknowledgment to the sender.",
-    "quote": "If the receiving party of a trans-\naction is not adversarial, then the retransmission protocol en-\nsures that interrupted transactions that result in an incomplete\nstate can be repeated, ensuring a consistent state between the\ntwo participants and no loss of funds.",
+    "finding": "The two-card prototype checks one per-payment cap on-device before settlement. No above-limit trial count is reported.",
+    "detail": "The paper describes the rejection path in the implementation. It gives no configured cap or attempted amount for a rejection trial.",
+    "quote": "the\nrequested amount does not exceed single-transaction limits;\nand(iii)cumulative transaction limits are not exceeded. If any\ncheck fails, a rejection message is returned.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m8",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The retransmission analysis covers two wallets reconnecting after a debit and completing the transfer with a single debit.",
+    "detail": "The analysis assumes a cooperative receiver. It reports no interruption-trial sample or recovery timing.",
+    "quote": "issues a<Receive>command without decreasing its balance\ncounter. Upon receipt,𝑑 𝐴 completes the phase as described in\nthe previous section.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "Prototype offline token transfers were tested between iOS smartphones; the number of transfers is not reported.",
-    "detail": "The model describes instant settlement and offline transfers, but the text does not demonstrate irrevocable settlement and immediate re-spending of receipts. The issuer is unspecified.",
-    "quote": "We implemented the oﬄine protocol in a digital wallet and tested the \noﬄine token transfer protocol in iOS smartphones using Bluetooth as the transport method.",
+    "finding": "The iOS prototype reports instant settlement in both wallets after an offline Bluetooth transfer. Trial count unreported.",
+    "detail": "The prototype has no designated CBDC issuer. The paper reports instant settlement in the successful path without a timed measurement or a demonstrated second offline payment.",
+    "quote": "The transaction settles instantly in both wallets.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The prototype automatically deposits tokens with more than 30 ancestors when it reconnects. Privacy trial count unreported.",
+    "detail": "Ancestor records can carry prior transfer values and token ownership keys. The paper does not establish whether a provider can link those records to the parties or purchase.",
+    "quote": "Our \nprototype includes a logic that automatically deposits oﬄine tokens with a long ancestor \nchain (i.e., more than 30)10 when the wallet comes back online to help mitigate \ntransaction latency.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": null,
     "verdict": "partial",
-    "finding": "The prototype uses SignOnce to delete a token ownership key after signing; the number of security tests is not reported.",
-    "detail": "The authors describe double-spending and redirection safeguards under secure-element assumptions, but do not report tests showing rejection of replay, duplicate spending and redirection.",
+    "finding": "The secure-element prototype permits one successful signature per token ownership key. Attack-trial count unreported.",
+    "detail": "Deleting the sender’s key prevents it from signing a second spend. The paper gives no receiving-wallet replay rejection result or experimental redirection result.",
     "quote": "After the successful proof generation, \nthe KTOprv is deleted from the key store so that the same token cannot be spent or \ntransferred again.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "partial",
-    "finding": "One theoretical transferable e-cash construction uses zero-knowledge proofs; no prototype sample size is reported.",
-    "detail": "The paper describes a cryptographic construction and an instantiation, but does not report an implemented prototype or payment-validation measurements.",
-    "quote": "In order to instantiate our scheme we need to make concrete choices for a malleable signature scheme which supports the allowable transformations TCSpend andTCWith, a signature scheme for the signing of certiﬁcates, a randomizable public key encryption scheme, a commitment scheme ( ComSetup, Com) and a zero knowledge proof system ⟨P,V⟩.",
+    "finding": "One transferable e-cash construction uses zero-knowledge-based signatures for coin validation. No prototype sample is reported.",
+    "detail": "The proof-based instantiation is described in Section 5. The supplied document is the authors’ submitted version, and the text identifies a separate published version without specifying its review status.",
+    "quote": "We can use the malleable signature construction given by Chase et al. [CKLM14].\nThey provide a generic construction of malleable signatures that is based on\ncm-NIZKs [CKLM12].",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "One theoretical e-cash scheme permits repeated offline coin transfers; no payment-test sample size is reported.",
-    "detail": "The paper does not demonstrate final, irrevocable offline CBDC settlement. Double spending is detected only after both copies are deposited.",
-    "quote": "This paper presents the ﬁrst eﬃcient and fully anonymous transferable e-cash scheme without any trusted third parties.",
+    "finding": "A two-user e-cash protocol permits onward spending before deposit. No device trial sample is reported.",
+    "detail": null,
+    "quote": "Note that the value ni+1 is only known to Ui+1 and he will have to use it\nwhen he wants to further transfer the coin, while the randomness RSNi+1, used\nto encrypt SNi+1, was sent by Ui.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "One transferable e-cash scheme has a conditional anonymity theorem covering honest users. No payment sample is reported.",
+    "detail": "The anonymity games compare compatible coins of equal size. The construction assumes secure communication channels, and the theorem depends on the stated cryptographic assumptions.",
+    "quote": "then the construction in Section 4.3 describes a secure and anonymous transfer-\nable e-cash scheme as deﬁned in Section 2.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": null,
     "verdict": "partial",
-    "finding": "One proposed mechanism identifies a double spender after two copies of a coin are deposited; no test sample size is reported.",
-    "detail": "This is detection after deposit, rather than wallet rejection of replay, duplicate spending and redirection under the specified device assumptions.",
-    "quote": "Note that we cannot detect double-spending unless both of the double-spent coins are deposited.",
+    "finding": "The e-cash scheme detects double spending after two conflicting copies are deposited. No wallet test sample is reported.",
+    "detail": null,
+    "quote": "Note that we cannot detect double-spending unless both of the double-spent\ncoins are deposited.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
-    "verdict": "partial",
-    "finding": "PaxPay’s regulated prototype verified zero-knowledge proofs in 5.6 ms on average across 10 runs.",
-    "detail": "PaxPay implements private payment validation and restricts transaction information by actor. It is a different prototype from the specified Aurum Phase 2 design, and the reported timing is for verification rather than Aurum’s proof-generation measurements.",
+    "verdict": "met",
+    "finding": "Regulated PaxPay averaged 5.6 ms per zero-knowledge payment-proof verification over 10 runs.",
+    "detail": "Regulated registration separately exposes identity and public address to validators for customer checks. Payment verification uses hidden addresses and does not disclose which registered users transacted.",
     "quote": "The results indicate that our SNARK verification time is notably short,\ntaking only 5.6 ms.",
     "checked": true,
-    "confirmed": false,
+    "confirmed": true,
     "peer_reviewed": false,
     "ref": 13,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "PaxPay hides payment details from outsiders under a model allowing f Byzantine validators among 3f + 1. No empirical sample size is reported.",
+    "detail": "Validators participate in each transfer. The regulated design uses identity checks at registration and lets users prove statements about their payment histories.",
+    "quote": "We propose a decentralized asset-transfer system that enjoysfull privacy: no party can learn\nthe details of a transaction, except for its issuer and its recipient.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "PaxPay prevents a second spend through a quorum of 2f + 1 validators. No empirical attack-test sample is reported.",
+    "detail": "Validators track spent serial numbers. Recipients check coin seeds locally. Owner-address binding is specified, and the paper reports no offline hardware test of redirection.",
+    "quote": "It must refuse to sign the second transaction becausesnold is already in itssnList, so double\nspending is prevented and FPAT-Safety is guaranteed.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Regulated PaxPay checks one public per-transfer ceiling before validators sign. No over-limit trial sample is reported.",
+    "detail": "The ceiling is a public input to the compliance proof. The paper gives no numeric ceiling or observed refusal count.",
+    "quote": "(8) verifies that the amount of the transfer does\nnot exceed that maximum allowed for a single transfer.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "met",
-    "finding": "All 4 experimental solutions achieved immediate offline settlement and re-spendability.",
-    "detail": "Finality and irrevocability were demonstrated from a technology perspective; legal finality was not assessed. No real money was used.",
+    "finding": "All 4 offline payment prototypes achieved immediate, irrevocable settlement and enabled immediate offline re-spending.",
+    "detail": "Users had to load funds onto a device in advance. Finality was assessed at the device level.",
     "quote": "All solutions achieved final and irrevocable payments by transferring funds from the payer to the payee with immediate confirmation and settlement, enabling the payee to spend those funds immediately without having to reconnect to the network.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Four offline prototypes used 3 transaction-record approaches, including one with no stored history of which devices held the value.",
+    "detail": "One design collected pseudonymised purchase records on reconnection and used confidential computing to restrict operator access. The report gives no party-by-party disclosure assessment for the full payment and reconnection flow.",
+    "quote": "Devices did not store a transaction record, and payments were effectively anonymous as there was no data to say what devices the value had been held on previously.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "All 4 offline prototypes used online reconciliation as a fallback to detect double spending and counterfeiting.",
+    "detail": "Reconciliation happens after settlement, when the recipient may already have suffered a loss. The report calls for a fuller security assessment of the secure-element protections.",
+    "quote": "Online reconciliation was used as a fallback security measure in all four solutions to detect counterfeiting and double spending.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In a four-prototype assessment, 1 implemented limit type capped the amount of an individual offline payment.",
+    "detail": "The reported refusals are attributed to risk limits collectively, so the report does not identify a refusal caused specifically by exceeding the per-payment maximum.",
+    "quote": "The offline solutions assessed in this project implemented different risk mitigation limits. Those limits included:\nmaximum number of consecutive transactions offline;\nmaximum offline payment amount;\nmaximum cumulative amount for offline transactions; and\nmaximum amount of offline balance stored.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": null,
-    "verdict": "met",
-    "finding": "Bank of England experiment: 4 offline payment solutions explored; synchronous flow recovered funds after failed payments.",
-    "detail": "The payee’s device verified and acknowledged the payment. The report does not specify how many solutions used the synchronous flow or how many failed payments were tested. No real money was used; device-loss recovery was outside the experiment.",
+    "verdict": "partial",
+    "finding": "Of the 2 offline payment flows observed across four prototypes, the synchronous flow allowed funds to be recovered after payment failure.",
+    "detail": null,
     "quote": "In contrast, the synchronous payment flow allowed funds to be recovered if payments failed.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "met",
+    "finding": "The e-HKD offline pilot involved close to 200 individuals and supported immediate re-spending after final dual-offline settlement.",
+    "detail": "The participant count describes pilot enrollment. The report gives no count of transactions that tested consecutive offline spending.",
+    "quote": "These offline \ntransactions are settled with finality and funds  \ncan be used immediately in subsequent offline \ntransactions.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Bank of Thailand smartcard pilot supported offline re-spending and handled hundreds of transactions before synchronization. Exact offline sample size unreported.",
+    "detail": "Bluetooth and NFC instability could require multiple attempts. The report records zero failed retries and gives no confirmation latency or direct verification of finality on both devices.",
+    "quote": "The solution demonstrated the capability to handle \nhundreds of transactions during periods of disconnection \nbefore requiring synchronization with the core validation \nsystem (time spent offline) .",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 21,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "ElasticPay on two iPhones uses a 16-byte encrypted payload for the offline payment amount and timestamp.",
+    "detail": "The transaction count for the payload result is unreported. Recipients using an online banking certificate submit the payment object, including both parties’ certificates, the amount, and the timestamp, to the bank when they reconnect.",
+    "quote": "At the sender’s side, the system performs encryption of the 16-byte payload, and at the receiver’s side, decryption occurs to verify the authenticity.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "ElasticPay’s offline wallet protocol specifies one acceptance per signed payment. The security trial count is unreported.",
+    "detail": "Table 3 specifies the trusted Pay and Collect checks. Section 4 demonstrates an offline transfer and benchmarks sequential transaction latency. Replay, double-spend and wrong-recipient rejection were described at the protocol level.",
+    "quote": "If it detects that the token has already been used, it terminates the operation to prevent duplication.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Bank of Ghana eCedi field pilot (173 offline participants reported): offline transactions made up 0.475% of total pilot transaction volume.",
+    "detail": "Consecutive offline payments were a test objective. The aggregate volume does not link receipts to onward payments or establish reconnection timing. The reported headcount of 173 conflicts with the listed breakdown of 163 individuals and 14 merchants.",
+    "quote": "Offline transactions contributed \n0.004 % and 0.475  % of transaction value and \nvolume.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://www.bis.org/project/aurum-2",
     "milestone": "m1",
-    "hash": "693ce922b1a8",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "727167bd832f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.bis.org/project/aurum-2",
     "milestone": "m2",
-    "hash": "4eca7d36bc02",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bis.org/project/aurum-2",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.bis.org/project/aurum-2",
     "milestone": "m3",
-    "hash": "6dd2010753ce",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bis.org/project/aurum-2",
+    "milestone": "m7",
+    "hash": "74bde073e982",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.bis.org/project/aurum-2",
     "milestone": "m4",
-    "hash": "b4803733665c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bis.org/project/aurum-2",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.bis.org/project/aurum-2",
     "milestone": "m5",
-    "hash": "3982792d908a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.bis.org/project/aurum-2",
     "milestone": "completion",
-    "hash": "74481139a2f3",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "c4bb72104b07",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
     "milestone": "m1",
-    "hash": "693ce922b1a8",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "727167bd832f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
     "milestone": "m2",
-    "hash": "4eca7d36bc02",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
     "milestone": "m3",
-    "hash": "6dd2010753ce",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
+    "milestone": "m7",
+    "hash": "74bde073e982",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
     "milestone": "m4",
-    "hash": "b4803733665c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
     "milestone": "m5",
-    "hash": "3982792d908a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.syssec.ethz.ch/publications/2026-06-05-payoff-a-regulated-central-bank-digital-currency-with-private-offline-payments-20-500-11850-801219/",
     "milestone": "completion",
-    "hash": "74481139a2f3",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "c4bb72104b07",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2509.25469",
     "milestone": "m1",
-    "hash": "693ce922b1a8",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "727167bd832f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2509.25469",
     "milestone": "m2",
-    "hash": "4eca7d36bc02",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2509.25469",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2509.25469",
     "milestone": "m3",
-    "hash": "6dd2010753ce",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2509.25469",
+    "milestone": "m7",
+    "hash": "74bde073e982",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2509.25469",
     "milestone": "m4",
-    "hash": "b4803733665c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2509.25469",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2509.25469",
     "milestone": "m5",
-    "hash": "3982792d908a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2509.25469",
     "milestone": "completion",
-    "hash": "74481139a2f3",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "c4bb72104b07",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
     "milestone": "m1",
-    "hash": "693ce922b1a8",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "727167bd832f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
     "milestone": "m2",
-    "hash": "4eca7d36bc02",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
     "milestone": "m3",
-    "hash": "6dd2010753ce",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
+    "milestone": "m7",
+    "hash": "74bde073e982",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
     "milestone": "m4",
-    "hash": "b4803733665c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
     "milestone": "m5",
-    "hash": "3982792d908a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.federalreserve.gov/econres/feds/files/2025105pap.pdf",
     "milestone": "completion",
-    "hash": "74481139a2f3",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "c4bb72104b07",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
     "milestone": "m1",
-    "hash": "693ce922b1a8",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "727167bd832f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
     "milestone": "m2",
-    "hash": "4eca7d36bc02",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
     "milestone": "m3",
-    "hash": "6dd2010753ce",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
+    "milestone": "m7",
+    "hash": "74bde073e982",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
     "milestone": "m4",
-    "hash": "b4803733665c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
     "milestone": "m5",
-    "hash": "3982792d908a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.microsoft.com/en-us/research/publication/anonymous-transferable-e-cash/",
     "milestone": "completion",
-    "hash": "74481139a2f3",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "c4bb72104b07",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
     "milestone": "m1",
-    "hash": "693ce922b1a8",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "727167bd832f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "m2",
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "m3",
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "m7",
+    "hash": "74bde073e982",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "m4",
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "m5",
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol354-aft2025/LIPIcs.AFT.2025.3/LIPIcs.AFT.2025.3.pdf",
+    "milestone": "completion",
+    "hash": "c4bb72104b07",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
+    "milestone": "m1",
+    "hash": "727167bd832f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
     "milestone": "m2",
-    "hash": "4eca7d36bc02",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
+    "milestone": "m3",
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
+    "milestone": "m7",
+    "hash": "74bde073e982",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
     "milestone": "m4",
-    "hash": "b4803733665c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
+    "milestone": "m5",
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2025/digital-pound-experiment-report-offline-payments",
+    "milestone": "completion",
+    "hash": "c4bb72104b07",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2023/20231030e3a1.pdf",
+    "milestone": "m2",
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bot.or.th/content/dam/bot/documents/en/financial-innovation/cbdc-digital-currency/Update_Release_ENrCBDC%20Conclusion%20Report.pdf",
+    "milestone": "m2",
+    "hash": "9475349f2a1e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.mdpi.com/1424-8220/24/24/8034",
+    "milestone": "m6",
+    "hash": "981c58b4a95b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.mdpi.com/1424-8220/24/24/8034",
+    "milestone": "m3",
+    "hash": "5ec62a549d45",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.andrew.cmu.edu/user/nicolasc/publications/Balan-MOBISYS09.pdf",
+    "milestone": "m4",
+    "hash": "0305c6d6e58d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bankofengland.co.uk/report/2024/point-of-sale-proof-of-concept",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2611.28928v1",
+    "milestone": "m8",
+    "hash": "9fdb795e1289",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.bog.gov.gh/wp-content/uploads/2024/10/The-eCedi-Report-221024.pdf",
+    "milestone": "m5",
+    "hash": "9429c6375e66",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -1078,20 +1740,138 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "result on m1 from reference 12: quote is 338 characters, over its limit of 320; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "definition = \"Retail central bank digital currency is digital money issued by a central bank for public use. In this design, two disconnected wallets settle a payment, and the recipient can spend the proceeds before either wallet reconnects. Personal payment details stay between payer and payee in ordinary use. Checks against money laundering apply when users load or withdraw funds. The wallets enforce spending controls and can complete an interrupted transfer if the link between them is immediately restored.\". Reason: The definition attributes offline re-spending to retail CBDC generally and leaves the boundary between payment privacy and wallet funding unclear."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"The April 2025 blackout cut Spaniards\\u2019 in-person card spending in mainland Spain by an estimated 42% that day. A shop can accept some card payments during a network outage, but it must wait for settlement before it can spend the proceeds. With working devices and funds loaded in advance, customers could pay and shopkeepers could use their takings to pay someone else while the network is down. Purchase details could stay between buyer and seller. The same option would serve communities with unreliable coverage.\". Reason: The survey’s population coverage measures the reach of respondents, while the blackout data measure a disruption experienced by households and merchants."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by European Central Bank, 2020: \"the possibility of offline private payments would be an attractive feature that the Eurosystem could provide\". Reason: The 2020 report dates the Eurosystem’s stated interest in private offline payments and records the legal condition attached to it."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Bank of England, 2025: \"In the UK, a clear case for device offline payments has not yet been established.\". Reason: The Bank of England expressly qualifies the case for including device offline payments in a digital pound."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit completion: criterion = \"A central bank issues a retail CBDC for ordinary public use. With both wallets disconnected from the CBDC network, a payment settles and the recipient can spend the proceeds offline. Personal payment details are routinely known only to payer and payee. Legal checks apply to funding and withdrawals, and applicable law governs access to identity and payment data. Under its published device-security assumptions, the same system rejects replay, a second spend of the same value and redirection to another wallet. It enforces applicable offline limits and completes an interrupted transfer if the two wallets immediately re-establish their link.\"; set_by = \"Technology Atlas synthesis. No cited authority defines the combined test.\"; set_by_kind = \"atlas\"; basis = \"The Council\\u2019s 2025 negotiating mandate links offline availability to first issuance in Article 23 and settlement to both devices\\u2019 records in Article 30. Polaris specifies the integrity checks and the condition for completing an interrupted transfer. The ECB describes privacy and funding checks. Public issuance and all these functions in one system form the Atlas threshold. Finland\\u2019s publicly available Avant card had offline card-to-card transfers disabled.\"; refs = [1, 2, 5, 6, 17]. Reason: The criterion leaves the reconnection endpoint ambiguous and omits the distinction between replaying an instruction and spending the same value through a different instruction."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"A digital-cash prototype verifies that a payment is valid using a zero-knowledge proof, which lets the verifier check a claim without seeing its private inputs. Each participant in the system sees only the identity and payment data required for its role.\"; set_by = \"BIS Innovation Hub, Project Aurum Phase 2 prototype.\"; set_by_kind = \"government_programme\"; threshold_quote = \"zero-knowledge proofs (ZKPs) to support privacy-preserving payments while maintaining mechanisms for compliance.\"; threshold_ref = 10; refs = [10]. Reason: Aurum’s timings and self-assessment are results, while the criterion needs only the prototype’s validation and data-access test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: title = \"An offline recipient can immediately spend a payment that is final on both devices.\"; criterion = \"With neither device connected to the CBDC network, transfer value from the payer to the payee with immediate confirmation and irrevocable settlement on the devices. The payee can spend the value received in a subsequent offline payment.\"; threshold_quote = \"with immediate confirmation and settlement, enabling the payee to spend those funds immediately without having to reconnect to the network.\"; threshold_ref = 7; refs = [7, 8]. Reason: The experiment tests technical finality, and its reported outcomes and publication status do not belong in the criterion."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"With keys and payment data protected on tamper-resistant devices, a receiving wallet accepts an instruction only once. It rejects a repeated instruction, a second spend of the same value and an instruction addressed to a different wallet.\"; refs = [1]. Reason: Tracing counterfeit value after hardware compromise measures a different property from rejecting a payment while the device safeguards hold."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: title = \"Both wallets regain their prior state after a synchronous offline payment is aborted.\"; criterion = \"Abort a synchronous offline transfer after it has begun. As soon as the devices can recover, both wallets must return to their pre-transfer state. Further payments must remain blocked until restoration is complete.\"; set_by = \"German Federal Office for Information Security, BSI TR-03179-1, transaction requirement Txn.Req.8, applied to an aborted synchronous transfer.\"; set_by_kind = \"standards_body\"; threshold_quote = \"on all involved wallets as soon as the situation allows, and subsequent transactions SHALL NOT be possible before the state is fully restored.\"; threshold_ref = 20; refs = [20, 7]. Reason: The original criterion reports an experiment without specifying the wallet state that demonstrates recovery after a payment is aborted."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m2: \"Only the payer and payee learn the personal details of an ordinary offline payment.\". Reason: The private-proof milestone tests a verifier’s inputs but leaves disclosure of personal details across the complete offline payment untested."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m3: \"An offline wallet refuses a payment above its applicable transaction limit.\". Reason: The completion test requires offline risk limits, but the existing integrity milestone would pass a genuine payment that exceeds the applicable limit."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m4: \"An interrupted offline transfer completes when the two wallets immediately reconnect.\". Reason: Completing a still-pending transfer when the wallets reconnect is a separate result from restoring the original balances after an aborted payment."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m5: criterion = \"In a central-bank field pilot, a participant receives a settled payment on a disconnected device and uses the value received to pay another participant before reconnecting to the CBDC network. Both transfers must take place offline.\"; set_by = \"Bank of Ghana, The eCedi Report, section 3.2, and European Central Bank, digital euro pilot FAQs, question 75.\"; set_by_kind = \"government_programme\"; threshold_quote = \"support consecutive payments without access to the network or internet\"; threshold_ref = 19; refs = [19, 5]. Reason: Requiring Eurosystem staff, near-field communication and the ECB’s pilot duration excludes other central-bank pilots that test the same offline re-spending capability."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 3. Reason: The BSI guideline is available in full, and the PayOff authors’ manuscript is publicly available even though the ETH download returned an access error."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"The Avant, eCedi and digital euro records do not document private offline re-spending and interrupted-transfer recovery together in ordinary public use.\". Reason: The existing production-evidence gap does not identify which public-use and field-pilot candidates were checked."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove statement 2. Reason: The device-loss quotation concerns liability and omits the Bank of England’s assessment of whether the UK needs device offline payments."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 16 of 16 proposed operations from FIN-07-revise-20261127T105501999971Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: completion, m1, m2, m3, m4, m6, m7, m8, m5."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 6 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 6 found, 3 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "definition is 500 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 8 candidates returned, 0 dropped as sources already used, 8 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 8 of 8 new candidates, without search. Skipped: none. Dropped rows: 3 not relevant. Replaced 14 earlier rows. Added 28 results: 23 from sources already used, 5 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 28 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-15"
- },
- "review": {
-  "state": "published",
-  "note": null,
-  "into": null,
-  "at": "2026-11-15",
-  "log": [
-   {
-    "date": "2026-11-15",
-    "state": "published"
-   }
-  ]
+  "results_run": "2026-11-27"
  }
 }
