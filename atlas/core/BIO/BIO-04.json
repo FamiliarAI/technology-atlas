@@ -238,16 +238,30 @@
   ],
   "prompt": "5e97d4b8dfc3"
  },
+ "review": {
+  "state": "published",
+  "note": null,
+  "into": null,
+  "at": "2026-11-14",
+  "log": [
+   {
+    "date": "2026-11-14",
+    "state": "published"
+   }
+  ]
+ },
  "page": {
   "id": "BIO-04",
   "title": "Virtual cell for zero-shot gene-knockdown response prediction",
-  "definition": "A computational model predicts gene-expression responses to gene knockdown, a reduction of gene activity, in cell contexts with no perturbation-response training data. Its predictions reach the agreement reference obtained by comparing two halves of an experimental dataset on the published zero-shot benchmark.",
+  "definition": "Given a target gene and RNA profiles from unperturbed cells, a model predicts how expression of other genes changes when CRISPR interference reduces transcription of the target. Zero-shot prediction here means the model has no knockdown-response training data from the cell context being predicted. The goal is agreement with measured responses at the level obtained by comparing independent halves of the experiment.",
   "goal": {
-   "need": "Arc's 2026 benchmark evaluates 300 gene knockdowns per cellular context, with 400 measured cells per knockdown and 18,533 genes on the scoring axis. The task requires predictions in contexts supplied only as unperturbed profiles. The 2025 benchmark collected about 300,000 cell profiles for 300 targets in one human stem-cell line, and models still failed to outperform naive baselines consistently across all metrics.",
+   "need": "One genetic screen spanning six cultured cell lines required RNA profiles from more than 30 million cells. Some primary cells cannot be expanded in culture, and diseased cells can lose the tissue conditions that shape their response. A knockdown measured in a readily cultured line can therefore miss an effect specific to the cells of interest. Reliable predictions would let biologists use those measurements to prioritize disease mechanisms and treatment targets for experimental validation.",
    "need_refs": [
-    1,
     2,
-    3
+    3,
+    4,
+    10,
+    11
    ],
    "figures": {
     "caption": "Experimental reference data per cellular context in Arc's 2026 benchmark.",
@@ -296,23 +310,31 @@
      "context": "Perturb-seq combines genetic perturbation with measurements of gene expression in individual cells.",
      "ref": 3,
      "checked": true
+    },
+    {
+     "body": "Arc Virtual Cell Initiative Team and Hani Goodarzi",
+     "year": "2026",
+     "quote": "Participants will build models to predict gene knockdown responses in a new Arc-generated dataset comprising unseen cell lines.",
+     "context": "The 2026 Virtual Cell Challenge announcement in Cell specifies transfer across cell lines.",
+     "ref": 12,
+     "checked": true
     }
    ]
   },
   "completion": {
-   "title": "A virtual cell reaches the replicate reference on every metric in every blind test context.",
-   "criterion": "On the 2026 Virtual Cell Challenge final test, one model predicts all 300 CRISPRi gene knockdowns in each of three held-out cellular contexts, using their non-targeting-control profiles without perturbation-response training data from those contexts. Every one of the six context-normalized metric scores is at least 1.0 in each context, using the official test-partition reference bundles. The value 1.0 is the protocol's split-half experimental-replicate reference.",
-   "set_by": "Technology Atlas, operational completion rule for the gene-knockdown transcriptome-prediction scope.",
+   "title": "One model reaches the replicate reference on all six metrics in each of three held-out cell lines.",
+   "criterion": "Using the non-targeting controls and target list, one model predicts raw RNA counts for 400 cells per knockdown, for all 300 knockdowns in each of AC16, MOLM13 and U-87MG, on the 18,533-gene axis. Training excludes perturbation-response data from those three lines. Using Arc’s 2026 final-test reference bundles, each of the six normalized scores in each line must be at least 1.0. That reference is the mean agreement across five disjoint half-split comparisons within the line.",
+   "set_by": "Technology Atlas. Arc defines the replicate reference and competition ranking. No external body identified sets the all-18-scores completion threshold.",
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "Searches of Arc's 2025–2026 challenge and scoring documents, Biohub's initiative statements, and NIST, DARPA and ARPA-H material found no endorsed completion pass mark. Arc supplies the 1.0 replicate reference. Requiring it on every metric and final context is the Atlas rule. The operational scope is gene-knockdown transcriptome prediction.",
+   "basis": "Arc withheld its response measurements but allowed external training data. Published U-87MG measurements covered 21 of the test targets, so competition eligibility alone does not establish the Atlas training condition. Teams could also see per-line test scores and resubmit. Arc’s highest final mean was 0.4399, below the mean that meeting all 18 thresholds would require.",
    "refs": [
     1,
     2,
-    3,
-    5,
-    6
+    6,
+    10,
+    13
    ],
    "threshold_checked": null
   },
@@ -333,14 +355,14 @@
      8,
      9
     ],
-    "status": "active",
+    "status": "retired",
     "replaced_by": [],
     "threshold_checked": true
    },
    {
     "id": "m2",
     "title": "A virtual-cell model wins Arc's seven-metric Generalist Prize for held-out perturbation prediction.",
-    "criterion": "Rank first by average rank across differential-expression score, perturbation-discrimination score, mean absolute error, Pearson delta correlation, Spearman log-fold-change correlation, area under the precision-recall curve and Spearman effect-size correlation among the 50 highest-scoring final entries in Arc's 2025 H1 human embryonic stem-cell challenge. Arc awarded this prize to Altos Labs' go-with-the-flow model on December 6, 2025. This organizer-reported result is not peer reviewed.",
+    "criterion": "Rank first by average rank among the 50 final entries with the highest challenge scores for held-out knockdowns in H1 human embryonic stem cells. The seven metrics are differential-expression score, perturbation-discrimination score, mean absolute error, Pearson delta correlation, Spearman correlation of log fold change, area under the precision-recall curve, and Spearman correlation of effect size.",
     "set_by": "Arc Institute, 2025 Virtual Cell Challenge Generalist Prize. The test was specified for H1 human embryonic stem-cell perturbation responses.",
     "set_by_kind": "prize",
     "threshold_quote": "the winner had the highest average ranking across all seven",
@@ -355,7 +377,7 @@
    },
    {
     "id": "m3",
-    "title": "A virtual cell reaches an overall score of 1.0 on the blind zero-shot perturbation benchmark.",
+    "title": "A model averages at least 1.0 across six metrics and three held-out lines on Arc’s 2026 final test.",
     "criterion": "A model's official overall score is at least 1.0 on the 2026 Virtual Cell Challenge final-test partition. This is the unweighted mean of six normalized metric scores across the three held-out cellular contexts, covering 300 gene knockdowns per context. Scoring uses the official final-test reference bundles. The 1.0 reference is determined from split-half comparisons of experimental data.",
     "set_by": "Technology Atlas. Searches of Arc's challenge documents found no intermediate absolute pass mark. This interim rule uses Arc's published replicate reference and overall-score definition.",
     "set_by_kind": "atlas",
@@ -364,7 +386,39 @@
     "refs": [
      1,
      2,
-     6
+     6,
+     10
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m4",
+    "title": "Unperturbed U2OS cells predict genes downregulated by p53 knockdown better than a DNA-binding map.",
+    "criterion": "Compare two sets of candidate p53 targets in the U2OS knockdown experiment: the gene set inferred from correlated expression in unperturbed cells and the consensus set from p53 DNA-binding studies using ChIP-seq. A greater fraction of the expression-based set must show downregulation after knockdown than of the consensus binding set.",
+    "set_by": "Chapman and colleagues, U2OS knockdown comparison in Figure 3.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "predicted p53 regulatory targets more accurately than a consensus of ChIP-seq studies",
+    "threshold_ref": 14,
+    "refs": [
+     14
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m5",
+    "title": "A model ranks in the top three for knockdown prediction across Arc’s three held-out test lines.",
+    "criterion": "Place first, second or third in the official 2026 Virtual Cell Challenge final ranking. The final score is the unweighted mean of six normalized metrics in each of AC16, MOLM13 and U-87MG on the 300-knockdown test panel.",
+    "set_by": "Arc Institute, 2026 Virtual Cell Challenge prizes.",
+    "set_by_kind": "prize",
+    "threshold_quote": "The top three models submitted to the Challenge will win prizes",
+    "threshold_ref": 13,
+    "refs": [
+     10,
+     13
     ],
     "status": "active",
     "replaced_by": [],
@@ -372,10 +426,7 @@
    }
   ],
   "measures": [],
-  "not_found": [
-   "The 2026 JCVI-syn3A article's abstract and correction record were accessible, but publisher full texts returned access errors, leaving the correction's substance unresolved.",
-   "No published final-test scores establishing replicate-level performance on the 2026 benchmark were found through November 14, 2026."
-  ],
+  "not_found": [],
   "references": [
    {
     "id": 1,
@@ -502,11 +553,82 @@
     "issue": "9",
     "pages": "2780-2781",
     "citation_source": "crossref"
+   },
+   {
+    "id": 10,
+    "kind": "web",
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+    "doi": null,
+    "title": "Virtual Cell Challenge 2026: Winners and Wrap-Up",
+    "authors": "Arc Institute",
+    "container": "Arc Institute",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "web",
+    "url": "https://arcinstitute.org/news/behind-the-data-virtual-cell-challenge-2026",
+    "doi": null,
+    "title": "Generating high-quality Perturb-seq data for the 2026 Virtual Cell Challenge",
+    "authors": "Arc Institute",
+    "container": "Arc Institute",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42648290/",
+    "doi": "10.1016/j.cell.2026.08.004",
+    "title": "Virtual Cell Challenge 2026: Benchmarking zero-shot generalization across cellular contexts",
+    "authors": "Adduri A, Burke D, Caputo J, Datlinger P, Dobin A, Eraslan B, et al.",
+    "container": "Cell",
+    "year": "2026",
+    "volume": "189",
+    "issue": "19",
+    "pages": "5827-5830",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 13,
+    "kind": "web",
+    "url": "https://virtualcellchallenge.org/",
+    "doi": null,
+    "title": "Virtual Cell Challenge 2026",
+    "authors": "Arc Institute",
+    "container": "Virtual Cell Challenge",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://sunneyxielab.org/data/publications/2022/MALBAC-DT_pnas.2206938119.pdf",
+    "doi": "10.1073/pnas.2206938119",
+    "title": "Correlated gene modules uncovered by high-precision single-cell transcriptomics",
+    "authors": "Chapman AR, Lee DF, Cai W, Ma W, Li X, Sun W, et al.",
+    "container": "Proc. Natl. Acad. Sci. U.S.A.",
+    "year": "2022",
+    "volume": "119",
+    "issue": "51",
+    "pages": null,
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
-   "m1",
+   "m4",
    "m2",
+   "m5",
    "m3"
   ],
   "results": [
@@ -528,15 +650,57 @@
     "milestone": "m2",
     "case": null,
     "verdict": "met",
-    "finding": "Altos Labs’ go-with-the-flow ranked first by average rank across seven metrics among 50 final entries.",
-    "detail": "Arc awarded the Generalist Prize on December 6, 2025. The team also fine-tuned on an H1 embryonic stem-cell dataset targeting challenge test-set perturbations.",
-    "quote": "The Altos Labs team achieved the highest average ranking across seven metrics\n        (three challenge metrics plus four metrics from the\nS\ntate\npaper) among the 50 final entries with the highest scores on the challenge\n        metrics, demonstrating robust performance rather than optimization for any\n        single target.",
+    "finding": "Altos Labs’ go-with-the-flow ranked first by average rank across seven metrics among 50 finalists for held-out H1 knockdowns.",
+    "detail": null,
+    "quote": "The Altos Labs team achieved the highest average ranking across seven metrics\n        (three challenge metrics plus four metrics from the\nS\ntate\npaper) among the 50 final entries with the highest scores on the challenge\n        metrics",
     "checked": true,
-    "confirmed": false,
+    "confirmed": true,
     "peer_reviewed": false,
     "ref": 3,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "met",
+    "finding": "After p53 knockdown in U2OS cells, the 197-gene expression module had a 16-percentage-point higher downregulation rate than the ChIP-seq consensus set.",
+    "detail": "The milestone allows the shRNA knockdown used in the study. The supplied text does not give the size of the ChIP-seq consensus set.",
+    "quote": "Whereas 49% of genes in the p53 module were down-regulated upon p53 knockdown, this was only the case for 33% of genes from a consensus of ChIP-seq studies",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "met",
+    "finding": "BioInsight AI Lab’s CellularAI algorithm placed first in Arc’s 2026 final ranking on the 300-knockdown test panel.",
+    "detail": null,
+    "quote": "This year's winning teams are BioInsight AI Lab from Illumina (first place), FlowState (second place), and X-team from Xaira Therapeutics (third place).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Illumina’s CellularAI Algorithm scored 0.4399 overall on Arc’s 2026 final test across 300 CRISPRi knockdowns per line in three held-out lines.",
+    "detail": null,
+    "quote": "The winning entry, CellularAI Algorithm from Illumina, scored 0.440 on these three held-out lines.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
@@ -548,14 +712,140 @@
     "by": "gpt-6.1-terra"
    },
    {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "m4",
+    "hash": "d4f4606d4815",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "m2",
+    "hash": "760df922d7dd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "m5",
+    "hash": "755c3745f6dd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "m3",
+    "hash": "d607411473ec",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "completion",
+    "hash": "5e91dd961322",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+    "milestone": "m4",
+    "hash": "d4f4606d4815",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
     "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
     "milestone": "m2",
-    "hash": "429eb8abbd6a",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "760df922d7dd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+    "milestone": "m5",
+    "hash": "755c3745f6dd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+    "milestone": "m3",
+    "hash": "d607411473ec",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+    "milestone": "completion",
+    "hash": "5e91dd961322",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://web.stanford.edu/group/covert/publicationpdfs/Karr2012a.pdf",
+    "milestone": "m4",
+    "hash": "d4f4606d4815",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://web.stanford.edu/group/covert/publicationpdfs/Karr2012a.pdf",
+    "milestone": "m2",
+    "hash": "760df922d7dd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://web.stanford.edu/group/covert/publicationpdfs/Karr2012a.pdf",
+    "milestone": "m5",
+    "hash": "755c3745f6dd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://web.stanford.edu/group/covert/publicationpdfs/Karr2012a.pdf",
+    "milestone": "m3",
+    "hash": "d607411473ec",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://web.stanford.edu/group/covert/publicationpdfs/Karr2012a.pdf",
+    "milestone": "completion",
+    "hash": "5e91dd961322",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9907105/",
+    "milestone": "m4",
+    "hash": "d4f4606d4815",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+    "milestone": "m5",
+    "hash": "755c3745f6dd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+    "milestone": "m3",
+    "hash": "d607411473ec",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+    "milestone": "completion",
+    "hash": "5e91dd961322",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -602,20 +892,108 @@
     "date": "2026-11-14",
     "actor": "atlas.page",
     "action": "result on m2 from reference 3: quote is 325 characters, over its limit of 320; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "definition = \"Given a target gene and RNA profiles from unperturbed cells, a model predicts how expression of other genes changes when CRISPR interference reduces transcription of the target. Zero-shot prediction here means the model has no knockdown-response training data from the cell context being predicted. The goal is agreement with measured responses at the level obtained by comparing independent halves of the experiment.\". Reason: The definition needs to identify the model’s inputs and distinguish predicting downstream responses from predicting repression of the target itself."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"One genetic screen spanning six cultured cell lines required RNA profiles from more than 30 million cells. Some primary cells cannot be expanded in culture, and diseased cells can lose the tissue conditions that shape their response. A knockdown measured in a readily cultured line can therefore miss an effect specific to the cells of interest. Reliable predictions would let biologists use those measurements to prioritize disease mechanisms and treatment targets for experimental validation.\". Reason: The current paragraph gives benchmark dimensions but leaves out the experimental burden, the cells that screens cannot readily reach, and the decision a prediction would support."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Arc Virtual Cell Initiative Team and Hani Goodarzi, 2026: \"Participants will build models to predict gene knockdown responses in a new Arc-generated dataset comprising unseen cell lines.\". Reason: Arc’s 2026 challenge paper explicitly names prediction in unseen cell lines, a narrower goal than the existing initiative statements."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit completion: title = \"One model reaches the replicate reference on all six metrics in each of three held-out cell lines.\"; criterion = \"Using the non-targeting controls and target list, one model predicts raw RNA counts for 400 cells per knockdown, for all 300 knockdowns in each of AC16, MOLM13 and U-87MG, on the 18,533-gene axis. Training excludes perturbation-response data from those three lines. Using Arc\\u2019s 2026 final-test reference bundles, each of the six normalized scores in each line must be at least 1.0. That reference is the mean agreement across five disjoint half-split comparisons within the line.\"; set_by = \"Technology Atlas. Arc defines the replicate reference and competition ranking. No external body identified sets the all-18-scores completion threshold.\"; set_by_kind = \"atlas\"; basis = \"Arc withheld its response measurements but allowed external training data. Published U-87MG measurements covered 21 of the test targets, so competition eligibility alone does not establish the Atlas training condition. Teams could also see per-line test scores and resubmit. Arc\\u2019s highest final mean was 0.4399, below the mean that meeting all 18 thresholds would require.\"; refs = [1, 2, 6, 10, 13]. Reason: The final report identifies the three test lines, documents score feedback during submissions, and distinguishes Arc’s external-data policy from the Atlas restriction on training."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "retire m1. Reason: The bacterial growth-rate comparison measures a different phenotype and supplies no test of predicted RNA-expression responses after knockdown."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"Unperturbed U2OS cells predict genes downregulated by p53 knockdown better than a DNA-binding map.\". Reason: The single-target U2OS experiment supplies a laboratory demonstration in which a prediction from unperturbed human cells can be checked against measured RNA changes."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"Rank first by average rank among the 50 final entries with the highest challenge scores for held-out knockdowns in H1 human embryonic stem cells. The seven metrics are differential-expression score, perturbation-discrimination score, mean absolute error, Pearson delta correlation, Spearman correlation of log fold change, area under the precision-recall curve, and Spearman correlation of effect size.\". Reason: The prize recipient, award date, and publication status are results and do not belong in the criterion."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m2: \"A model ranks in the top three for knockdown prediction across Arc’s three held-out test lines.\". Reason: The 2026 final prizes mark demonstrated cross-line prediction between the within-line prize and the still-unreached aggregate replicate reference."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: title = \"A model averages at least 1.0 across six metrics and three held-out lines on Arc\\u2019s 2026 final test.\"; refs = [1, 2, 6, 10]. Reason: Calling the final test blind obscures the per-line score feedback that Arc reports teams could use before resubmitting."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 1. Reason: Arc’s November 19 final ranking establishes that no official entry attained even a mean score of 1.0."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 0. Reason: The correction concerns a minimal-cell simulation whose growth measurements fall outside the knockdown-expression milestones."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 11 of 11 proposed operations from BIO-04-revise-20261127T150317060394Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: completion, m4, m2, m5."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 3 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 2 found, 0 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 3 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 4 candidates returned, 0 dropped as sources already used, 4 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 4 of 4 new candidates, without search. Skipped: 2 no readable saved copy. Dropped rows: 1 partial on completion. Replaced 1 earlier rows. Added 4 results: 1 from sources already used, 3 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 4 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-14"
- },
- "review": {
-  "state": "published",
-  "note": null,
-  "into": null,
-  "at": "2026-11-14",
-  "log": [
-   {
-    "date": "2026-11-14",
-    "state": "published"
-   }
-  ]
+  "results_run": "2026-11-27"
  }
 }
