@@ -355,9 +355,12 @@
   "title": "Molecular crystal structure prediction with free-energy ranking",
   "definition": "Molecular crystal structure prediction generates candidate packings from chemical structures and specified composition, temperature and pressure, then orders polymorphs—different packings of the same compound—by free energy, which determines equilibrium stability. The scope includes flexible molecules, salts, hydrates, solvates, cocrystals and disorder.",
   "goal": {
-   "need": "Crystal form affects pharmaceutical dissolution and processing. In Zhou et al.'s validation of 66 molecules, competing structures occupied energy ranges comparable to calculation errors, preventing a confident room-temperature stability assignment for agrochemical target XXXI.",
+   "need": "In 1998, 70,000 people worldwide were taking ritonavir when a slower-dissolving crystal form disrupted capsule production. Production shifted to liquid to maintain supply. Drug manufacturers screen for crystal forms, but no screen can exhaust the possible crystallization conditions. Predicting a more stable form that a screen has missed would give manufacturers a specific form to test before choosing a formulation. Which form actually crystallizes also depends on how readily it nucleates and grows.",
    "need_refs": [
-    1
+    10,
+    1,
+    11,
+    4
    ],
    "figures": {
     "caption": "Calculated energy scales reported by Zhou et al. on 5 March 2025",
@@ -424,10 +427,10 @@
   "milestones": [
    {
     "id": "m1",
-    "title": "An observed crystal is recovered within 0.50 Å over at least 25 molecules and ranks in the top ten.",
-    "criterion": "Recover an observed packing with root-mean-square atomic displacement below 0.50 Å over at least 25 molecules, ranked among the top ten candidates. On 5 March 2025, Zhou et al. reported this retrospective result for all 33 single-form molecules; this subset does not establish performance for the other listed classes.",
-    "set_by": "Schrödinger-led validation protocol, Zhou et al., Results; published for the single-form molecular subset.",
-    "set_by_kind": "protocol",
+    "title": "A known packing ranks in the top ten with atomic RMSD below 0.50 Å over at least 25 molecules.",
+    "criterion": "For a compound with one known target form having one formula unit per asymmetric unit (Z′ = 1), generate and rank candidate packings. A candidate in the top ten must match the target with a root-mean-square atomic displacement below 0.50 Å after overlay of a spherical cluster of at least 25 molecules.",
+    "set_by": "Atlas fallback based on the performance reported by Zhou et al. for their single-target-form subset. No external protocol was identified that prescribes this combination as a pass rule.",
+    "set_by_kind": "atlas",
     "threshold_quote": "better than 0.50 Å for a cluster of at least 25 molecules was sampled and ranked among the top 10",
     "threshold_ref": 1,
     "refs": [
@@ -440,23 +443,22 @@
    {
     "id": "m2",
     "title": "A blind molecular-crystal search recovers a withheld packing among at most 1,500 candidates.",
-    "criterion": "Recover a withheld packing among at most 1,500 candidates using CCDC structural matching. The 2024 report recorded matches for drug-candidate XXXII Form A in 3/13 submissions, morpholine-salt XXXIII Form A in 5/14, and cocrystal XXX Form A in 2/13; the cocrystal results included a disordered-structure prediction. In the 2016 test, 1/8 submissions recovered a chloride salt hydrate under that test's 100-candidate protocol.",
-    "set_by": "CCDC, seventh blind-test generation protocol, §2.5; the salt-hydrate result used the sixth-test protocol.",
+    "criterion": "Submit at most 1,500 generated structures per target before disclosure. Under the standard seventh-test comparison, simulated powder X-ray diffraction patterns must exceed 70% similarity. The COMPACK overlay must match all 30 molecules with root-mean-square atomic displacement below 1.0 Å, using 35% distance and 35° angle tolerances, excluding hydrogen atoms and disallowing molecular differences. Confirm the match visually. Apply the organizers’ stated exceptions for individual targets, including separate comparisons with the components of a disordered structure.",
+    "set_by": "Cambridge Crystallographic Data Centre, seventh blind-test structure generation report, §§2.5 and 2.7.",
     "set_by_kind": "protocol",
-    "threshold_quote": "a list of up to 1500 generated structures",
+    "threshold_quote": "If the number of molecules overlaid was 30, and RMSD < 1.0 Å, we consider the structures to match.",
     "threshold_ref": 4,
     "refs": [
-     4,
-     6
+     4
     ],
     "status": "active",
     "replaced_by": [],
-    "threshold_checked": null
+    "threshold_checked": true
    },
    {
     "id": "m3",
-    "title": "Blind rankings place observed molecular crystals near the calculated minimum within expected errors.",
-    "criterion": "Using supplied sets of 100 or 500 structures, rank observed forms at or near the global minimum within the method's expected error bars. No universal numerical tolerance was specified. In the 2024 report, periodic-DFT methods placed flexible drug-candidate XXXII's observed forms more than 4 kJ/mol above that minimum at low and ambient temperatures.",
+    "title": "A blind ranking places an observed form within the method’s expected error of the supplied set’s minimum.",
+    "criterion": "Rank the supplied set of 100 or 500 candidate structures for a target. Compare the calculated energy of each experimentally observed form represented in that set with the lowest calculated energy in the same set. Assess proximity using the expected error of the ranking method.",
     "set_by": "CCDC, seventh blind-test ranking report, §6.1; neutral compounds and a morpholine salt.",
     "set_by_kind": "protocol",
     "threshold_quote": "ranked at or close to the global minimum",
@@ -471,13 +473,28 @@
    {
     "id": "m4",
     "title": "Blind free-energy rankings reproduce measured polymorph stability relationships.",
-    "criterion": "Reproduce measured polymorph stability relationships in the supplied-structure ranking exercise. In the 2024 report, 14/17 groups correctly ordered morpholine-salt XXXIII's two forms. The five-target exercise contained no hydrate, solvate or cocrystal and supplied candidate structures rather than testing the complete prediction workflow.",
-    "set_by": "CCDC, seventh blind-test ranking report, §6.1; polymorphic targets XXXI–XXXIII.",
+    "criterion": "For a blind submission that calculates free energies, compare the predicted order of the observed polymorphs in the supplied set with their experimentally established stability relationship at the corresponding temperature. For each pair with an established order, the experimentally more stable form must have the lower calculated free energy.",
+    "set_by": "Cambridge Crystallographic Data Centre, seventh blind-test ranking report, §§1.3.4, 2.4 and 6.1. The CCDC assessed relative stability across ranking methods. This milestone applies that assessment to free-energy submissions.",
     "set_by_kind": "protocol",
     "threshold_quote": "correctly reproduce the relative stability relationship observed experimentally",
     "threshold_ref": 5,
     "refs": [
      5
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m5",
+    "title": "A blind prediction recovers a withheld organic crystal packing in at most three proposed structures.",
+    "criterion": "Starting from the atomic connectivity of the target compound, submit at most three predicted structures before disclosure. At least one must reproduce a withheld experimental packing according to the blind-test evaluators.",
+    "set_by": "Cambridge Crystallographic Data Centre, 1999 blind-test protocol reported by Lommerse et al.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "propose at most three structures for each compound.",
+    "threshold_ref": 12,
+    "refs": [
+     12
     ],
     "status": "active",
     "replaced_by": [],
@@ -576,20 +593,6 @@
    },
    {
     "id": 7,
-    "kind": "journal",
-    "url": "https://www.nature.com/articles/s41467-025-57479-1",
-    "doi": null,
-    "title": "https://www.nature.com/articles/s41467-025-57479-1",
-    "authors": "",
-    "container": null,
-    "year": "",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "model"
-   },
-   {
-    "id": 8,
     "kind": "report",
     "url": "https://discovery.ucl.ac.uk/id/eprint/1524748/1/Rona%20Watson%20Thesis%20-%20July%202016%20-%20corrections%20-%20BW-signed.pdf",
     "doi": null,
@@ -603,7 +606,7 @@
     "citation_source": "model"
    },
    {
-    "id": 9,
+    "id": 8,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12593401/",
     "doi": "10.1021/acs.cgd.5c01001",
@@ -617,7 +620,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 10,
+    "id": 9,
     "kind": "journal",
     "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
     "doi": "10.1107/S2052520624002774",
@@ -629,71 +632,58 @@
     "issue": "6",
     "pages": "595-605",
     "citation_source": "crossref"
+   },
+   {
+    "id": 10,
+    "kind": "web",
+    "url": "https://gwern.net/doc/biology/2000-iapac-norvir/abt_lichter.html",
+    "doi": null,
+    "title": "Presentation 3, Norvir Community Update - 10/15/98",
+    "authors": "Steve Lichter, with additional comments by Eugene Sun, Bill Calhoun and John Bauer",
+    "container": "International Association of Physicians in AIDS Care",
+    "year": "1998",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4525153/",
+    "doi": "10.1038/ncomms8793",
+    "title": "Combined crystal structure prediction and high-pressure crystallization in rational pharmaceutical polymorph screening",
+    "authors": "Neumann MA, van de Streek J, Fabbiani FPA, Hidber P, Grassmann O",
+    "container": "Nat Commun",
+    "year": "2015",
+    "volume": "6",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://journals.iucr.org/paper?buy=yes&cnor=bk0070",
+    "doi": "10.1107/S0108768100004584",
+    "title": "A test of crystal structure prediction of small organic molecules",
+    "authors": "Lommerse JPM, Motherwell WDS, Ammon HL, Dunitz JD, Gavezzotti A, Hofmann DWM, et al.",
+    "container": "Acta Crystallogr B Struct Sci",
+    "year": "2000",
+    "volume": "56",
+    "issue": "4",
+    "pages": "697-714",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
    "m1",
+   "m5",
    "m2",
    "m3",
    "m4"
   ],
   "results": [
-   {
-    "milestone": "m1",
-    "case": "Neutral molecular crystals",
-    "verdict": "met",
-    "finding": "All 33 single-form molecules had a matching predicted structure ranked in the top 10.",
-    "detail": "The retrospective matches had RMSD below 0.50 Å over clusters of at least 25 molecules.",
-    "quote": "In all cases, a predicted structure with RMSD\nN\n(RMSD of a spherical cluster of N molecules following the CSD standard) better than 0.50 Å for a cluster of at least 25 molecules was sampled and ranked among the top 10 of the predicted structures.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m2",
-    "case": "Neutral molecular crystals",
-    "verdict": "partial",
-    "finding": "In one blinded flupyradifurone study, the lowest-energy prediction matched the withheld Mod I structure at 0.12 Å RMSD over 32 molecules.",
-    "detail": "The text does not establish a limit of 1,500 candidates or specify that the match used CCDC structural matching.",
-    "quote": "The lowest energy predicted structure matches very well with the only known Z’ = 1 experimental structure Mod I (RMSD\n32\nof 0.12Å between predicted and experimental structure as shown in Fig.\n7e\n), and simulated PXRD also agrees well with the experimental spectra (Fig.\n7f\n).",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m1",
-    "case": "Cocrystals",
-    "verdict": "met",
-    "finding": "One cocrystal (XXV) was recovered with a 30-molecule RMSD of 0.361 Å and ranked first.",
-    "detail": "The predicted global minimum matched the experimental structure; the thesis also reports a free-energy estimate for the crystal energy landscape.",
-    "quote": "Figure 89. 30 molecule overlay of the experimental structure revealed by the CCDC (by element) \nwith the hypothetical global minimum P2 1/c structure from both List 1 and List 2, rmsdn 30 = \n0.361 Å.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Neutral molecular crystals",
-    "verdict": "partial",
-    "finding": "Target XXVII: AIMNet2 ranked the experimental-like structure first among 100 candidates by free energy.",
-    "detail": "The supplied set did not contain the experimental structure determined at 90 K; it contained four structures with the same core packing but different isopropyl conformations. Thus the result does not establish the criterion for the observed form itself.",
-    "quote": "Instead,\nfour structures that exhibited the same core packing but varied in\ntheir isopropyl conformations were included.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
    {
     "milestone": "m2",
     "case": "Neutral molecular crystals",
@@ -737,261 +727,807 @@
     "judged_on": "2026-11-15"
    },
    {
-    "milestone": "m3",
+    "milestone": "m1",
     "case": "Neutral molecular crystals",
-    "verdict": "partial",
-    "finding": "In four neutral blind targets, XXXII's observed forms lay 6–7 kJ/mol above the minimum (ranks 22/26), unlike rigid XXVII/XXVIII (1st/2nd).",
-    "detail": "Supplied 100/500 candidate sets; rankings mixed across neutral targets and no universal numerical tolerance was specified. Flexible XXXI/XXXII were high; rigid XXVII/XXVIII were near.",
-    "quote": "Here, both forms were found to lie 6–7 kJ mol −1 in energy above the global minimum. The more stable form B was ranked 22nd in energy, while form A was ranked 26th, recovering the correct experimental ordering, but with a predicted energy difference of only 0.4 kJ mol −1 separating the two forms.",
+    "verdict": "met",
+    "finding": "All 33 single-target compounds had a qualifying top-ten packing match.",
+    "detail": null,
+    "quote": "In all cases, a predicted structure with RMSD\nN\n(RMSD of a spherical cluster of N molecules following the CSD standard) better than 0.50 Å for a cluster of at least 25 molecules was sampled and ranked among the top 10 of the predicted structures.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m3",
-    "case": "Salts",
-    "verdict": "met",
-    "finding": "For organic salt XXXIII (500 supplied candidates), observed Form B ranked 1st and Form A 6th (<5 kJ/mol above B).",
-    "detail": "Both observed forms near the minimum; Form A within the accepted polymorph window. Ranking used supplied candidate structures, no thermal correction.",
-    "quote": "Finally, for compound XXXIII, Fig. 4 ▸ ( e ) shows that form B is correctly ranked as the most stable of the candidate structures, constituting another successful prediction. Form A is also found to be a fairly stable structure, ranked sixth in energy",
+    "milestone": "m5",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "For one blind flupyradifurone target, withheld Mod I matched the first-ranked prediction.",
+    "detail": null,
+    "quote": "The lowest energy predicted structure matches very well with the only known Z’ = 1 experimental structure Mod I (RMSD\n32\nof 0.12Å between predicted and experimental structure as shown in Fig.\n7e\n), and simulated PXRD also agrees well with the experimental spectra (Fig.\n7f\n).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "For one blind flupyradifurone target, withheld Mod I matched at 0.12 Å RMSD.",
+    "detail": "The 42 structures reported for flupyradifurone count candidates in an energy window, leaving the total sent to Bayer unspecified.",
+    "quote": "The lowest energy predicted structure matches very well with the only known Z’ = 1 experimental structure Mod I (RMSD\n32\nof 0.12Å between predicted and experimental structure as shown in Fig.\n7e\n), and simulated PXRD also agrees well with the experimental spectra (Fig.\n7f\n).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Neutral molecular crystals",
     "verdict": "partial",
-    "finding": "Post-blind thermal free-energy corrections made XXXI Form B the global minimum (Form A major 3rd, <0.5 kJ/mol above); not a blind ranking.",
-    "detail": "Authors state free-energy corrections were not included in blind submission; retrospective only. XXXII observed forms remained high even after correction.",
-    "quote": "However, using free energies, form B is successfully predicted to be the global minimum structure, while the major component of form A is ranked third, <0.5 kJ mol −1 above form B.",
+    "finding": "For two flupyradifurone polymorphs, calculated free energies reproduce the measured order below 361 K.",
+    "detail": null,
+    "quote": "These results are consistent with Bayer’s experimental findings that Mod II and Mod I are monotropic polymorphs with Mod I more stable at all temperatures below its melting point of 361 K.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "Mefenamic acid form I, one Z′ = 1 target, had two candidate packings near the lattice-energy minimum.",
+    "detail": "The numerical overlay in Figure 20 is between generated structures #1MA_128 and #2MA_978. Table 9 is listed as comparing the search results with experiment, but its values are absent from the excerpt.",
+    "quote": "The two structures around the global minimum are both isostructural with MA \nform I.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Cocrystals",
+    "verdict": "partial",
+    "finding": "For one cocrystal target, XXV, the top-ranked prediction matched the experimental packing with a 30-molecule RMSD of 0.361 Å.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Cocrystals",
+    "verdict": "partial",
+    "finding": "For one blind cocrystal target, XXV, the withheld experimental packing ranked first.",
+    "detail": "Table 30 describes nine ranked structures on List 1, but the excerpt does not specify how many were formally submitted.",
+    "quote": "The CSP methodology was tested by participation in the CCDC blind test and was \nsuccessful in predicting the observed crystal structure o f the cocrystal XXV as the global \nminimum.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Cocrystals",
+    "verdict": "partial",
+    "finding": "For one blind cocrystal target, XXV, the recovered packing had a 30-molecule RMSD of 0.361 Å.",
+    "detail": "The comparison comes from the sixth CCDC blind test. The excerpt does not document the 35% distance and 35° angle tolerances, hydrogen exclusion, or prohibition on molecular differences for this overlay.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "XXVII’s single known Z′ = 1 packing ranked 297th among 1,500 generated candidates.",
+    "detail": null,
+    "quote": "The\nexperimental form (90 K) is ranked much higher in energy (ranked 297/1500),\nnearly 13 kJ/mol above the minimum energy structure.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "XXXI’s major Form A disorder component matched at rank 3 among 1,500 blind predictions.",
+    "detail": null,
+    "quote": "form (ranked 3/1500) is correctly ranked as more stable than the",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "Across XXVII and XXXI, four neutral packings or disorder components were recovered from 1,500 blind candidates per target.",
+    "detail": "The 30-molecule RMSDs reported for relaxed experimental structures in Table 2 do not establish the submitted candidates’ COMPACK results.",
+    "quote": "The experimental\nform of Target XXVII was successfully generated\nduring the structure generation phase.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Hydrates and solvates",
+    "verdict": "partial",
+    "finding": "The blind search recovered zero matches to XXXI’s channel solvate among 1,500 submitted candidates.",
+    "detail": null,
+    "quote": "The solvent stabilized Form C, which is expected\nto be relatively high in energy due to its porous nature, was not\ngenerated by any of the participants.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Hydrates and solvates",
+    "verdict": "partial",
+    "finding": "XXXI’s channel solvate had zero matches in the 1,500-structure blind submission.",
+    "detail": null,
+    "quote": "The solvent stabilized Form C, which is expected\nto be relatively high in energy due to its porous nature, was not\ngenerated by any of the participants.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "All three included experimental structures of XXXI lay within 5 kJ/mol of the minimum in the 100-candidate blind set.",
+    "detail": null,
+    "quote": "All three forms were within an energy window\nof less than 5 kJ/mol of the global minimum.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Salts",
+    "verdict": "met",
+    "finding": "Both observed forms of salt XXXIII in the 500-candidate set lay within 8.5 kJ/mol of the lattice-energy minimum.",
+    "detail": "The verdict uses the lattice-energy submission and its reported DFT benchmark error. The paper also calls XXXIII a cocrystal, but explicitly identifies proton transfer and salt formation in both polymorphs.",
+    "quote": "on both lattice energy and free energy, about 5 and 8.1 kJ/mol above\nthe global minimum. Form A was ranked as #60 based on lattice energy,\napproximately 8.5 kJ/mol above the global minimum",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "XXXI Form B ranked 10th among 100 blind AIMNet2 free-energy candidates at 300 K, below the major component of Form A.",
+    "detail": "The channel solvate Form C was excluded from the supplied set.",
+    "quote": "Form B was ranked as #10 based on both lattice\nenergy and free energy.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Salts",
-    "verdict": "met",
-    "finding": "In the blind ranking of salt XXXIII (500 candidates), observed Form B ranked above Form A (1st vs 5th/6th), reproducing B-more-stable ordering.",
-    "detail": "Ranking used supplied structures; no thermal free-energy correction applied for XXXIII. Correctly ordered the measured B>A relationship.",
-    "quote": "Finally, for compound XXXIII, Fig. 4 ▸ ( e ) shows that form B is correctly ranked as the most stable of the candidate structures, constituting another successful prediction. Form A is also found to be a fairly stable structure, ranked sixth in energy",
+    "verdict": "partial",
+    "finding": "For the two observed forms of salt XXXIII in a 500-candidate set, the blind ranking put B 2.6 kJ/mol below A.",
+    "detail": "The diffraction structures were measured at 296 K for A and 297 K for B. The free-energy calculation used 300 K.",
+    "quote": "AIMNet2 correctly ranked\nForm B as more stable than Form A, however both forms were ranked\nrelatively high above the global minimum.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "The sole observed XXVIII form was at the minimum among 500 supplied candidates in the published reranking (0 kJ/mol above minimum).",
+    "detail": "The paper uses an empirical polymorph stability window for context. The blind submission used looser geometry convergence for much of the candidate set.",
+    "quote": "The crystal-energy landscape in Fig. 4  ▸  ( b ) shows that the experimental seed structure was ranked as the most stable candidate, again indicating a successful crystal structure prediction.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Salts",
+    "verdict": "partial",
+    "finding": "For salt XXXIII, form A was 5.2 kJ/mol above the minimum of 500 candidates in the revised 50X/light ranking.",
+    "detail": "The blind submission used the 50X functional for XXXIII. The numerical gap is from the revised calculations in Table 3.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "For XXXI at 298 K, form B was lower in free energy than the major component of A by <0.5 kJ/mol in a 16-candidate subset.",
+    "detail": "The XXXII free-energy values and ordinal ranks conflict in the supplied text, so they do not establish a consistent ordering.",
+    "quote": "However, using free energies, form B is successfully predicted to be the global minimum structure, while the major component of form A is ranked third, <0.5 kJ mol −1  above form B.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Salts",
+    "verdict": "partial",
+    "finding": "In the 500-candidate XXXIII salt ranking, stable form B was 4.6 kJ/mol below form A in GGA/light electronic energy.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "For one neutral target, XXII, 21 submissions were evaluated and the best rank was 1.",
+    "detail": "The 0.166 Å overlay is shown in Figure 7. The quoted passage reports the ranking result.",
+    "quote": "with all but one of those ranking the known experimental structure within the top eight most likely or stable structures and four ranking it as number one.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Salts",
+    "verdict": "partial",
+    "finding": "Chloride salt hydrate XXIV ranked 2nd in the sole matching submission among eight attempts.",
+    "detail": "XXIV is the same salt hydrate recorded under Hydrates and solvates.",
+    "quote": "Of the eight full submissions for this target system, only the method of Neumann, Kendrick and Leusen generated the known experimental structure, ranking it as the second most stable structure with the PBE functional plus the Neumann–Perrin dispersion correction.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Hydrates and solvates",
+    "verdict": "partial",
+    "finding": "Hydrate XXIV ranked 2nd in the sole matching submission among eight attempts.",
+    "detail": "The hydrate result and the salt result refer to the same target.",
+    "quote": "Of the eight full submissions for this target system, only the method of Neumann, Kendrick and Leusen generated the known experimental structure, ranking it as the second most stable structure with the PBE functional plus the Neumann–Perrin dispersion correction.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Cocrystals",
+    "verdict": "partial",
+    "finding": "Cocrystal XXV reached rank 1 across 14 generation attempts.",
+    "detail": null,
+    "quote": "with three predictions (van Eijck; Pantelides, Adjiman  et al. ; Price  et al. ) ranking it as being the most stable structure, and the worst rank being sixth.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "Neutral target XXII was recovered at rank 1 by four of 21 submissions.",
+    "detail": null,
+    "quote": "and four ranking it as number one.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Salts",
+    "verdict": "partial",
+    "finding": "Chloride salt hydrate XXIV was recovered at rank 2 in one of eight submissions.",
+    "detail": null,
+    "quote": "only the method of Neumann, Kendrick and Leusen generated the known experimental structure, ranking it as the second most stable structure",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Hydrates and solvates",
+    "verdict": "partial",
+    "finding": "Hydrate XXIV was recovered at rank 2 in one of eight submissions.",
+    "detail": "This is the same target as the Salts result.",
+    "quote": "only the method of Neumann, Kendrick and Leusen generated the known experimental structure, ranking it as the second most stable structure",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Cocrystals",
+    "verdict": "partial",
+    "finding": "Cocrystal XXV reached rank 1 in three of 14 blind prediction attempts.",
+    "detail": null,
+    "quote": "with three predictions (van Eijck; Pantelides, Adjiman  et al. ; Price  et al. ) ranking it as being the most stable structure, and the worst rank being sixth.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "Neutral target XXII was recovered in 12 of 21 blind submissions.",
+    "detail": null,
+    "quote": "the experimental crystal structure was successfully generated and ranked by 12 out of 21 submissions",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Salts",
+    "verdict": "partial",
+    "finding": "Chloride salt hydrate XXIV was recovered in one of eight blind submissions.",
+    "detail": null,
+    "quote": "Of the eight full submissions for this target system, only the method of Neumann, Kendrick and Leusen generated the known experimental structure",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Hydrates and solvates",
+    "verdict": "partial",
+    "finding": "Hydrate XXIV was recovered in one of eight blind submissions.",
+    "detail": "This is the same target as the Salts result.",
+    "quote": "Of the eight full submissions for this target system, only the method of Neumann, Kendrick and Leusen generated the known experimental structure",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Cocrystals",
+    "verdict": "partial",
+    "finding": "Cocrystal XXV was recovered in five of 14 blind prediction attempts.",
+    "detail": null,
+    "quote": "In total, 14 attempted predictions were made for (XXV), with five groups generating the experimental structure",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "For XXIII, which has five known polymorphs, blind Helmholtz reranking placed form D 2nd.",
+    "detail": null,
+    "quote": "improving the rank of  D  to second.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Cocrystals",
+    "verdict": "partial",
+    "finding": "For cocrystal XXV, the better of two blind rerankings placed the observed form 1st.",
+    "detail": null,
+    "quote": "The re-ranking submissions of Brandenburg & Grimme, and Tkatchenko  et al.  ranked it as being the second-most or most stable structure, respectively.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Neutral molecular crystals",
+    "verdict": "partial",
+    "finding": "For XXIII, with five known polymorphs, blind Helmholtz ranking changed the B–D order at 300 K.",
+    "detail": "The paper reports a change for the B–D pair. The experimental stability maximum changes from A at 257 K to D at 293 K.",
+    "quote": "changed the relative ordering of the  B  and  D  polymorphs, improving the rank of  D  to second.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://www.nature.com/articles/s41467-025-57479-1",
     "milestone": "m1",
-    "hash": "5a42f150926c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "36baa7842ea9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-025-57479-1",
+    "milestone": "m5",
+    "hash": "048e363362db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-025-57479-1",
     "milestone": "m2",
-    "hash": "5e012fb41137",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "bab3f995adfd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-025-57479-1",
     "milestone": "m3",
-    "hash": "b44025107ece",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9d714d81b609",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-025-57479-1",
     "milestone": "m4",
-    "hash": "9b81f1017d89",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "dd8936130cf3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-025-57479-1",
     "milestone": "completion",
     "hash": "c86e13ccd9f1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9.pdf",
     "milestone": "m1",
-    "hash": "5a42f150926c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "36baa7842ea9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-023-06735-9.pdf",
+    "milestone": "m5",
+    "hash": "048e363362db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9.pdf",
     "milestone": "m2",
-    "hash": "5e012fb41137",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "bab3f995adfd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9.pdf",
     "milestone": "m3",
-    "hash": "b44025107ece",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9d714d81b609",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9.pdf",
     "milestone": "m4",
-    "hash": "9b81f1017d89",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "dd8936130cf3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9.pdf",
     "milestone": "completion",
     "hash": "c86e13ccd9f1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2609.26502",
     "milestone": "m1",
-    "hash": "5a42f150926c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "36baa7842ea9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2609.26502",
+    "milestone": "m5",
+    "hash": "048e363362db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2609.26502",
     "milestone": "m2",
-    "hash": "5e012fb41137",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "bab3f995adfd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2609.26502",
     "milestone": "m3",
-    "hash": "b44025107ece",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9d714d81b609",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2609.26502",
     "milestone": "m4",
-    "hash": "9b81f1017d89",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "dd8936130cf3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2609.26502",
     "milestone": "completion",
     "hash": "c86e13ccd9f1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://discovery.ucl.ac.uk/id/eprint/1524748/1/Rona%20Watson%20Thesis%20-%20July%202016%20-%20corrections%20-%20BW-signed.pdf",
     "milestone": "m1",
-    "hash": "5a42f150926c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "36baa7842ea9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/id/eprint/1524748/1/Rona%20Watson%20Thesis%20-%20July%202016%20-%20corrections%20-%20BW-signed.pdf",
+    "milestone": "m5",
+    "hash": "048e363362db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/id/eprint/1524748/1/Rona%20Watson%20Thesis%20-%20July%202016%20-%20corrections%20-%20BW-signed.pdf",
+    "milestone": "m2",
+    "hash": "bab3f995adfd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/id/eprint/1524748/1/Rona%20Watson%20Thesis%20-%20July%202016%20-%20corrections%20-%20BW-signed.pdf",
+    "milestone": "m3",
+    "hash": "9d714d81b609",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/id/eprint/1524748/1/Rona%20Watson%20Thesis%20-%20July%202016%20-%20corrections%20-%20BW-signed.pdf",
+    "milestone": "m4",
+    "hash": "dd8936130cf3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/id/eprint/1524748/1/Rona%20Watson%20Thesis%20-%20July%202016%20-%20corrections%20-%20BW-signed.pdf",
+    "milestone": "completion",
+    "hash": "c86e13ccd9f1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12593401/",
+    "milestone": "m1",
+    "hash": "36baa7842ea9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12593401/",
+    "milestone": "m5",
+    "hash": "048e363362db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12593401/",
+    "milestone": "m2",
+    "hash": "bab3f995adfd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12593401/",
     "milestone": "m3",
-    "hash": "b44025107ece",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9d714d81b609",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12593401/",
     "milestone": "m4",
-    "hash": "9b81f1017d89",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "dd8936130cf3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12593401/",
+    "milestone": "completion",
+    "hash": "c86e13ccd9f1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
+    "milestone": "m1",
+    "hash": "36baa7842ea9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
+    "milestone": "m5",
+    "hash": "048e363362db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
+    "milestone": "m2",
+    "hash": "bab3f995adfd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
+    "milestone": "m3",
+    "hash": "9d714d81b609",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
+    "milestone": "m4",
+    "hash": "dd8936130cf3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
+    "milestone": "completion",
+    "hash": "c86e13ccd9f1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://journals.iucr.org/b/issues/2016/04/00/gp5080/",
     "milestone": "m1",
-    "hash": "5a42f150926c",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "36baa7842ea9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.iucr.org/b/issues/2016/04/00/gp5080/",
+    "milestone": "m5",
+    "hash": "048e363362db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://journals.iucr.org/b/issues/2016/04/00/gp5080/",
     "milestone": "m2",
-    "hash": "5e012fb41137",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "bab3f995adfd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://journals.iucr.org/b/issues/2016/04/00/gp5080/",
     "milestone": "m3",
-    "hash": "b44025107ece",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "9d714d81b609",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://journals.iucr.org/b/issues/2016/04/00/gp5080/",
     "milestone": "m4",
-    "hash": "9b81f1017d89",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "dd8936130cf3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://journals.iucr.org/b/issues/2016/04/00/gp5080/",
     "milestone": "completion",
     "hash": "c86e13ccd9f1",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
-   },
-   {
-    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
-    "milestone": "m1",
-    "hash": "5a42f150926c",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
-   },
-   {
-    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
-    "milestone": "m2",
-    "hash": "5e012fb41137",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
-   },
-   {
-    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
-    "milestone": "m3",
-    "hash": "b44025107ece",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
-   },
-   {
-    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
-    "milestone": "m4",
-    "hash": "9b81f1017d89",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
-   },
-   {
-    "url": "https://journals.iucr.org/b/issues/2024/06/00/aw5086/",
-    "milestone": "completion",
-    "hash": "c86e13ccd9f1",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -1053,8 +1589,88 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 7 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"In 1998, 70,000 people worldwide were taking ritonavir when a slower-dissolving crystal form disrupted capsule production. Production shifted to liquid to maintain supply. Drug manufacturers screen for crystal forms, but no screen can exhaust the possible crystallization conditions. Predicting a more stable form that a screen has missed would give manufacturers a specific form to test before choosing a formulation. Which form actually crystallizes also depends on how readily it nucleates and grows.\". Reason: The ritonavir supply disruption quantifies the stakes for patients, and the limits of experimental screening explain how prediction could inform a formulation decision."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: title = \"A known packing ranks in the top ten with atomic RMSD below 0.50 \\u00c5 over at least 25 molecules.\"; criterion = \"For a compound with one known target form having one formula unit per asymmetric unit (Z\\u2032 = 1), generate and rank candidate packings. A candidate in the top ten must match the target with a root-mean-square atomic displacement below 0.50 \\u00c5 after overlay of a spherical cluster of at least 25 molecules.\"; set_by = \"Atlas fallback based on the performance reported by Zhou et al. for their single-target-form subset. No external protocol was identified that prescribes this combination as a pass rule.\"; set_by_kind = \"atlas\"; threshold_quote = \"better than 0.50 \\u00c5 for a cluster of at least 25 molecules was sampled and ranked among the top 10\"; threshold_ref = 1; refs = [1]. Reason: Zhou et al. report the top-ten rank and strict displacement bound as a retrospective result for a particular subset, whereas the entry credits them with prescribing a pass rule."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m1: \"A blind prediction recovers a withheld organic crystal packing in at most three proposed structures.\". Reason: The first CCDC blind test assessed whether a group could select the observed packing among just three predictions, a capability the 1,500-candidate generation test does not measure."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"Submit at most 1,500 generated structures per target before disclosure. Under the standard seventh-test comparison, simulated powder X-ray diffraction patterns must exceed 70% similarity. The COMPACK overlay must match all 30 molecules with root-mean-square atomic displacement below 1.0 \\u00c5, using 35% distance and 35\\u00b0 angle tolerances, excluding hydrogen atoms and disallowing molecular differences. Confirm the match visually. Apply the organizers\\u2019 stated exceptions for individual targets, including separate comparisons with the components of a disordered structure.\"; set_by = \"Cambridge Crystallographic Data Centre, seventh blind-test structure generation report, \\u00a7\\u00a72.5 and 2.7.\"; threshold_quote = \"If the number of molecules overlaid was 30, and RMSD < 1.0\\u2005\\u00c5, we consider the structures to match.\"; threshold_ref = 4; refs = [4]. Reason: The seventh-test report specifies the diffraction and packing comparisons that count as a match, while the existing criterion mixes outcomes from two protocols."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: title = \"A blind ranking places an observed form within the method\\u2019s expected error of the supplied set\\u2019s minimum.\"; criterion = \"Rank the supplied set of 100 or 500 candidate structures for a target. Compare the calculated energy of each experimentally observed form represented in that set with the lowest calculated energy in the same set. Assess proximity using the expected error of the ranking method.\". Reason: The reference minimum is the lowest energy in the supplied candidate set, and the reported energy gap for one drug candidate is an outcome rather than a cutoff."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: criterion = \"For a blind submission that calculates free energies, compare the predicted order of the observed polymorphs in the supplied set with their experimentally established stability relationship at the corresponding temperature. For each pair with an established order, the experimentally more stable form must have the lower calculated free energy.\"; set_by = \"Cambridge Crystallographic Data Centre, seventh blind-test ranking report, \\u00a7\\u00a71.3.4, 2.4 and 6.1. The CCDC assessed relative stability across ranking methods. This milestone applies that assessment to free-energy submissions.\". Reason: The reported salt success count covers several ranking methods and cannot by itself establish that a free-energy calculation reproduced the measured order."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 6 of 6 proposed operations from CRX-03-revise-20261127T210357736738Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m1, m5, m2, m3, m4."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 1 found, 1 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 5 candidates returned, 0 dropped as sources already used, 5 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 of 5 new candidates, without search. Skipped: 10 no readable saved copy. Dropped rows: none. Replaced 8 earlier rows. Added 36 results: 36 from sources already used, 0 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 32 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 1 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-11-27"
  }
 }
