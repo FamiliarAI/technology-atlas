@@ -261,10 +261,11 @@
   "title": "Sequence-based prediction of protein ensembles and kinetics",
   "definition": "A method predicts a protein’s accessible structures, their equilibrium populations, transition rates and partner-binding free energies from its amino-acid sequence, specified partners and solution conditions. An ensemble is a collection of structures weighted by their probabilities.",
   "goal": {
-   "need": "A survey of experimental reproducibility and a separate calculation benchmark show a remaining gap in binding energetics. Predicting molecular motion also requires populations and rates: equilibrium sampling alone supplies no transition times. The goal combines these quantities under specified partners and solution conditions.",
+   "need": "Medicinal chemists typically make and test hundreds to thousands of compounds to optimize a drug lead. A binding pocket can be invisible in the unbound structure and take milliseconds of simulated motion to open. Knowing how often the pocket opens, how quickly it does so and which compounds bind there would help chemists choose molecules to synthesize and test. Those compounds must still reach the target tissue and have suitable clearance.",
    "need_refs": [
-    1,
-    2
+    11,
+    2,
+    12
    ],
    "figures": {
     "caption": "Agreement of relative binding free energies reported on 14 October 2023.",
@@ -320,6 +321,14 @@
      "context": "The authors state an in-principle objective for predicting protein folding through atomic simulation.",
      "ref": 5,
      "checked": null
+    },
+    {
+     "body": "Critical Assessment of Structure Prediction (CASP17)",
+     "year": "2026",
+     "quote": "Testing methods for computing ensembles of structures is a major expansion area for CASP.",
+     "context": "CASP17 compares discrete conformations with experimental structures. For targets characterized by lower-resolution measurements, it compares the measurements with values calculated from the submitted ensemble.",
+     "ref": 13,
+     "checked": true
     }
    ]
   },
@@ -347,7 +356,7 @@
    {
     "id": "m1",
     "title": "Protein models recover reference conformations with global TM-score above 0.75 in a blinded CASP test.",
-    "criterion": "Recover the reference states assessed for a multistate protein target with global TM-score >0.75, a measure of overall structural similarity. CASP16 defined successful modeling using this threshold for folds and spatial arrangements. Its assessment, published on 28 October 2025, reported success for five of ten biomolecular ensemble targets. One successful target, T1214, already had a publicly available unbound-state structure. This criterion does not establish population weights or transition rates.",
+    "criterion": "For a blinded multistate protein target, recover the distinct folds or spatial arrangements of its substructures. For each experimental reference state, the best model assigned to that state must have a global TM-score above 0.75. TM-score measures overall structural similarity.",
     "set_by": "CASP16 conformational-ensemble assessors, Dube et al., Results; the published assessment includes proteins, nucleic acids and complexes.",
     "set_by_kind": "protocol",
     "threshold_quote": "with global TM scores > 0.75, corresponding to backbone RMSDs of 1.5 to 2 Å",
@@ -362,7 +371,7 @@
    {
     "id": "m2",
     "title": "GMCSF ensembles predict larger mutation-induced conformational shifts at H15/H83 than at H87.",
-    "criterion": "For granulocyte-macrophage colony-stimulating factor (GMCSF), sequence-derived ensembles predict larger changes in conformational distributions for mutations at histidines 15 and 83 than at histidine 87, matching nuclear magnetic resonance measurements. This is one published validation axis, rather than a test of absolute populations. The paper of 27 March 2024 reported this ordering; across GMCSF and Abl1 kinase it reported >80% accuracy for population-change predictions, with mutation-specific failures.",
+    "criterion": "For human granulocyte-macrophage colony-stimulating factor (GMCSF), compare each mutant’s predicted conformational distribution with that of the wild type. The shifts for mutations at histidines 15 and 83 must each exceed the shift for mutations at histidine 87, matching the ordering observed by nuclear magnetic resonance.",
     "set_by": "Monteiro da Silva et al., GMCSF experimental-validation protocol; this criterion was written for one protein.",
     "set_by_kind": "protocol",
     "threshold_quote": "if they predicted mutations to H15 and H83 to provoke larger changes in the distribution of conformations than mutations to H87",
@@ -377,7 +386,7 @@
    {
     "id": "m3",
     "title": "A sequence-based model predicts protein populations and transition rates within experimental uncertainty.",
-    "criterion": "For a defined protein system under matched solution conditions, predict equilibrium state populations and transition rate constants from sequence. Both agree with independent measurements within their stated uncertainties, without fitting the test measurements. Component evidence: BioEmu’s 14 August 2025 paper reported mean absolute folding-free-energy error <0.9 kcal/mol for mutants drawn from 95 wild types. A study published on 20 July 2012 simulated four villin variants; calculated absolute folding rates were approximately threefold slower than experiment. These results do not establish the joint threshold.",
+    "criterion": "For the same protein under matched solution conditions, predict the equilibrium populations of defined states and the rate constants for transitions between them from sequence. Compare each prediction with an independent measurement of the same quantity. Each must agree within its reported experimental uncertainty, without fitting the test measurements.",
     "set_by": "Technology Atlas; the searched ensemble and folding-validation studies supplied component comparisons but no common joint population-and-rate acceptance threshold.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
@@ -393,7 +402,7 @@
    {
     "id": "m4",
     "title": "Relative protein–ligand binding free energies have mean unsigned error at most 1 kcal/mol.",
-    "criterion": "For a defined protein–ligand benchmark, the mean absolute difference between predicted and measured relative binding free energies is ≤1 kcal/mol. This is a field-used accuracy target, not a universal acceptance standard. On 14 October 2023, Ross et al. reported weighted pairwise mean unsigned error of 0.98 kcal/mol, with a 95% confidence interval of 0.91–1.05 kcal/mol. These calculations used structural inputs and establish an energetic component rather than prediction of the complete behavior from sequence.",
+    "criterion": "For a defined set of ligand pairs binding to the same protein within each pair, compare the predicted and measured differences in binding free energy. The mean absolute error in those differences must be at most 1 kcal/mol across the benchmark.",
     "set_by": "Protein–ligand free-energy prediction convention described explicitly by Khalak et al.; the stated target concerns relative binding free energies.",
     "set_by_kind": "community_convention",
     "threshold_quote": "state-of-the-art accuracy threshold of 1 kcal mol−1 achievable for relative binding free energy calculations.",
@@ -409,8 +418,8 @@
    {
     "id": "m5",
     "title": "One method passes a blinded joint test of protein ensembles, rates and absolute binding free energies.",
-    "criterion": "A frozen method predicts conformations, populations, transition rates and absolute binding free energies from sequences, partners and solution conditions for families and partners withheld from training and tuning. Discrete reference states have global TM-score >0.75; quantitative outputs agree with independent measurements within experimental uncertainties. One blinded evaluation passes before independent replication. Microsoft’s 2026 BioEmu-2 model card supports partner-conditioned structural ensembles but excludes calibrated ensemble probabilities and binding-affinity prediction; this is developer documentation, not peer-reviewed validation.",
-    "set_by": "Technology Atlas; the integration stage preceding independent replication in the completion test.",
+    "criterion": "In one blinded evaluation, a fixed method takes sequences, partner identities and solution conditions as inputs. Withhold the test families and partners from training and tuning. Match experimental temperature, pH, ionic composition and partners. Recover each discrete reference state with global TM-score >0.75. Predicted population-sensitive observables, state populations, transition rate constants and absolute binding free energies must each agree with independent measurements within their reported experimental uncertainties.",
+    "set_by": "Technology Atlas. No external protocol defines this combined pass on a single blinded panel.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
     "threshold_ref": null,
@@ -421,13 +430,44 @@
     "status": "active",
     "replaced_by": [],
     "threshold_checked": null
+   },
+   {
+    "id": "m6",
+    "title": "Simulated folding rates and equilibrium constants are tested experimentally on one miniprotein.",
+    "criterion": "For the BBA5 double mutant at 298 K, obtain a folding time and a folded-to-unfolded equilibrium constant from simulated trajectories. Compare both quantities on their absolute scales with the corresponding measurements from temperature-jump relaxation and equilibrium spectroscopy.",
+    "set_by": "Snow et al., BBA5 folding comparison protocol.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "compare directly experimental rate and equilibrium constants with distributed computing simulations of the same quantities",
+    "threshold_ref": 14,
+    "refs": [
+     14
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m7",
+    "title": "A weighted ensemble gives interdomain anisotropicity of 0.09–0.42 kcal/mol for wild-type-linker ZLBT-C.",
+    "criterion": "For the CASP16 ZLBT-C target with its wild-type linker, predict structures and their population weights before release of the solution measurements. Use the assessors’ kernel method to convert the weighted orientations of the two domains into a continuous distribution. Its anisotropicity, the free-energy difference from a uniform orientation distribution, must lie between 0.09 and 0.42 kcal/mol, inclusive.",
+    "set_by": "CASP16 domain–linker–domain assessors, McBride et al., wild-type-linker anisotropicity metric.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "this anisotropicity ranges from 0.09 to 0.42 kcal/mol.",
+    "threshold_ref": 15,
+    "refs": [
+     15
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
    }
   ],
   "measures": [],
   "not_found": [
    "No independently replicated blinded demonstration jointly covering ensembles, populations, transition rates and absolute binding free energies on held-out protein families and partners was located.",
    "No defined threshold for routine proteome-scale runtime or monetary cost was found.",
-   "No shared uncertainty-calibration criterion spanning populations, rates and binding free energies was found."
+   "No shared uncertainty-calibration criterion spanning populations, rates and binding free energies was found.",
+   "No statement from CASP or D3R disputing the value or feasibility of the combined ensemble, kinetics and affinity goal was found."
   ],
   "references": [
    {
@@ -569,72 +609,102 @@
     "issue": "8016",
     "pages": "493-500",
     "citation_source": "crossref"
+   },
+   {
+    "id": 11,
+    "kind": "report",
+    "url": "https://isqbp2022.org/wp-content/uploads/2022/07/ISQBP2022_Abstracts.pdf",
+    "doi": null,
+    "title": "Exploring Large Chemical Spaces for Lead Optimization",
+    "authors": "Pieter H. Bos et al., Stephan Ehrlich",
+    "container": "ISQBP President's meeting 2022",
+    "year": "2022",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://salilab.org/pdf/Cimermancic_JMolBiol_2016.pdf",
+    "doi": "10.1016/j.jmb.2016.01.029",
+    "title": "CryptoSite: Expanding the Druggable Proteome by Characterization and Prediction of Cryptic Binding Sites",
+    "authors": "Cimermancic P, Weinkam P, Rettenmaier TJ, Bichmann L, Keedy DA, Woldeyes RA, et al.",
+    "container": "Journal of Molecular Biology",
+    "year": "2016",
+    "volume": "428",
+    "issue": "4",
+    "pages": "709-719",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 13,
+    "kind": "web",
+    "url": "https://predictioncenter.org/casp17/index.cgi",
+    "doi": null,
+    "title": "CASP17",
+    "authors": "CASP organizers",
+    "container": "Protein Structure Prediction Center",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://www.alliancefrancophone.org/content-assets/pdf/SnowNature2002.pdf",
+    "doi": "10.1038/nature01160",
+    "title": "Absolute comparison of simulated and experimental protein-folding dynamics",
+    "authors": "Snow CD, Nguyen H, Pande VS, Gruebele M",
+    "container": "Nature",
+    "year": "2002",
+    "volume": "420",
+    "issue": "6911",
+    "pages": "102-106",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 15,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12648682/",
+    "doi": "10.1002/prot.70062",
+    "title": "Predicting pose distribution of protein domains connected by flexible linkers is an unsolved problem",
+    "authors": "McBride AC, Yu F, Cheng EH, Mpouli A, Soe AC, Hammel M, et al.",
+    "container": "Proteins",
+    "year": "2026",
+    "volume": "94",
+    "issue": "1",
+    "pages": "362-380",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 16,
+    "kind": "journal",
+    "url": "https://www.mpinat.mpg.de/634570/Gapsys_2020_Chem-Sci.pdf",
+    "doi": "10.1039/c9sc03754c",
+    "title": "Large scale relative protein ligand binding affinities using non-equilibrium alchemy",
+    "authors": "Gapsys V, Pérez-Benito L, Aldeghi M, Seeliger D, van Vlijmen H, Tresadern G, et al.",
+    "container": "Chem. Sci.",
+    "year": "2020",
+    "volume": "11",
+    "issue": "4",
+    "pages": "1140-1152",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m6",
    "m1",
+   "m7",
    "m2",
    "m3",
    "m4",
    "m5"
   ],
   "results": [
-   {
-    "milestone": "m1",
-    "case": null,
-    "verdict": "partial",
-    "finding": "For one cereblon target, 10 overlaid apo samples predicted the closed conformation rather than the open reference state.",
-    "detail": "The paper reports a multistate structure-prediction failure, but this was not a blinded CASP test and no global TM-score is given.",
-    "quote": "Predictions (blue) of both apo (with 10 overlaid samples) and holo structures are in the closed conformation.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "BioEmu predicted folding free energies for mutants from 95 wild types with mean absolute error below 0.9 kcal/mol.",
-    "detail": "The result bears on equilibrium populations, but does not establish agreement within experimental uncertainty. BioEmu does not model dynamics or predict transition rates.",
-    "quote": "BioEmu achieved a mean absolute error of less than 0.9 kcal/mol",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 2,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m2",
-    "case": null,
-    "verdict": "met",
-    "finding": "GMCSF predictions across 3 histidine sites showed larger mutation-induced shifts at H15 and H83 than at H87.",
-    "detail": "The ordering matched NMR measurements for most mutations. Individual predictions failed, including effects of H83Y and H87Y.",
-    "quote": "Despite the paucity of sequence data, our subsampled AF2 method correctly identified residues H15 and H83 as the most sensitive to mutation, as the range of the distribution of RMSDs of residues 80–90 and 110–125 is significantly larger for most of the mutations tested at both of these sites.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "For 2 proteins, subsampled AlphaFold2 predicted relative population changes with more than 80% accuracy.",
-    "detail": "The validation was primarily qualitative. The paper does not establish quantitative equilibrium populations and transition rates within experimental uncertainty.",
-    "quote": "We tested our method against nuclear magnetic resonance experiments on two proteins with drastically different amounts of available sequence data, Abl1 kinase and the granulocyte-macrophage colony-stimulating factor, and predicted changes in their relative state populations with more than 80% accuracy.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
    {
     "milestone": "m4",
     "case": null,
@@ -662,221 +732,452 @@
     "ref": 1,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-14"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "For cereblon, AlphaFold 3 predicted the closed conformation in all 10 unbound samples shown, missing the experimental open state.",
+    "detail": null,
+    "quote": "Predictions (blue) of both apo (with 10 overlaid samples) and holo structures are in the closed conformation.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "BioEmu recovered 83% of experimental reference structures on a 22-protein domain-motion benchmark.",
+    "detail": "A reference counted as covered when at least 0.1% of samples fell within the distance cutoff.",
+    "quote": "Overall, BioEmu predicted 83%  of the reference \nexperimental structures with ≤ 3- Å r oot mean square deviation \n(RMSD) (Fig. 2A)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 2,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "BioEmu predicted folding free energies for MEGAscale test mutants from 95 wild types with mean absolute error below 0.9 kcal/mol.",
+    "detail": "BioEmu was fine-tuned on a separate subset of MEGAscale stability measurements. The reported sample count is for the wild-type backgrounds.",
+    "quote": "BioEmu achieved a mean absolute error of less than 0.9 kcal/mol \nand a Spearman correlation coefficient of approximately 0.6 for the \nMEGAscale test proteins (Fig. 4B).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 2,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "met",
+    "finding": "Human GMCSF ensembles (480 predictions per sequence) ranked both H15 and H83 above H87 for mutation-induced conformational shifts.",
+    "detail": "NMR was performed at 298 K and pH 7.4. Substitution-specific discrepancies included an underestimated H83Y effect at residues 80–90.",
+    "quote": "Despite the paucity of sequence data, our subsampled AF2 method correctly identified residues H15 and H83 as the most sensitive to mutation, as the range of the distribution of RMSDs of residues 80–90 and 110–125 is significantly larger for most of the mutations tested at both of these sites.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Across three kinase cores, subsampled AlphaFold2 reproduced the experimental population ordering, with 89% predicted ground-state occupancy for Abl1.",
+    "detail": "The Abl1 trajectory served as a structural reference for intermediate conformations. The authors leave quantitative prediction of Boltzmann population ratios unresolved.",
+    "quote": "Once again, subsampled AF2 correctly replicated experiments (see Fig.\n6\n), as Anc-AS was predicted to be in the ground state 93% of the time, in-between the frequencies predicted for Src (97%) and Abl1 (89%).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Cathepsin S relative binding free-energy benchmark (39 ligands) achieved a best centered RMSE of 0.47 kcal/mol.",
+    "detail": "The text gives benchmark sizes as ligand counts and does not report the pairwise mean absolute error.",
+    "quote": "RMSE\nc\n= 0.47 ± 0.08",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 4,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "met",
+    "finding": "FEP+ achieved a pairwise mean unsigned error of 0.98 kcal/mol across 13,732 ligand-pair predictions.",
+    "detail": "The all-pairs estimate weights each graph by its compound count, and its confidence interval extends above 1 kcal/mol. The edgewise estimate pools the directly simulated pairs by weighting each graph by its edge count.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "BBA5 double mutant (17,500 folding trajectories) had an interpolated folding time of about 6 µs at 298 K.",
+    "detail": "The excerpt renders the microsecond unit as “ms” in the quoted passage.",
+    "quote": "The interpolated simulated\nfolding time at 298 K was about 6ms for the double mutant, and we\ncomputed unfolding rates slightly higher than the folding rates.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "met",
+    "finding": "At least one of 25 eligible CASP16 wild-type ZLBT-C ensembles reached an interdomain anisotropicity of 0.40 kcal/mol.",
+    "detail": "Table 2 gives the minimum without identifying the ensemble or its structure count. The assessors assumed uniform weights where predictors omitted them. The supplied text does not specify whether that fallback applied to the minimum.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "met",
+    "finding": "The pmx consensus predicted relative binding free energies for 482 ligand pairs with a mean unsigned error of 0.87 kcal/mol.",
+    "detail": "The calculations used prepared protein and ligand structures as inputs.",
+    "quote": "The overall average unsigned\nerror (AUE) of the predicted DDG was 3.64 /C6 0.14 kJ mol /C01 with\npmx and 3.66 /C6 0.14 kJ mol /C01 with FEP+.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
+    "milestone": "m6",
+    "hash": "b4d943b9a469",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
     "milestone": "m1",
-    "hash": "3f4c18922dc2",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4c5edf4db24e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
+    "milestone": "m7",
+    "hash": "c34faa91d402",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
     "milestone": "m2",
-    "hash": "c00f47a28b64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d4ba3dbd5905",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
     "milestone": "m3",
-    "hash": "3ee43b023dee",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b5d4803623e0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
     "milestone": "m4",
-    "hash": "eed03c66719c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f30d6d6da533",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
     "milestone": "m5",
-    "hash": "677cd79913b0",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "e0d213b1cc71",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/38718835/",
     "milestone": "completion",
     "hash": "84081bd4f3c8",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
+    "milestone": "m6",
+    "hash": "b4d943b9a469",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
     "milestone": "m1",
-    "hash": "3f4c18922dc2",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4c5edf4db24e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
+    "milestone": "m7",
+    "hash": "c34faa91d402",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
     "milestone": "m2",
-    "hash": "c00f47a28b64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d4ba3dbd5905",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
     "milestone": "m3",
-    "hash": "3ee43b023dee",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b5d4803623e0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
     "milestone": "m4",
-    "hash": "eed03c66719c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f30d6d6da533",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
     "milestone": "m5",
-    "hash": "677cd79913b0",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "e0d213b1cc71",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://aiichironakano.github.io/cs653/Lewis-BioEmu-Science25.pdf",
     "milestone": "completion",
     "hash": "84081bd4f3c8",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
+    "milestone": "m6",
+    "hash": "b4d943b9a469",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
     "milestone": "m1",
-    "hash": "3f4c18922dc2",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4c5edf4db24e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
+    "milestone": "m7",
+    "hash": "c34faa91d402",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
     "milestone": "m2",
-    "hash": "c00f47a28b64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d4ba3dbd5905",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
     "milestone": "m3",
-    "hash": "3ee43b023dee",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b5d4803623e0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
     "milestone": "m4",
-    "hash": "eed03c66719c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f30d6d6da533",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
     "milestone": "m5",
-    "hash": "677cd79913b0",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "e0d213b1cc71",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973385/",
     "milestone": "completion",
     "hash": "84081bd4f3c8",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
+    "milestone": "m6",
+    "hash": "b4d943b9a469",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
     "milestone": "m1",
-    "hash": "3f4c18922dc2",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4c5edf4db24e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
+    "milestone": "m7",
+    "hash": "c34faa91d402",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
     "milestone": "m2",
-    "hash": "c00f47a28b64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d4ba3dbd5905",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
     "milestone": "m3",
-    "hash": "3ee43b023dee",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b5d4803623e0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
     "milestone": "m4",
-    "hash": "eed03c66719c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f30d6d6da533",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
     "milestone": "m5",
-    "hash": "677cd79913b0",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "e0d213b1cc71",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7261493/",
     "milestone": "completion",
     "hash": "84081bd4f3c8",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
+    "milestone": "m6",
+    "hash": "b4d943b9a469",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
     "milestone": "m1",
-    "hash": "3f4c18922dc2",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4c5edf4db24e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
+    "milestone": "m7",
+    "hash": "c34faa91d402",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
     "milestone": "m2",
-    "hash": "c00f47a28b64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "d4ba3dbd5905",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
     "milestone": "m3",
-    "hash": "3ee43b023dee",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b5d4803623e0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
     "milestone": "m4",
-    "hash": "eed03c66719c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f30d6d6da533",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
     "milestone": "m5",
-    "hash": "677cd79913b0",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "e0d213b1cc71",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s42004-023-01019-9.pdf",
     "milestone": "completion",
     "hash": "84081bd4f3c8",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.alliancefrancophone.org/content-assets/pdf/SnowNature2002.pdf",
+    "milestone": "m6",
+    "hash": "b4d943b9a469",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12648682/",
+    "milestone": "m7",
+    "hash": "c34faa91d402",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.mpinat.mpg.de/634570/Gapsys_2020_Chem-Sci.pdf",
+    "milestone": "m4",
+    "hash": "f30d6d6da533",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -938,8 +1239,103 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 0 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"Medicinal chemists typically make and test hundreds to thousands of compounds to optimize a drug lead. A binding pocket can be invisible in the unbound structure and take milliseconds of simulated motion to open. Knowing how often the pocket opens, how quickly it does so and which compounds bind there would help chemists choose molecules to synthesize and test. Those compounds must still reach the target tissue and have suitable clearance.\". Reason: The current rationale describes benchmarks without giving the scale of lead optimization or explaining how a transient binding pocket changes which compounds a chemist would test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Critical Assessment of Structure Prediction (CASP17), 2026: \"Testing methods for computing ensembles of structures is a major expansion area for CASP.\". Reason: The CASP17 announcement identifies conformational-ensemble prediction as a community assessment goal and specifies how two kinds of ensemble will be judged."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No statement from CASP or D3R disputing the value or feasibility of the combined ensemble, kinetics and affinity goal was found.\". Reason: The goal statements document support for individual components and leave the question of formal opposition to the combined goal unanswered."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"Simulated folding rates and equilibrium constants are tested experimentally on one miniprotein.\". Reason: A direct comparison of calculated and measured folding dynamics on one miniprotein supplies a laboratory demonstration before the more demanding accuracy tests."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"For a blinded multistate protein target, recover the distinct folds or spatial arrangements of its substructures. For each experimental reference state, the best model assigned to that state must have a global TM-score above 0.75. TM-score measures overall structural similarity.\". Reason: The revised criterion states what CASP scores for each reference state and removes the target outcomes and publication date."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m1: \"A weighted ensemble gives interdomain anisotropicity of 0.09–0.42 kcal/mol for wild-type-linker ZLBT-C.\". Reason: The existing milestones omit CASP16’s quantitative test of a population-weighted distribution of domain orientations."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"For human granulocyte-macrophage colony-stimulating factor (GMCSF), compare each mutant\\u2019s predicted conformational distribution with that of the wild type. The shifts for mutations at histidines 15 and 83 must each exceed the shift for mutations at histidine 87, matching the ordering observed by nuclear magnetic resonance.\". Reason: The reported accuracy across two proteins obscures the specific ordering that the GMCSF experiment tests."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"For the same protein under matched solution conditions, predict the equilibrium populations of defined states and the rate constants for transitions between them from sequence. Compare each prediction with an independent measurement of the same quantity. Each must agree within its reported experimental uncertainty, without fitting the test measurements.\". Reason: The folding-energy and folding-rate results concern different systems, whereas the milestone requires both predictions on the same system."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: criterion = \"For a defined set of ligand pairs binding to the same protein within each pair, compare the predicted and measured differences in binding free energy. The mean absolute error in those differences must be at most 1 kcal/mol across the benchmark.\". Reason: The criterion mixes a published benchmark result and its confidence interval with the field’s mean unsigned error target."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m5: criterion = \"In one blinded evaluation, a fixed method takes sequences, partner identities and solution conditions as inputs. Withhold the test families and partners from training and tuning. Match experimental temperature, pH, ionic composition and partners. Recover each discrete reference state with global TM-score >0.75. Predicted population-sensitive observables, state populations, transition rate constants and absolute binding free energies must each agree with independent measurements within their reported experimental uncertainties.\"; set_by = \"Technology Atlas. No external protocol defines this combined pass on a single blinded panel.\"; set_by_kind = \"atlas\". Reason: Removing the model-card commentary makes the criterion a test of one blinded evaluation with the same outputs and conditions required at replication."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 10 of 10 proposed operations from BIF-02-revise-20261127T132125008790Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m6, m1, m7, m2, m3, m4, m5."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 3 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 3 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 5 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 4 candidates returned, 0 dropped as sources already used, 4 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 3 of 4 new candidates, without search. Skipped: 3 no readable saved copy. Dropped rows: none. Replaced 4 earlier rows. Added 10 results: 7 from sources already used, 3 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 8 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-14"
+  "results_run": "2026-11-27"
  }
 }
