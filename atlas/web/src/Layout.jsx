@@ -105,8 +105,10 @@ function Search({ open, onClose }) {
   );
 }
 
+// Takeoff (/takeoff) is drawn outside this layout: its link leaves the header behind.
 const NAV = [
   ['/atlas', 'Atlas'],
+  ['/takeoff', 'Takeoff'],
   ['/about', 'Method'],
 ];
 
@@ -236,7 +238,7 @@ function Footer() {
           <div>
             <dt>Read</dt>
             <dd>
-              <Link to="/atlas">Atlas</Link> · <Link to="/about">Method</Link>
+              <Link to="/atlas">Atlas</Link> · <Link to="/takeoff">Takeoff</Link> · <Link to="/about">Method</Link>
               {REPOSITORY_PUBLIC && (
                 <>
                   {' '}

@@ -81,6 +81,9 @@ function Hero() {
           <a href="#read" className="button quiet">
             How to read a star
           </a>
+          <Link to="/takeoff" className="button quiet">
+            Take the flight
+          </Link>
         </motion.div>
       </div>
       <motion.dl className="hero-figures" {...rise(4, still)} aria-label="The atlas today">

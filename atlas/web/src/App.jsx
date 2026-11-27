@@ -14,6 +14,9 @@ import { ReviewQueue } from './Review.jsx';
 // Share cards (/share/...) are images for link previews: drawn alone, outside the layout, and
 // loaded only when asked for (python3 -m atlas.share screenshots them).
 const Share = lazy(() => import('./Share.jsx'));
+// Takeoff (/takeoff) is a full-screen flight through the atlas's sky: its own page, outside the
+// layout, with its renderer and typeface loaded only when it is opened.
+const Takeoff = lazy(() => import('./takeoff/Takeoff.jsx'));
 
 // Each page sets its own document.title (pages/common.jsx useTitle; Atlas.jsx sets its own).
 export default function App() {
@@ -23,6 +26,15 @@ export default function App() {
       <AtlasProvider>
         <Suspense fallback={null}>
           <Share />
+        </Suspense>
+      </AtlasProvider>
+    );
+  }
+  if (location.pathname.replace(/\/+$/, '') === '/takeoff') {
+    return (
+      <AtlasProvider>
+        <Suspense fallback={null}>
+          <Takeoff />
         </Suspense>
       </AtlasProvider>
     );

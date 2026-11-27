@@ -56,6 +56,13 @@ def routes(files):
     )
     for route, (eyebrow, text) in PAGES.items():
         yield '/' + route, f'{eyebrow} · {NAME}', text, 'default'
+    yield (
+        '/takeoff',
+        'Takeoff · ' + NAME,
+        f'A flight through the atlas’s own sky: {total} breakthroughs, passed one at a time, '
+        'then a field at a time, then faster than anyone can read.',
+        'default',
+    )
     for field in catalog['fields']:
         count = field['breakthroughs']
         noun = 'breakthrough' if count == 1 else 'breakthroughs'
