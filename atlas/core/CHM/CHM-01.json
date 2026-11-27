@@ -285,11 +285,16 @@
  "page": {
   "id": "CHM-01",
   "title": "Quantitative chemical reaction outcome prediction",
-  "definition": "A computational method predicts products, amounts over time, reaction rates and competing pathways from starting materials and specified experimental conditions. It works across reaction families in solutions, materials and interfaces, the boundaries between phases.",
+  "definition": "From starting materials and specified experimental conditions, a computational method predicts which products form, how their amounts change over time, and how fast each competing sequence of chemical steps proceeds. Reaction Mechanism Generator already builds kinetic models from known reaction data. The goal extends reliable prediction to unfamiliar reaction families in solutions, within materials and at interfaces between phases.",
   "goal": {
-   "need": "Reaction forecasts must identify competing pathways as well as their rates. The DOE chemistry panel's material-aging example connects barrier-energy errors to orders-of-magnitude uncertainty in rates and requires atomistic representations of disorder and interfaces. These requirements explain why predicting one molecular energy or a stable structure does not establish the outcome of an experiment.",
+   "need": "A reaction that works on a published molecule can give too little product on a new one. One pharmaceutical screening laboratory averaged 113 experiments per transformation in a collection weighted toward difficult cases. Even a correct prediction of the main product leaves open how much will form and how long it will take. Forecasts that account for competing reactions under the intended conditions would help chemists choose viable routes and decide which experiments merit the starting material.",
    "need_refs": [
-    1
+    2,
+    4,
+    10,
+    11,
+    12,
+    13
    ],
    "figures": {
     "caption": "The DOE chemistry panel's material-aging example.",
@@ -324,11 +329,11 @@
      "checked": true
     },
     {
-     "body": "U.S. Department of Energy, Office of Science, Basic Energy Sciences",
-     "year": "2021",
-     "quote": "modeling and simulation of new or previously inaccessible complex chemical systems",
-     "context": "The Computational Chemical Sciences funding announcement, issued on 18 November 2021, identifies this as a capability the programme supports.",
-     "ref": 3,
+     "body": "EPSRC Dial-a-Molecule Grand Challenge Network",
+     "year": "2012",
+     "quote": "Prediction of the outcome of unknown reactions under particular conditions",
+     "context": "The roadmap’s Optimum Reaction and Route Design section connects this goal to the choice of reaction and operating conditions.",
+     "ref": 13,
      "checked": true
     }
    ]
@@ -357,7 +362,7 @@
    {
     "id": "m1",
     "title": "Molecular thermochemistry reaches a mean absolute error below 1 kcal/mol against experiment.",
-    "criterion": "A method has a mean absolute deviation below 1 kcal/mol on the G3/05 molecular-energy benchmark. G4 reported 0.83 kcal/mol across its 454 experimental energies on 28 February 2007. The benchmark includes formation enthalpies, ionization energies, electron affinities, proton affinities and hydrogen-bond energies. Meeting this average does not bound every individual error or establish reaction rates.",
+    "criterion": "The mean absolute deviation from experiment is below 1 kcal/mol across all 454 energies in G3/05: 270 formation enthalpies, 105 ionization energies, 63 electron affinities, 10 proton affinities and 6 hydrogen-bond energies. Each benchmark entry contributes once to the mean.",
     "set_by": "Gaussian-n thermochemistry developers, Curtiss, Redfern and Raghavachari, Gaussian-4 theory, Section III; their stated accuracy target is assessed through benchmark average absolute deviations.",
     "set_by_kind": "community_convention",
     "threshold_quote": "target accuracy of 1 kcal/mol.",
@@ -372,7 +377,7 @@
    {
     "id": "m2",
     "title": "Solution-phase activation barriers reach a mean absolute prediction error below 1 kcal/mol.",
-    "criterion": "For a specified solution-phase reaction family, predicted activation free energies—the free-energy barriers governing rates—have a mean absolute error below 1 kcal/mol against experiment. Jorner and colleagues reported 0.77 kcal/mol for nucleophilic aromatic substitution in their paper published online on 5 November 2020. They modeled 443 kinetic records and reserved 20% for testing. This establishes retrospective performance within that reaction family.",
+    "criterion": "For a held-out set from a specified solution-phase reaction family, compare predicted activation free energies with values derived from measured rate constants by the Eyring equation at the experimental temperature. The mean absolute error must be below 1 kcal/mol.",
     "set_by": "Reaction-kinetics chemical-accuracy convention, explicitly adopted by Jorner and colleagues in Chemical Science; their demonstration concerns nucleophilic aromatic substitution.",
     "set_by_kind": "community_convention",
     "threshold_quote": "chemical accuracy (error below 1 kcal mol−1)",
@@ -387,15 +392,13 @@
    {
     "id": "m3",
     "title": "Reactive molecular dynamics reaches micrometre and microsecond scales at 1 kcal/mol accuracy.",
-    "criterion": "Reactive molecular dynamics, which follows atoms while permitting bond changes, operates at micrometre and microsecond scales with 1 kcal/mol chemical accuracy. The DOE panel specifies neither an error statistic nor a validation set. On 29 November 2023, GNoME reported 50 ps simulations at 1,000 K for 623 unseen crystal compositions, which do not establish this target. Lee and Dieng's 30 September 2025 preprint, not peer reviewed, reports that five tested learned potentials fail the repulsion test for two bare protons.",
+    "criterion": "A reactive molecular dynamics simulation allows chemical bonds to change in a material on a micrometre length scale over a microsecond time scale, with quantified chemical accuracy of 1 kcal/mol. The workshop gives no error statistic or validation set for the energy comparison.",
     "set_by": "DOE NNSA–ASCR workshop chemistry panel, priority research direction 3, page 74; this target was written for reactive simulations of materials.",
     "set_by_kind": "government_programme",
     "threshold_quote": "micron/microsecond scale with a chemical accuracy of 1 kcal/mol.",
     "threshold_ref": 1,
     "refs": [
-     1,
-     8,
-     9
+     1
     ],
     "status": "active",
     "replaced_by": [],
@@ -403,8 +406,8 @@
    },
    {
     "id": "m4",
-    "title": "A method prospectively predicts products, amounts and rates within one reaction family.",
-    "criterion": "A method fixed before test outcomes are measured predicts product identities, amounts over time and reaction rates for a specified reaction family and environment. Experiments confirm those predictions within stated experimental uncertainties and distinguish its competing-pathway predictions. This is a single-domain demonstration before cross-domain independent validation. Bradshaw and colleagues' 2025 benchmark instead tests recovery of recorded major products; it does not establish this integrated endpoint.",
+    "title": "One reaction family’s products, amounts over time, rates and competing pathways are predicted prospectively.",
+    "criterion": "For one specified reaction family and environment, a method fixed before measurement predicts product identities, product amounts over time, reaction rates and competing pathways. Experiments identify the predicted products, confirm the amounts and rates within stated experimental uncertainties, and distinguish the predicted pathways from the alternatives.",
     "set_by": "Technology Atlas, provisionally; searches of NRC and DOE goals and reaction-prediction benchmark protocols located no published joint-outcome acceptance threshold for this stage.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
@@ -417,6 +420,22 @@
     "status": "active",
     "replaced_by": [],
     "threshold_checked": null
+   },
+   {
+    "id": "m5",
+    "title": "The first-ranked product matches the major product measured for a held-out reaction.",
+    "criterion": "For a reaction withheld from model development, compare the model’s first-ranked product structure with the experimentally identified major product under the stated conditions. A match is a success for that reaction. For a test set, report the fraction of reactions with a match.",
+    "set_by": "The top-1 product-matching convention used by Bradshaw and colleagues and applied to laboratory site-selectivity measurements by Caldeweyher and colleagues.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "the experimentally recorded major product appears in the k highest ranked predictions",
+    "threshold_ref": 4,
+    "refs": [
+     4,
+     14
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
    }
   ],
   "measures": [],
@@ -424,7 +443,7 @@
    "No external acceptance criterion was located for joint predictions of products, amounts, rates and pathways across chemical families and environments.",
    "No published joint-outcome pass criterion was located for the single-family prospective demonstration.",
    "No common sample-size requirement or computing-cost limit was located for complete reaction-outcome prediction.",
-   "The 2026 review An overview of reaction outcome prediction with physics-based and data-driven methods could not be opened."
+   "No academy or roadmap committee statement rejecting the value or feasibility of quantitative reaction-outcome prediction was located."
   ],
   "references": [
    {
@@ -527,34 +546,6 @@
    },
    {
     "id": 8,
-    "kind": "journal",
-    "url": "https://www.law.berkeley.edu/wp-content/uploads/2024/02/Merchant-Scaling-deep-learning-for-materials-discovery.pdf",
-    "doi": "10.1038/s41586-023-06735-9",
-    "title": "Scaling deep learning for materials discovery",
-    "authors": "Merchant A, Batzner S, Schoenholz SS, Aykol M, Cheon G, Cubuk ED",
-    "container": "Nature",
-    "year": "2023",
-    "volume": "624",
-    "issue": "7990",
-    "pages": "80-85",
-    "citation_source": "crossref"
-   },
-   {
-    "id": 9,
-    "kind": "preprint",
-    "url": "https://arxiv.org/html/2509.26397v1",
-    "doi": "10.48550/arXiv.2509.26397",
-    "title": "Are Neural Scaling Laws Leading Quantum Chemistry Astray?",
-    "authors": "Lee S, Dieng AB",
-    "container": "arXiv",
-    "year": "2025",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "arxiv"
-   },
-   {
-    "id": 10,
     "kind": "preprint",
     "url": "https://ar5iv.labs.arxiv.org/html/2509.26397",
     "doi": null,
@@ -568,21 +559,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 11,
-    "kind": "journal",
-    "url": "https://www.nature.com/articles/s41586-023-06735-9",
-    "doi": null,
-    "title": "Scaling deep learning for materials discovery",
-    "authors": "",
-    "container": null,
-    "year": "",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "model"
-   },
-   {
-    "id": 12,
+    "id": 9,
     "kind": "preprint",
     "url": "https://arxiv.org/html/2204.12573",
     "doi": null,
@@ -594,9 +571,164 @@
     "issue": null,
     "pages": null,
     "citation_source": "arxiv"
+   },
+   {
+    "id": 10,
+    "kind": "journal",
+    "url": "https://pubs.rsc.org/en/content/articlepdf/2026/cs/d6cs00079g",
+    "doi": "10.1039/D6CS00079G",
+    "title": "An overview of reaction outcome prediction with physics-based and data-driven methods",
+    "authors": "Joung JF, Casetti N, Raghavan P, Coley CW",
+    "container": "Chem. Soc. Rev.",
+    "year": "2026",
+    "volume": "55",
+    "issue": "12",
+    "pages": "6768-6813",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 11,
+    "kind": "journal",
+    "url": "https://publikationen.bibliothek.kit.edu/1000190633/175061195",
+    "doi": "10.1021/acscentsci.5c02031",
+    "title": "Which Reaction Conditions Work on Drug-Like Molecules? Lessons from 66,000 High-Throughput Experiments",
+    "authors": "Ahlbrecht J, Lutz MDR, Jost V, Färber M, Bräse S, Wuitschik G",
+    "container": "ACS Cent. Sci.",
+    "year": "2026",
+    "volume": "12",
+    "issue": "2",
+    "pages": "222-232",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://link.springer.com/article/10.1186/s13065-015-0129-9",
+    "doi": "10.1186/s13065-015-0129-9",
+    "title": "Dial-a-molecule workshop: computational prediction of reaction outcomes and optimum synthetic routes",
+    "authors": "Kilpin KJ, Goodman JM, Johnson AP, Whitby RJ",
+    "container": "Chemistry Central Journal",
+    "year": "2015",
+    "volume": "9",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 13,
+    "kind": "web",
+    "url": "https://generic.wordpress.soton.ac.uk/dial-a-molecule/the-network/lab-of-the-future-synthetic-route-selection/optimum-reaction-and-route-design/",
+    "doi": null,
+    "title": "Optimum Reaction and Route Design",
+    "authors": "Dial-a-Molecule EPSRC Grand Challenge Network",
+    "container": "Dial-a-Molecule Roadmap",
+    "year": "2012",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11723321/",
+    "doi": "10.1021/jacs.3c04986",
+    "title": "Hybrid Machine Learning Approach to Predict the Site Selectivity of Iridium-Catalyzed Arene Borylation",
+    "authors": "Caldeweyher E, Elkin M, Gheibi G, Johansson M, Sköld C, Norrby PO, et al.",
+    "container": "J. Am. Chem. Soc.",
+    "year": "2023",
+    "volume": "145",
+    "issue": "31",
+    "pages": "17367-17376",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 15,
+    "kind": "journal",
+    "url": "https://d-nb.info/137923848X/34",
+    "doi": "10.1186/s13321-025-01075-4",
+    "title": "ReactionT5: a pre-trained transformer model for accurate chemical reaction prediction with limited data",
+    "authors": "Sagawa T, Kojima R",
+    "container": "J Cheminform",
+    "year": "2025",
+    "volume": "17",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 16,
+    "kind": "journal",
+    "url": "https://pubs.rsc.org/en/content/articlepdf/2021/sc/d0sc04823b",
+    "doi": "10.1039/d0sc04823b",
+    "title": "Regio-selectivity prediction with a machine-learned reaction representation and on-the-fly quantum mechanical descriptors",
+    "authors": "Guan Y, Coley CW, Wu H, Ranasinghe D, Heid E, Struble TJ, et al.",
+    "container": "Chem. Sci.",
+    "year": "2021",
+    "volume": "12",
+    "issue": "6",
+    "pages": "2198-2208",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 17,
+    "kind": "journal",
+    "url": "https://orbi.uliege.be/bitstream/2268/308237/1/23e202311526.pdf",
+    "doi": "10.1002/anie.202311526",
+    "title": "Revisiting the Paradigm of Reaction Optimization in Flow with a Priori Computational Reaction Intelligence",
+    "authors": "Bianchi P, Monbaliu JM",
+    "container": "Angew Chem Int Ed",
+    "year": "2024",
+    "volume": "63",
+    "issue": "5",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 18,
+    "kind": "journal",
+    "url": "https://pure.psu.edu/en/publications/connectivity-based-parallel-replica-dynamics-for-chemically-react/",
+    "doi": "10.1021/jz4019223",
+    "title": "Connectivity-based parallel replica dynamics for chemically reactive systems: From femtoseconds to microseconds",
+    "authors": "Joshi KL, Raman S, van Duin ACT",
+    "container": "J. Phys. Chem. Lett.",
+    "year": "2013",
+    "volume": "4",
+    "issue": "21",
+    "pages": "3792-3797",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 19,
+    "kind": "journal",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0032749",
+    "doi": "10.1371/journal.pone.0032749",
+    "title": "Optimization of Time-Course Experiments for Kinetic Model Discrimination",
+    "authors": "Lages NF, Cordeiro C, Sousa Silva M, Ponces Freire A, Ferreira AEN",
+    "container": "PLoS ONE",
+    "year": "2012",
+    "volume": "7",
+    "issue": "3",
+    "pages": "e32749",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 20,
+    "kind": "journal",
+    "url": "https://pubs.rsc.org/en/content/articlepdf/2020/sc/d0sc02089c",
+    "doi": "10.1039/d0sc02089c",
+    "title": "Discovery of a synthesis method for a difluoroglycine derivative based on a path generated by quantum chemical calculations",
+    "authors": "Mita T, Harabuchi Y, Maeda S",
+    "container": "Chem. Sci.",
+    "year": "2020",
+    "volume": "11",
+    "issue": "29",
+    "pages": "7569-7577",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m5",
    "m1",
    "m2",
    "m3",
@@ -604,170 +736,555 @@
   ],
   "results": [
    {
-    "milestone": "m3",
+    "milestone": "m1",
     "case": null,
     "verdict": "partial",
-    "finding": "Five learned potentials incorrectly predict a system of two bare protons to be stable by approximately 500 kcal/mol.",
-    "detail": "The static energy test exposes a failure of proton repulsion; it does not demonstrate reactive molecular dynamics at the required scales or accuracy.",
-    "quote": "All models incorrectly predict this system can be extremely stable.",
+    "finding": "SchNet atomization-energy MAE fell with more training data on 1,000 held-out samples per dataset. Figure 1 marks a 1 kcal/mol baseline.",
+    "detail": "The 1 kcal/mol line is a reference threshold. The reported result in the supplied text is the direction of the error trend.",
+    "quote": "The mean absolute error decreases linearly on the log-log plot plotting error against number of training samples, as expected from prior scaling works in the literature.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "GNoME potentials were used in molecular-dynamics simulations of 623 unseen compositions.",
-    "detail": "The simulations assessed ionic-conductor classification against ab initio molecular dynamics. The text does not establish reactive dynamics at micrometre and microsecond scales or 1 kcal/mol accuracy.",
-    "quote": "We use GNoME potentials pretrained on datasets of increasing size in molecular-dynamics simulations on 623 never-before-seen compositions.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "G4 achieved a mean absolute deviation of 0.83 kcal/mol across 454 G3/05 experimental energies.",
-    "detail": "Several correction parameters were optimized against the G3/05 test set. The paper reports that 35 of the 454 energies had errors greater than 2 kcal/mol.",
+    "finding": "Gaussian-4 theory achieved a mean absolute deviation of 0.83 kcal/mol from experiment across all 454 G3/05 energies.",
+    "detail": "Several higher-level correction parameters were fitted using the full G3/05 benchmark. The paper includes third-row atomization energies in the 270-entry formation-enthalpy category.",
     "quote": "The results in Table II indicate that for the 454 energies,\nthe average absolute deviation from experiment at the G4\nlevel is 0.83 kcal/ mol, which is a signiﬁcant improvement\nover 1.13 kcal/ mol for the G3 theory.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Nucleophilic aromatic substitution selectivity: 86% top-1 agreement across 97 evaluable patent reactions.",
+    "detail": "The authors selected 100 reactions for evaluation. Transition-state calculations failed for three, leaving 97. The model assumed 25 °C and used acetonitrile for neutral reactions and methanol for ionic reactions.",
+    "quote": "was able to predict the correct site in 86% of the cases (top-1\naccuracy)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "met",
-    "finding": "Nucleophilic aromatic substitution: 443 kinetic records modeled; test-set activation-barrier MAE was 0.77 kcal/mol.",
-    "detail": "The data were randomly split 80% for model selection and 20% for testing. The result establishes retrospective performance within this reaction family.",
-    "quote": "We train a Gaussian Process Regression model to reproduce high-quality experimental kinetic data for the nucleophilic aromatic substitution reaction and use it to predict barriers with a mean absolute error of 0.77 kcal mol\n−1\nfor an external test set.",
+    "finding": "Solution-phase nucleophilic aromatic substitution: 0.77 kcal/mol mean absolute error on the 20% holdout (exact count unstated).",
+    "detail": "The text reports 443 successfully modeled entries and a random 80/20 split. It also gives 318 reactions for model selection without explicitly stating the final test-set count.",
+    "quote": "achieved a mean absolute error of only 0.77 kcal mol /C01 on the\nexternal test set",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": null,
     "verdict": "partial",
-    "finding": "FLARE reactive MD of H/Pt with 1 million atoms ran for 320 ps.",
-    "detail": "A separate 1-billion-atom system had a 2.2 × 1.9 µm Pt surface, but the text does not establish microsecond-scale reactive MD at 1 kcal/mol accuracy.",
-    "quote": "The final simulation time is 320 ps",
+    "finding": "FLARE tracked hydrogen dissociation and recombination in a million-atom H/Pt(111) simulation lasting 320 ps.",
+    "detail": "The billion-atom setup and the trajectory used to report reaction counts were different runs.",
+    "quote": "The final simulation time is 320 ps, providing a much larger number of reaction events and statistics compared to our previous work",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "For one H/Pt(111) exchange activation-energy comparison, the FLARE estimate differed from experiment by 0.02 eV.",
+    "detail": "The experimental comparison concerns the first-iteration force field and measures agreement in effective activation energy.",
+    "quote": "our first-iteration H/Pt FLARE model produced an estimate of the effective exchange activation energy of 0.25 eV in excellent agreement with the experimentally measured value of 0.23 eV",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "Gaussian-4 theory achieved a mean absolute deviation of 0.83 kcal/mol from experiment across all 454 G3/05 energies.",
+    "detail": "The paper groups some third-row atomization energies in the 270-entry formation category. Several higher-level correction parameters were fitted on G3/05, which the criterion permits.",
+    "quote": "The results in Table II indicate that for the 454 energies,\nthe average absolute deviation from experiment at the G4\nlevel is 0.83 kcal/ mol, which is a signiﬁcant improvement\nover 1.13 kcal/ mol for the G3 theory.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Hybrid model achieved 86% top-1 product match accuracy on 97 patent-recorded nucleophilic aromatic substitutions.",
+    "detail": "Three of the 100 selected reactions were excluded after transition-state calculations failed.",
+    "quote": "The results show that GPR\nM3/2\nwas able to predict the correct site in 86% of the cases (top-1 accuracy), with 85% for regioselectivity and 87% for chemoselectivity.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "met",
+    "finding": "Solution-phase nucleophilic aromatic substitution barrier predictions had an MAE of 0.77 kcal/mol on the 20% held-out test split.",
+    "detail": "The text gives the test split as a percentage. The random split did not enforce separation of identical reactant–product sets measured under different conditions.",
+    "quote": "The chosen Gaussian Process Regression model achieved a mean absolute error of only 0.77 kcal mol\n−1\non the external test set, well below the targeted chemical accuracy of 1 kcal mol\n−1\n.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "ReactionT5 matched the reference product at rank 1 in 97.5% of 40,000 held-out USPTO_MIT reactions.",
+    "detail": "The authors excluded downstream test reactions from reaction pre-training and used a separate fine-tuning split. Inputs encoded reactants and reagents, with solvents and catalysts grouped as reagents when present.",
+    "quote": "ReactionT5 achieved a \nTop-1 accuracy of 97.5% in these experiments, surpassing \nT5Chem by 7.1 percentage points.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "QM-GNN averaged 90.8% top-1 accuracy for aromatic nitration and halogenation, with 303 held-out reactions per fold.",
+    "detail": "The authors excluded reactions below 50% reported yield because the patent database could list the desired product without establishing that it was the major product.",
+    "quote": "Using all training data, feature learning and semi-feature learning methods including GNN and QM-GNN outperforms the QM feature engineering method ( e.g.  90.8%  vs.  87.4% in average prediction accuracy for QM-GNN and QM).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "For 10 held-out nitrosoarene–silyl enol ether aminations, predicted activation free energies had an MAE of ~0.2 kcal/mol.",
+    "detail": "The article refers readers to Supporting Information Section 7.2 for the experimental comparison. That section is outside the supplied text.",
+    "quote": "The ∆G‡ \nvalues extracted from our ML model afforded a MAE of ~0.2 kcal \nmol-1 and a root-mean-square error (RMSE) of ~0.3 kcal mol -1 in \ncomparison to the experimental values  (Supporting Information, \nsee Section 7.2.).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Reactive molecular dynamics simulated pyrolysis of 40 1-heptene molecules for up to 1 μs.",
+    "detail": "The shock-tube comparison concerns reaction mechanisms and product distributions. The source supplies neither an energy-error statistic nor a validation set for an energy comparison.",
+    "quote": "1-Heptene pyrolysis is chosen as a model system, and RPRD simulations are performed at temperatures as low as 1350K for up to 1 μs for a system consisting of 40 heptene molecules.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Yeast glyoxalase I assays (4 replicates) favored the two-substrate mechanism over 120 minutes of SDLGS measurements.",
+    "detail": "Figure 6 reports the replicate mean with a band of one standard error. The authors attribute the early amplitude discrepancy to possible errors in enzyme and substrate concentrations.",
+    "quote": "This discriminatory experiment was conducted in the laboratory and the results indicate a two-substrate mechanism for the kinetics of yeast glyoxalase I.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "One prospectively selected difluoroglycine synthesis gave 96% target carboxylate yield.",
+    "detail": "The 96% yield was measured by proton NMR in a run using 1 mmol of each reactant. The number of replicate runs is unspecified.",
+    "quote": "The approximate yield of carboxylate  1  was 96%, as determined by  1 H NMR spectroscopy using pyridine as an internal standard.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://ar5iv.labs.arxiv.org/html/2509.26397",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://ar5iv.labs.arxiv.org/html/2509.26397",
     "milestone": "m1",
-    "hash": "0b7664148de6",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "0d74b465786a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/2509.26397",
     "milestone": "m2",
-    "hash": "21b339f65400",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/2509.26397",
     "milestone": "m3",
-    "hash": "c569f1f390eb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/2509.26397",
     "milestone": "m4",
-    "hash": "278f6ff05c27",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/2509.26397",
     "milestone": "completion",
     "hash": "799cceb261a7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-023-06735-9",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9",
     "milestone": "m1",
-    "hash": "0b7664148de6",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "0d74b465786a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9",
     "milestone": "m2",
-    "hash": "21b339f65400",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9",
     "milestone": "m3",
-    "hash": "c569f1f390eb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9",
     "milestone": "m4",
-    "hash": "278f6ff05c27",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-023-06735-9",
     "milestone": "completion",
     "hash": "799cceb261a7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
-    "url": "https://zenodo.org/records/1232023/files/article.pdf",
+    "url": "https://lab409chem.ccu.edu.tw/var/file/80/1080/img/1544/G4.pdf",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://lab409chem.ccu.edu.tw/var/file/80/1080/img/1544/G4.pdf",
     "milestone": "m1",
-    "hash": "0b7664148de6",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "0d74b465786a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528810/",
+    "url": "https://lab409chem.ccu.edu.tw/var/file/80/1080/img/1544/G4.pdf",
     "milestone": "m2",
-    "hash": "21b339f65400",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://lab409chem.ccu.edu.tw/var/file/80/1080/img/1544/G4.pdf",
+    "milestone": "m3",
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://lab409chem.ccu.edu.tw/var/file/80/1080/img/1544/G4.pdf",
+    "milestone": "m4",
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://lab409chem.ccu.edu.tw/var/file/80/1080/img/1544/G4.pdf",
+    "milestone": "completion",
+    "hash": "799cceb261a7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pdfs.semanticscholar.org/ff1e/20b657167fe2d44e6a141e5a1f16ec564ad5.pdf",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pdfs.semanticscholar.org/ff1e/20b657167fe2d44e6a141e5a1f16ec564ad5.pdf",
+    "milestone": "m1",
+    "hash": "0d74b465786a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pdfs.semanticscholar.org/ff1e/20b657167fe2d44e6a141e5a1f16ec564ad5.pdf",
+    "milestone": "m2",
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pdfs.semanticscholar.org/ff1e/20b657167fe2d44e6a141e5a1f16ec564ad5.pdf",
+    "milestone": "m3",
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pdfs.semanticscholar.org/ff1e/20b657167fe2d44e6a141e5a1f16ec564ad5.pdf",
+    "milestone": "m4",
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pdfs.semanticscholar.org/ff1e/20b657167fe2d44e6a141e5a1f16ec564ad5.pdf",
+    "milestone": "completion",
+    "hash": "799cceb261a7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2204.12573",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2204.12573",
+    "milestone": "m1",
+    "hash": "0d74b465786a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2204.12573",
+    "milestone": "m2",
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2204.12573",
     "milestone": "m3",
-    "hash": "c569f1f390eb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2204.12573",
+    "milestone": "m4",
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2204.12573",
+    "milestone": "completion",
+    "hash": "799cceb261a7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://zenodo.org/records/1232023/files/article.pdf",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://zenodo.org/records/1232023/files/article.pdf",
+    "milestone": "m1",
+    "hash": "0d74b465786a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://zenodo.org/records/1232023/files/article.pdf",
+    "milestone": "m2",
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://zenodo.org/records/1232023/files/article.pdf",
+    "milestone": "m3",
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://zenodo.org/records/1232023/files/article.pdf",
+    "milestone": "m4",
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://zenodo.org/records/1232023/files/article.pdf",
+    "milestone": "completion",
+    "hash": "799cceb261a7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528810/",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528810/",
+    "milestone": "m1",
+    "hash": "0d74b465786a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528810/",
+    "milestone": "m2",
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528810/",
+    "milestone": "m3",
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528810/",
+    "milestone": "m4",
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528810/",
+    "milestone": "completion",
+    "hash": "799cceb261a7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://d-nb.info/137923848X/34",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubs.rsc.org/en/content/articlepdf/2021/sc/d0sc04823b",
+    "milestone": "m5",
+    "hash": "64d392f303fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://orbi.uliege.be/bitstream/2268/308237/1/23e202311526.pdf",
+    "milestone": "m2",
+    "hash": "c841289f40ee",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pure.psu.edu/en/publications/connectivity-based-parallel-replica-dynamics-for-chemically-react/",
+    "milestone": "m3",
+    "hash": "1254d9706fd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0032749",
+    "milestone": "m4",
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubs.rsc.org/en/content/articlepdf/2020/sc/d0sc02089c",
+    "milestone": "m4",
+    "hash": "553088db37d0",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -829,8 +1346,123 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 0 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "definition = \"From starting materials and specified experimental conditions, a computational method predicts which products form, how their amounts change over time, and how fast each competing sequence of chemical steps proceeds. Reaction Mechanism Generator already builds kinetic models from known reaction data. The goal extends reliable prediction to unfamiliar reaction families in solutions, within materials and at interfaces between phases.\". Reason: The definition gains a concrete comparison with existing kinetic models and explains what a competing pathway is."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"A reaction that works on a published molecule can give too little product on a new one. One pharmaceutical screening laboratory averaged 113 experiments per transformation in a collection weighted toward difficult cases. Even a correct prediction of the main product leaves open how much will form and how long it will take. Forecasts that account for competing reactions under the intended conditions would help chemists choose viable routes and decide which experiments merit the starting material.\". Reason: The current rationale describes an energy benchmark without showing the workload or the decision that reaction forecasts could change."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by EPSRC Dial-a-Molecule Grand Challenge Network, 2012: \"Prediction of the outcome of unknown reactions under particular conditions\". Reason: The Dial-a-Molecule roadmap explicitly identifies prediction for unknown reactions under specified conditions as a synthesis goal."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"The first-ranked product matches the major product measured for a held-out reaction.\". Reason: A laboratory match for the major product supplies a direct test of reaction prediction before the single-family test adds quantities, rates and pathways."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"The mean absolute deviation from experiment is below 1 kcal/mol across all 454 energies in G3/05: 270 formation enthalpies, 105 ionization energies, 63 electron affinities, 10 proton affinities and 6 hydrogen-bond energies. Each benchmark entry contributes once to the mean.\"; threshold_quote = \"target accuracy of 1 kcal/mol.\"; threshold_ref = 6; refs = [6]. Reason: The thermochemistry criterion mixes the G4 result with the test and omits the number of measurements in each benchmark category."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"For a held-out set from a specified solution-phase reaction family, compare predicted activation free energies with values derived from measured rate constants by the Eyring equation at the experimental temperature. The mean absolute error must be below 1 kcal/mol.\"; threshold_quote = \"chemical accuracy (error below 1 kcal mol\\u22121)\"; threshold_ref = 7; refs = [7]. Reason: The barrier criterion now identifies the experimental comparison and held-out test while moving the reported model score out of the acceptance test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"A reactive molecular dynamics simulation allows chemical bonds to change in a material on a micrometre length scale over a microsecond time scale, with quantified chemical accuracy of 1 kcal/mol. The workshop gives no error statistic or validation set for the energy comparison.\"; threshold_quote = \"micron/microsecond scale with a chemical accuracy of 1 kcal/mol.\"; threshold_ref = 1; refs = [1]. Reason: The materials criterion retains the panel’s three simultaneous requirements and removes studies of shorter trajectories and proton repulsion from the test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: title = \"One reaction family\\u2019s products, amounts over time, rates and competing pathways are predicted prospectively.\"; criterion = \"For one specified reaction family and environment, a method fixed before measurement predicts product identities, product amounts over time, reaction rates and competing pathways. Experiments identify the predicted products, confirm the amounts and rates within stated experimental uncertainties, and distinguish the predicted pathways from the alternatives.\". Reason: The title now includes competing pathways, and the criterion states what experiments must establish without embedding a retrospective benchmark result."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 3. Reason: The publisher’s full text of the 2026 review is accessible."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No academy or roadmap committee statement rejecting the value or feasibility of quantitative reaction-outcome prediction was located.\". Reason: The roadmaps distinguish limits of present methods from opposition to the goal itself."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove statement 1. Reason: The quoted DOE funding objective covers simulation of complex systems generally and does not itself name reaction-outcome prediction."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 11 of 11 proposed operations from CHM-01-revise-20261127T193740004046Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m5, m1, m2, m3, m4."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 5 from Crossref, 0 from PubMed, 0 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 3 found, 2 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [8, 9]"
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "definition is 435 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 6 candidates returned, 0 dropped as sources already used, 6 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 6 of 6 new candidates, without search. Skipped: none. Dropped rows: none. Replaced 5 earlier rows. Added 15 results: 9 from sources already used, 6 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 6 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 15 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 3 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-14"
+  "results_run": "2026-11-27"
  }
 }
