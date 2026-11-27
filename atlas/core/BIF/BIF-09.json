@@ -281,15 +281,30 @@
   ],
   "prompt": "5e97d4b8dfc3"
  },
+ "review": {
+  "state": "published",
+  "note": null,
+  "into": null,
+  "at": "2026-11-15",
+  "log": [
+   {
+    "date": "2026-11-15",
+    "state": "published"
+   }
+  ]
+ },
  "page": {
   "id": "BIF-09",
   "title": "Proteome-wide prediction of interactions and binding affinities",
   "definition": "Computational prediction of binding versus nonbinding, bound geometry and equilibrium affinity—the strength of binding—for protein pairs and protein–small-molecule pairs across a named organism’s complete protein repertoire. Predictions specify environmental conditions and extend to protein families and partners absent from training.",
   "goal": {
-   "need": "HuRI illustrates the number of candidate pairs a proteome-wide predictor must handle. In CASP16, 28 groups submitted Stage 1 affinity predictions; assessment retained 122 targets after excluding previously disclosed data. The maximum sample-size-weighted Kendall rank correlation was 0.39, versus an estimated experimental-noise ceiling of 0.73 assuming threefold assay uncertainty. Joint predictions would prioritise experimental pairs and quantify binding strength.",
+   "need": "A human protein collection covering 17,408 genes yields over 150 million possible pairs. A map of their contacts would help biologists test how a disease variant disrupts an interaction in a tissue where both partners are present. Drug discovery teams rarely have a structure of the particular protein and compound bound together. Predicting how tightly each compound binds would help them choose which compounds to make and test. A ranking of related compounds alone gives only their order.",
    "need_refs": [
     1,
-    2
+    4,
+    16,
+    17,
+    15
    ],
    "figures": {
     "caption": "Scale of the HuRI protein interaction screen, published on 8 April 2020.",
@@ -329,38 +344,38 @@
     },
     {
      "body": "CACHE",
-     "year": "undated",
-     "quote": "accelerate the development of computational approaches to small molecule hit-finding",
-     "context": null,
-     "ref": 3,
+     "year": "2022",
+     "quote": "predict potent and drug-like binders for any protein",
+     "context": "The CACHE launch roadmap sets this objective for small-molecule hit finding and calls for experimental testing of predicted binders.",
+     "ref": 17,
      "checked": true
     },
     {
-     "body": "FragFold developers",
-     "year": "2025",
-     "quote": "This approach stands to enable proteome-wide discovery of inhibitory protein fragments",
-     "context": "Protein fragments are peptides taken from longer protein sequences.",
-     "ref": 4,
-     "checked": true
+     "body": "Critical Assessment of PRedicted Interactions (CAPRI)",
+     "year": "2005",
+     "quote": "CAPRI tests docking algorithms that predict the structure of protein–protein complexes.",
+     "context": "The assessment uses experimental structures withheld from predictors to judge how two protein partners fit together.",
+     "ref": 18,
+     "checked": null
     }
    ]
   },
   "completion": {
    "title": "Independent experiments reproduce joint binding, structure and affinity predictions across a proteome.",
-   "criterion": "An independent laboratory repeats m4 using the same frozen workflow and new blinded experimental pairs. Predictions cover all protein pairs in the same reference proteome and every protein against the declared small-molecule library. Validation includes both partner classes, protein families absent from training, membrane proteins and disordered regions. All tested binding/nonbinding calls match experimentally determined status at stated assay detection limits; every structurally measured binder passes m1, and every binder with measured equilibrium affinity has absolute binding-free-energy error ≤1 kcal/mol under specified conditions.",
-   "set_by": "Atlas; a finite integrated demonstration and independent experimental replication.",
+   "criterion": "After a workflow passes m4, an independent laboratory repeats m4 with the same frozen workflow, reference proteome and compound library. It uses new blinded experimental pairs and must meet every m4 requirement in both partner classes, including the tests of binding status, complex geometry and absolute equilibrium affinity.",
+   "set_by": "Atlas. No external programme identified defines a passing test for this combined demonstration and its independent replication.",
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "Searches of CASP/CAPRI criteria, CACHE rules, HuRI verification criteria, DARPA/IARPA programmes and developer material found no combined proteome-wide passing test or aggregate error and computing budget. Known-binder and crystal-input benchmarks do not establish the joint capability. The 2026 evaluation guidelines were accessible only in abstract. Atlas therefore combines published component criteria for one named proteome with independent experimental replication.",
+   "basis": "CAPRI assesses protein-complex geometry. CASP17 assessed small-molecule binding status before disclosing binders for pose prediction. Human all-pairs protein screens estimate precision for selected interactions and provide structural models. None of these tests requires independent reproduction of binding calls, structures and absolute affinities across both partner classes.",
    "refs": [
-    1,
     2,
-    3,
     4,
-    5,
     6,
-    7
+    8,
+    16,
+    18,
+    19
    ],
    "threshold_checked": null
   },
@@ -374,15 +389,13 @@
    {
     "id": "m1",
     "title": "A predicted complex has ligand RMSD <2 Å or protein-interface DockQ >0.23, according to partner class.",
-    "criterion": "Against an experimental complex, a small-molecule pose has pocket-aligned heavy-atom RMSD <2 Å; a protein interface has DockQ >0.23, a dimensionless score combining contact recovery and coordinate deviations. These are per-complex criteria. FlowDock’s preprint, revised on 24 March 2025 and not peer reviewed, reported 51% success on 308 complexes at RMSD ≤2 Å plus PoseBusters validity. FragFold, published on 3 February 2025, obtained native-like contacts for 13/15 fragment–protein interactions using its own contact criteria; this is not a DockQ assessment.",
+    "criterion": "Compare the prediction with an experimentally determined complex. For a small molecule, align the protein binding pocket and calculate the root-mean-square deviation (RMSD) of the ligand’s heavy-atom coordinates. It must be <2 Å. For a protein interface, DockQ must be >0.23. DockQ combines recovery of native contacts with coordinate deviations at the interface and in the docked partner.",
     "set_by": "Protein–ligand RMSD and protein-interface DockQ conventions, as applied by Google DeepMind and Isomorphic Labs in AlphaFold 3, Figure 1c; the thresholds are specific to the respective partner classes.",
     "set_by_kind": "community_convention",
     "threshold_quote": "percentage DockQ > 0.23 for protein–protein and protein–antibody interfaces.",
-    "threshold_ref": 8,
+    "threshold_ref": 6,
     "refs": [
-     8,
-     9,
-     4
+     6
     ],
     "status": "active",
     "replaced_by": [],
@@ -391,14 +404,14 @@
    {
     "id": "m2",
     "title": "A predicted interaction has two experimental supports, including a direct or binary binding assay.",
-    "criterion": "A predicted interaction has ≥2 experimental supports, including a binary interaction or direct-binding assay. Small-molecule hits also undergo orthogonal binding confirmation and solubility and aggregation checks. CACHE #1, published on 5 November 2024, tested 1,955 initial molecules and confirmed seven chemical series in two orthogonal assays, with affinities of 18–140 µM. HuRI supplies experimentally verified protein reference pairs; its construction does not evaluate computational predictions.",
+    "criterion": "For a predicted protein interaction, require at least two pieces of experimental evidence, including at least one assay of the two partners’ interaction. For a predicted small-molecule hit, confirm direct binding with a second assay that uses a different measurement principle, and check solubility and aggregation at the concentration used for confirmation.",
     "set_by": "HuRI consortium, Lit-BM reference-set definition, for protein interactions; CACHE Challenge #1 organisers, experimental hit-confirmation protocol, for small molecules.",
     "set_by_kind": "protocol",
     "threshold_quote": "each having ≥2 pieces of experimental evidence, with at least one from a binary assay type",
     "threshold_ref": 1,
     "refs": [
      1,
-     10
+     7
     ],
     "status": "active",
     "replaced_by": [],
@@ -411,40 +424,97 @@
     "set_by": "Computational chemistry’s chemical-accuracy convention; applied to small-molecule binding by Ioannidis et al. and discussed for protein–protein binding by Gohlke and Case.",
     "set_by_kind": "community_convention",
     "threshold_quote": "Chemical accuracy of 1 kcal mol−1 is considered to be the limit for a deviation of computed from experimental values.",
-    "threshold_ref": 11,
+    "threshold_ref": 8,
     "refs": [
-     11,
-     6,
-     12
+     8,
+     5,
+     9
     ],
-    "status": "active",
-    "replaced_by": [],
+    "status": "retired",
+    "replaced_by": [
+     "m6",
+     "m7"
+    ],
     "threshold_checked": true
    },
    {
     "id": "m4",
     "title": "One proteome-wide screen jointly passes binding, complex-geometry and absolute-affinity tests.",
-    "criterion": "One frozen workflow screens all protein pairs in a named reference proteome and every protein against a declared small-molecule library. Blinded validation includes both partner classes, protein families absent from training, membrane proteins and disordered regions. All tested binding/nonbinding calls match experimentally determined status at stated detection limits; every structurally measured binder passes m1, and every binder with measured equilibrium affinity has absolute binding-free-energy error ≤1 kcal/mol under specified conditions. Eaves and Woldring’s study, published on 23 June 2026, evaluated five pipelines on 285 confirmed binders without nonbinding pairs.",
-    "set_by": "Atlas synthesis; searches of CASP/CAPRI, CACHE and HuRI criteria found no published integrated prospective proteome-wide endpoint.",
+    "criterion": "Freeze predictions for every protein pair in a named reference proteome and for every protein against a declared compound library before revealing validation data. In each partner class, test binders and nonbinders and obtain experimental complex structures and equilibrium affinities for binders. Include held-out protein families and partners, membrane proteins and disordered regions. Every tested binding call must match the assay at its stated detection limit, every measured structure must pass m1, and every measured standard binding free energy must be predicted within 1 kcal/mol under matched conditions.",
+    "set_by": "Atlas. No external programme identified sets a joint proteome-wide passing test for both partner classes.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
     "threshold_ref": null,
     "refs": [
      1,
      2,
+     4,
      5,
+     6,
+     7,
      8,
-     10,
-     11
+     16,
+     19
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": null
+   },
+   {
+    "id": "m5",
+    "title": "A human proteome screen models protein interactions at about 90% estimated precision.",
+    "criterion": "Screen the human protein pairs in the declared proteome and produce structural models for the subset called interacting at about 90% estimated precision. Estimate the fraction of true interactions among those calls using positive and negative controls and the assumed prevalence of interactions in the search space. Report recall separately so the fraction of true interactions recovered is visible.",
+    "set_by": "High-confidence operating point used by Zhang and colleagues and by the Human Predictome for human protein–protein screens.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "high confidence PPIs (~90% precision)",
+    "threshold_ref": 20,
+    "refs": [
+     16,
+     20
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m6",
+    "title": "A predicted change in binding free energy agrees with experiment within 1 kcal/mol.",
+    "criterion": "For two specified binding reactions, predict the difference in their standard binding free energies, ΔΔG°. Compare it with the experimental difference using the same order of subtraction and matched conditions. The absolute error in the difference must be ≤1 kcal/mol.",
+    "set_by": "Computational chemistry’s chemical-accuracy convention, applied to relative binding free energies by Ioannidis and colleagues.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "Chemical accuracy of 1 kcal mol−1 is considered to be the limit for a deviation of computed from experimental values.",
+    "threshold_ref": 8,
+    "refs": [
+     8,
+     15
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m7",
+    "title": "A predicted absolute binding free energy agrees with experiment within 1 kcal/mol.",
+    "criterion": "For one specified complex, compare the predicted standard binding free energy, ΔG°, with the value obtained from its measured equilibrium binding constant at the same temperature, standard state and assay conditions. The absolute error for that complex must be ≤1 kcal/mol.",
+    "set_by": "Computational chemistry’s chemical-accuracy convention, also discussed by Gohlke and Case for protein–protein binding.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "Chemical accuracy of 1 kcal mol−1",
+    "threshold_ref": 8,
+    "refs": [
+     8,
+     9,
+     15
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
    }
   ],
   "measures": [],
   "not_found": [
-   "Only the abstract and references of the evaluation guidelines published on 23 October 2026 were accessible."
+   "Only the abstract and references of the evaluation guidelines published on 23 October 2026 were accessible.",
+   "No published programme rule or independent replication was found for the combined proteome-wide binding, geometry and absolute-affinity test in both partner classes.",
+   "No assessment programme or professional society statement was found disputing the value or feasibility of the combined goal."
   ],
   "references": [
    {
@@ -477,20 +547,6 @@
    },
    {
     "id": 3,
-    "kind": "web",
-    "url": "https://cache-challenge.org/sites/default/files/downloadable/forms/CACHE-Terms-of-Participation.pdf",
-    "doi": null,
-    "title": "CACHE Terms of Participation and Use",
-    "authors": "CACHE",
-    "container": "CACHE",
-    "year": "undated",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "model"
-   },
-   {
-    "id": 4,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
     "doi": "10.1073/pnas.2322412122",
@@ -504,7 +560,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 5,
+    "id": 4,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
     "doi": "10.1021/acs.jcim.6c00592",
@@ -518,7 +574,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 6,
+    "id": 5,
     "kind": "journal",
     "url": "https://www.nature.com/articles/s42256-025-01124-5?code=none&error=cookies_not_supported",
     "doi": "10.1038/s42256-025-01124-5",
@@ -532,21 +588,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 7,
-    "kind": "journal",
-    "url": "https://www.nature.com/articles/s42256-026-01331-8?code=none&error=cookies_not_supported",
-    "doi": "10.1038/s42256-026-01331-8",
-    "title": "Guidelines for evaluating structure-based methods for protein–ligand binding prediction",
-    "authors": "Tran-Nguyen VK, Ballester PJ",
-    "container": "Nat Mach Intell",
-    "year": "2026",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "crossref"
-   },
-   {
-    "id": 8,
+    "id": 6,
     "kind": "journal",
     "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
     "doi": "10.1038/s41586-024-07487-w",
@@ -560,21 +602,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 9,
-    "kind": "preprint",
-    "url": "https://arxiv.org/html/2412.10966v3",
-    "doi": "10.48550/arXiv.2412.10966",
-    "title": "FlowDock: Geometric Flow Matching for Generative Protein-Ligand Docking and Affinity Prediction",
-    "authors": "Morehead A, Cheng J",
-    "container": "arXiv",
-    "year": "2024",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "arxiv"
-   },
-   {
-    "id": 10,
+    "id": 7,
     "kind": "journal",
     "url": "https://pubmed.ncbi.nlm.nih.gov/39499532/",
     "doi": "10.1021/acs.jcim.4c01267",
@@ -588,7 +616,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 11,
+    "id": 8,
     "kind": "journal",
     "url": "https://cpclab.uni-duesseldorf.de/data/_uploaded/file/paper/131.pdf",
     "doi": "10.1021/acs.jcim.6b00079",
@@ -602,7 +630,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 12,
+    "id": 9,
     "kind": "journal",
     "url": "https://cpclab.uni-duesseldorf.de/data/_uploaded/file/paper/18.pdf",
     "doi": "10.1002/jcc.10379",
@@ -616,7 +644,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 13,
+    "id": 10,
     "kind": "preprint",
     "url": "https://arxiv.org/abs/2412.10966",
     "doi": null,
@@ -630,7 +658,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 14,
+    "id": 11,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
     "doi": "10.1073/pnas.2521048122",
@@ -644,7 +672,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 15,
+    "id": 12,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
     "doi": "10.1021/acs.jcim.5c00535",
@@ -658,7 +686,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 16,
+    "id": 13,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
     "doi": "10.1038/s41586-025-09429-6",
@@ -672,7 +700,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 17,
+    "id": 14,
     "kind": "journal",
     "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
     "doi": "10.1021/acs.jpclett.4c02352",
@@ -686,7 +714,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 18,
+    "id": 15,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
     "doi": "10.1021/ct3008099",
@@ -698,29 +726,171 @@
     "issue": "1",
     "pages": "794-802",
     "citation_source": "crossref"
+   },
+   {
+    "id": 16,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13281779/",
+    "doi": "10.1126/science.adt1630",
+    "title": "Predicting protein-protein interactions in the human proteome",
+    "authors": "Zhang J, Humphreys IR, Pei J, Kim J, Choi C, Yuan R, et al.",
+    "container": "Science",
+    "year": "2025",
+    "volume": "390",
+    "issue": "6771",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 17,
+    "kind": "journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35783295/",
+    "doi": "10.1038/s41570-022-00363-z",
+    "title": "CACHE (Critical Assessment of Computational Hit-finding Experiments): A public-private partnership benchmarking initiative to enable the development of computational methods for hit-finding",
+    "authors": "Ackloo S, Al-awar R, Amaro RE, Arrowsmith CH, Azevedo H, Batey RA, et al.",
+    "container": "Nat Rev Chem",
+    "year": "2022",
+    "volume": "6",
+    "issue": "4",
+    "pages": "287-295",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 18,
+    "kind": "journal",
+    "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1110/ps.041081905",
+    "doi": "10.1110/ps.041081905",
+    "title": "Assessing predictions of protein–protein interaction: The CAPRI experiment",
+    "authors": "Janin J",
+    "container": "Protein Science",
+    "year": "2005",
+    "volume": "14",
+    "issue": "2",
+    "pages": "278-283",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 19,
+    "kind": "web",
+    "url": "https://predictioncenter.org/news.cgi",
+    "doi": null,
+    "title": "CASP17: week 11 (Jul 6-12)",
+    "authors": "CASP organizers",
+    "container": "Prediction Center",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 20,
+    "kind": "web",
+    "url": "https://predictomes.org/",
+    "doi": null,
+    "title": "The Human Predictome",
+    "authors": "Walter Lab at HMS",
+    "container": "Predictomes",
+    "year": "undated",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 21,
+    "kind": "preprint",
+    "url": "https://walter.hms.harvard.edu/wp-content/uploads/2025/11/2025.11.10.687652v1.full_.pdf",
+    "doi": "10.1101/2025.11.10.687652",
+    "title": "Proteome-wide in silico screening for human protein-protein interactions",
+    "authors": "Schmid EW, Zhu H, Ryu E, Lim Y, Smogorzewska A, Brown A, et al.",
+    "container": null,
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 22,
+    "kind": "journal",
+    "url": "https://uu.diva-portal.org/smash/get/diva2%3A1967218/FULLTEXT01.pdf",
+    "doi": "10.1021/acs.jctc.4c00525",
+    "title": "Computational Analysis of Heat Capacity Effects in Protein–Ligand Binding",
+    "authors": "Koenekoop L, Åqvist J",
+    "container": "J. Chem. Theory Comput.",
+    "year": "2024",
+    "volume": "20",
+    "issue": "13",
+    "pages": "5708-5716",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 23,
+    "kind": "journal",
+    "url": "https://atbweb.stanford.edu/atb_publications/simonson_brunger_1992.pdf",
+    "doi": null,
+    "title": "Thermodynamics of Protein–Peptide Interactions in the Ribonuclease-S System Studied by Molecular Dynamics and Free Energy Calculations",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 24,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082674/",
+    "doi": "10.1038/s41596-021-00676-1",
+    "title": "Accurate determination of protein:ligand standard binding free energies from molecular dynamics simulations",
+    "authors": "Fu H, Chen H, Blazhynska M, Goulard Coderc de Lacam E, Szczepaniak F, Pavlova A, et al.",
+    "container": "Nat Protoc",
+    "year": "2022",
+    "volume": "17",
+    "issue": "4",
+    "pages": "1114-1141",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 25,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13047693/",
+    "doi": "10.1021/jacs.5c22222",
+    "title": "Discovery of Covalent Ligands with AlphaFold3",
+    "authors": "Shamir Y, Gabizon R, Rogel A, Lin DYW, Andreotti AH, London N",
+    "container": "J. Am. Chem. Soc.",
+    "year": "2026",
+    "volume": "148",
+    "issue": "12",
+    "pages": "13043-13054",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 26,
+    "kind": "preprint",
+    "url": "https://arxiv.org/abs/2611.03183",
+    "doi": null,
+    "title": "Auto-Research Agent on MSA Organization to Improve Protein-Protein Complex Structure Prediction",
+    "authors": "Zhang Z, Bao J, Qiao L, Xu S, Feng Q, Sun S, et al.",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
    }
   ],
   "milestone_order": [
    "m1",
    "m2",
-   "m3",
+   "m6",
+   "m7",
+   "m5",
    "m4"
   ],
   "results": [
-   {
-    "milestone": "m1",
-    "case": "Small molecules",
-    "verdict": "partial",
-    "finding": "Ligand heavy-atom RMSD distributions were evaluated for 285 complexes; the text gives no ligand-pose success rate.",
-    "detail": "The distributions are shown in a figure. The supplied text does not state how many poses had pocket-aligned RMSD below 2 Å.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
    {
     "milestone": "m3",
     "case": "Small molecules",
@@ -731,35 +901,7 @@
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m4",
-    "case": "Small molecules",
-    "verdict": "partial",
-    "finding": "Five protein–ligand affinity pipelines were evaluated on 285 confirmed binder complexes.",
-    "detail": "The benchmark did not test nonbinding pairs or screen a complete proteome. It also does not establish the required joint per-binder geometry and absolute-affinity accuracy.",
-    "quote": "A limitation shared\nby this study and PLBAP benchmarking more broadly is that all evaluated\ncomplexes are confirmed protein–ligand binders.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Small molecules",
-    "verdict": "partial",
-    "finding": "FlowDock achieved 51% docking success on 308 protein–ligand complexes.",
-    "detail": "Success used RMSD ≤2 Å and PoseBusters validity after energy minimization. The reported inclusive threshold does not establish the criterion’s strict RMSD <2 Å.",
-    "quote": "Notably, FlowDock achieves a 10% higher docking success rate\nthan NeuralPLexer without any structural energy minimization\ndriven by molecular dynamics software (Eastman et al., 2017),\nand with energy minimization its docking success rate increases to\n51%, outperforming single-sequence AF3",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 13,
+    "ref": 4,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -773,7 +915,7 @@
     "checked": null,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 13,
+    "ref": 10,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -787,105 +929,7 @@
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Proteins and peptides",
-    "verdict": "partial",
-    "finding": "FragFold predicted native-like binding modes for 13 of 15 inhibitory fragment–protein interactions.",
-    "detail": "The study assessed native-like contacts against full-length protein complex structures using its own criteria; it did not report DockQ.",
-    "quote": "Evaluating inhibitory fragments from known protein–protein interaction interfaces, we find 87% are predicted by FragFold to bind in a native-like mode.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 4,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
-    "case": "Proteins and peptides",
-    "verdict": "partial",
-    "finding": "For six proteins, 23 of 34 predicted binding clusters matched experimentally measured inhibitory peaks.",
-    "detail": "The in vivo inhibition assay provides functional support, but the reported comparison does not establish two experimental supports including a direct or binary binding assay for a predicted interaction.",
-    "quote": "Across full protein sequences, 68% of FragFold-predicted binding peaks match experimentally measured inhibitory peaks.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 4,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Small molecules",
-    "verdict": "met",
-    "finding": "AlphaFold 3 predicted one NIH-12848 analogue–PI5P4Kγ complex with ligand RMSD of 0.37 Å.",
-    "detail": "This is a selected example, not a benchmark success rate. The paper defines pocket-aligned ligand RMSD using all ligand heavy atoms after alignment to the experimental structure.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Proteins and peptides",
-    "verdict": "met",
-    "finding": "AlphaFold 3 predicted one mesothelin peptide–antibody complex with DockQ 0.85.",
-    "detail": "The reported example is compared with the experimental structure PDB 7U8C.",
-    "quote": "c\n, Mesothelin C-terminal peptide bound to the monoclonal antibody 15B6 (PDB\n7U8C\n; DockQ, 0.85).",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Proteins and peptides",
-    "verdict": "met",
-    "finding": "SiteAF3 predicted 261 protein–peptide complexes with a median DockQ of 0.92.",
-    "detail": "The median exceeds the per-complex threshold, establishing that at least one prediction met it. Results used the best of 15 sampled structures; receptor coordinates were fixed. For multiple receptor chains, DockQ was averaged across chains.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 14,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
-    "case": "Small molecules",
-    "verdict": "partial",
-    "finding": "CACHE #2 tested 1,957 predicted Nsp13 ligands; 13 received scores reflecting robust experimental confirmation.",
-    "detail": "Direct binding was measured by SPR, and solubility and aggregation were checked. An orthogonal binding assay was used for fluorinated molecules, but the supplied text does not establish which predicted hits it confirmed or whether those hits passed the checks.",
-    "quote": "Overall, 13 compounds had a score greater than 10 (\nTable 1\n), reflecting robust experimental confirmation, which corresponds to a hit rate of 0.7%.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 15,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
-    "case": "Proteins and peptides",
-    "verdict": "met",
-    "finding": "Der f7: 4 binders were identified among 10 designs tested.",
-    "detail": "For binder2, SPR measured binding and crystal structures independently confirmed the complex and its binding mode.",
-    "quote": "We examined 10 designs against Der f7 experimentally and identified 4 binders (Fig.\n1b\n), with binder2 showing the highest binding affinity with a\nK\nd\nof 12.8 nM (Fig.\n3a\n).",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 16,
+    "ref": 5,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -899,7 +943,7 @@
     "checked": null,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 17,
+    "ref": 14,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -913,58 +957,394 @@
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 18,
+    "ref": 15,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
+   },
+   {
+    "milestone": "m1",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "CASF-2016 (285 complexes): ligand heavy-atom RMSD was plotted for the top-ranked poses from four workflows.",
+    "detail": "Figure 1 contains the ligand RMSD distributions. The paper refers readers to Appendix S1 for alignment details.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 4,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "CASF-2016 (285 complexes): crystal-input affinity predictions had a model-averaged Pearson correlation of 0.839.",
+    "detail": null,
+    "quote": "As expected, performance is highest when models\nare evaluated on crystal complexes (model-averaged PCC = 0.839).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 4,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "FlowDock achieved 51% blind docking success on 308 PoseBusters protein–ligand complexes.",
+    "detail": "The reported success rate uses a combined RMSD and pose-validity metric. The text gives no individual pocket-aligned heavy-atom RMSD below the strict cutoff.",
+    "quote": "and with energy minimization its docking success rate increases to\n51%, outperforming single-sequence AF3 and achieving second-\nbest performance on this dataset compared to single-sequence\nChai-1",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "For PDBBind complex 6I67 (n=1), FlowDock’s absolute error was 0.65 on the reported affinity scale.",
+    "detail": "Figure 6 supplies the two affinity values used to calculate the error.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "GEMS trained on PDBbind CleanSplit achieved an RMSE of 1.308 pK units across 285 CASF2016 protein–small-molecule complexes.",
+    "detail": "The 297 K conversion in the out-of-distribution evaluation does not establish that the underlying assays were run at that temperature.",
+    "quote": "With \na prediction r.m.s.e. of 1.308 and a Pearson correlation of 0.803, GEMS \nconsiderably outperforms Pafnucy (r.m.s.e. = 1.484, Pearson R = 0.746) \nand GenScore (r.m.s.e. = 1.362, Pearson R = 0.780) when trained on PDB-\nbind CleanSplit (Fig. 3).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Proteins and peptides",
+    "verdict": "partial",
+    "finding": "FragFold classified 13 of 15 inhibitory fragment–protein interfaces as native-like.",
+    "detail": "The 15 interactions corresponded to 14 inhibitory peaks. In a separate comparison with an experimental peptide–protein structure, FragFold placed the FtsZ tail on the correct face of ZipA with a different orientation.",
+    "quote": "Evaluating inhibitory fragments from known protein–protein interaction interfaces, we find 87% are predicted by FragFold to bind in a native-like mode.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 3,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "For one predicted interaction, the E. coli FtsZ C-terminal peptide bound ZipA with a measured K_D of approximately 20–35 µM.",
+    "detail": "The paper uses previously published experiments to evaluate the binding prediction.",
+    "quote": "Interestingly, Mosyak and colleagues previously found that ZipA binds C-terminal FtsZ fragments weakly (K\nD\n~20 to 35 µM, ref.\n44\n),",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 3,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Small molecules",
+    "verdict": "met",
+    "finding": "AlphaFold 3 predicted the pose of ARUK3004556 bound to human Notum (one complex) with a pocket-aligned ligand RMSD of 0.65 Å.",
+    "detail": "The PoseBusters model used the 30 September 2019 cutoff for training structures, inference templates and reference ligand position features.",
+    "quote": "Human Notum bound to inhibitor ARUK3004556 (PDB ID\n8BTI\n, ligand RMSD: 0.65 Å).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "AlphaFold 3 predicted the mesothelin C-terminal peptide–15B6 antibody interface (one complex) with a DockQ of 0.85.",
+    "detail": null,
+    "quote": "Mesothelin C-terminal peptide bound to the monoclonal antibody 15B6 (PDB\n7U8C\n; DockQ, 0.85).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Small molecules",
+    "verdict": "met",
+    "finding": "SiteAF3 achieved ligand RMSD <2 Å for 71.6% of 558 FoldBench protein–small-molecule complexes.",
+    "detail": "The reported rate uses the best of 25 sampled poses per complex. The milestone requires a passing pose for at least one complex.",
+    "quote": "Notably, the best-performing SiteAF3 model achieved an accuracy of 71.6%, significantly surpassing that of AF3.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "SiteAF3 achieved a median DockQ of 0.92 across 261 PepPCBench protein–peptide complexes.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "Of 1,957 predicted Nsp13 ligands, 13 met the study’s threshold for robust experimental confirmation.",
+    "detail": "NMR used 10 μM compound. The reported dynamic light scattering flag used 100 μM. The committee score incorporated data from analogs, so the count does not establish same-compound confirmation under the milestone’s controls.",
+    "quote": "Overall, 13 compounds had a score greater than 10 (\nTable 1\n), reflecting robust experimental confirmation, which corresponds to a hit rate of 0.7%.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Proteins and peptides",
+    "verdict": "partial",
+    "finding": "BindCraft compared three protein complexes with crystal structures. The lowest target-aligned binder backbone Cα RMSD was 1.7 Å.",
+    "detail": "Der f7–binder2 was crystallized in two forms, so the four crystal structures represent three distinct complexes.",
+    "quote": "When aligned on the BBF-14 target, binder4 has a backbone r.m.s.d.\nCα\nof 1.7 Å, confirming both the accuracy of the fold and the designed binding mode (Extended Data Fig.\n3c\n).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "One predicted Bet v1–binder2 interaction had two experimental supports, including direct binding by SPR.",
+    "detail": null,
+    "quote": "Binder2 showed a 120 nM binding affinity by SPR (Fig.\n3e\n), dimerizes in solution (Extended Data Fig.\n4f\n), but in complex with Bet v1 shows a mass of 27.8 kDa, indicative of a 1:1 binding mode (Fig.\n3f\n).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "For one Hsp90 ligand, OneOPES recovered two crystallographic binding poses as free-energy minima.",
+    "detail": "The simulations used the two crystallographic poses as starting configurations.",
+    "quote": "Notably,\nboth poses of ligand 5 correspond to a minimum in the free\nenergy map, with longer OneOPES simulations converging to\nthe same free energy landscape independently of the initial\nbinding mode (Figure S5).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "OneOPES matched experimental absolute binding free energies within 1 kcal/mol in 12 of 17 BRD4 and Hsp90 benchmark cases.",
+    "detail": "The total combines the two reported counts. Two Hsp90 cases use different crystallographic starting poses of the same ligand and share one experimental affinity.",
+    "quote": "For eight of the 11 systems, the error is within 1 kcal mol−1\nof the experimental value, with only three systems having\nerrors within 2 kcal mol−1 (Table 1).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": "Proteins and peptides",
+    "verdict": "partial",
+    "finding": "p41–Abl SH3 binding across one complex had a maximum absolute point-estimate error of 0.29 kcal/mol.",
+    "detail": "The reported simulation uncertainties are ±1.0 kcal/mol for the alchemical estimate and ±0.9 kcal/mol for the potential-of-mean-force estimate.",
+    "quote": "The experimental binding free energy of Δ\nG\nbind\n= −7.99 kcal/mol is well reproduced by the two strategies developed herein, with Δ\nG\nbind\n= −7.7 for the alchemical route and Δ\nG\nbind\n= −7.8 kcal/mol for the alternate PMF-based route.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Small molecules",
+    "verdict": "met",
+    "finding": "AlphaFold 3 predicted one Galectin-3–compound 22 complex with a pocket-aligned ligand RMSD of 0.44 Å.",
+    "detail": "The benchmark scored the top-ranked pose for each target using an AlphaFold 3 model with a September 2019 training cutoff.",
+    "quote": "Human Galectin-3 carbohydrate-recognition domain in complex with compound 22 (PDB ID 7XFA, ligand RMSD: 0.44 Å).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "AlphaFold 3 predicted one mesothelin peptide–15B6 antibody complex with a DockQ of 0.85.",
+    "detail": null,
+    "quote": "Mesothelin C-terminal peptide bound to the monoclonal antibody 15B6 (PDB\n7U8C\n; DockQ, 0.85).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Proteins and peptides",
+    "verdict": "partial",
+    "finding": "The human protein-pair screen produced structural models for 17,849 predicted interactions at 90% estimated precision.",
+    "detail": "The de novo pipeline considered pairs that shared a cellular compartment annotation or involved proteins with unknown localization. The study also excluded 4.8% of the starting proteins and omitted poorly conserved regions.",
+    "quote": "We systematically screened 200 million human protein pairs and predicted 17,849 interactions with an expected precision of 90%, of which 3,631 interactions were not identified in previous experimental screens.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "A screen of about 200 million human protein pairs returned 16,469 structurally modeled interactions at about 90% estimated precision.",
+    "detail": "The precision estimate depends on the assumed prevalence and on treating filtered random pairs as negative controls.",
+    "quote": "This screen yielded more than \n16,000 high-confidence heterodimeric \nPPIs at ~90% precision.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 21,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "Among 714 Round 2 compounds tested against LRRK2-WDR, 7 chemical series showed binding in two orthogonal assays.",
+    "detail": "The reported 200 μM check for CACHE-HO_1181_24 used HEPES buffer. The 19F-NMR confirmation used phosphate-buffered saline.",
+    "quote": "Binding\nwas observed in two orthogonal assays for seven chemically diverse series, with affinities ranging from 18 to 140 μM.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Small molecules",
+    "verdict": "met",
+    "finding": "Human thrombin binding by Melagatran analogues 2 and 4 (one ligand pair) had an approximate ΔΔG° prediction error of 0.09 kcal/mol.",
+    "detail": "The error is calculated from the rounded prediction. The Methods describe the alchemical transformation from compound 4 to 2 and simulations in both directions.",
+    "quote": "These results show\nthat even if the predicted values of ΔΔGbind around −0.3 kcal/\nmolagreefairlywellwiththeexperimentallymeasuredquantity\n(ΔΔGbind = −0.39 kcal/mol at 25 °C),5 the calculated\ntemperature dependence of ΔΔGbind is not accurate enough\nfor reliable estimation of ΔCp differences between ligands",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "Bovine RNase-S peptide binding (3 mutation comparisons): Ile→Val had a 0.1 kcal/mol absolute ΔΔG error.",
+    "detail": "The simulation modeled pH 6 with fixed histidine protonation and omitted a bound ion. The authors estimated 1–2 kcal/mol uncertainty from limited conformational sampling.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 23,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": "Proteins and peptides",
+    "verdict": "partial",
+    "finding": "Abl-SH3–p41 (n = 1 complex): 0.39 kcal/mol absolute difference from the reported experimental value.",
+    "detail": "The protocol specifies 300 K for the simulation and cites reference 64 for the experimental value.",
+    "quote": "the estimated standard binding free energy of the Abl-SH3:p41 complex is −7.6 kcal/mol, in excellent agreement with the experimental value, i.e., −7.99 kcal/mol",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 24,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Small molecules",
+    "verdict": "partial",
+    "finding": "AlphaFold3 predicted one covalent KRAS G12C–small-molecule complex at 0.45 Å pocket-aligned ligand RMSD against its crystal structure.",
+    "detail": "The paper reports pocket alignment for the KRAS complex and explicitly identifies heavy atoms for the BTK comparisons. It does not explicitly document both calculation requirements for the same complex.",
+    "quote": "and in this case as well AF3 predicted\nit accurately (0.45Å pocket-aligned RMSD; PDB:\n7O70",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 25,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Proteins and peptides",
+    "verdict": "met",
+    "finding": "For the human BCL11A ZnF0 homotetramer interface (9B4P), 15 of 25 AlphaFold 3 predictions achieved DockQ ≥0.8.",
+    "detail": "The 15 qualifying predictions came from three of the five seeds. The source does not give the exact count above 0.23 because it reports the count at the stricter 0.8 threshold.",
+    "quote": "Relative to Default, the number of HQ samples increased from 5/25 to 15/25.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 26,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
-    "milestone": "m1",
-    "hash": "8fe3f19f8b5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
-    "milestone": "m2",
-    "hash": "d4d8337b44e2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
     "milestone": "m3",
     "hash": "4a93e6248435",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
-    "milestone": "m4",
-    "hash": "0b0c20900007",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
-    "milestone": "completion",
-    "hash": "bd922ecc2520",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/abs/2412.10966",
-    "milestone": "m1",
-    "hash": "8fe3f19f8b5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/abs/2412.10966",
-    "milestone": "m2",
-    "hash": "d4d8337b44e2",
     "date": "2026-11-15",
     "by": "gpt-6.1-terra"
    },
@@ -976,34 +1356,6 @@
     "by": "gpt-6.1-terra"
    },
    {
-    "url": "https://arxiv.org/abs/2412.10966",
-    "milestone": "m4",
-    "hash": "0b0c20900007",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/abs/2412.10966",
-    "milestone": "completion",
-    "hash": "bd922ecc2520",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
-    "milestone": "m1",
-    "hash": "8fe3f19f8b5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
-    "milestone": "m2",
-    "hash": "d4d8337b44e2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
     "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
     "milestone": "m3",
     "hash": "4a93e6248435",
@@ -1011,79 +1363,9 @@
     "by": "gpt-6.1-terra"
    },
    {
-    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
-    "milestone": "m4",
-    "hash": "0b0c20900007",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
-    "milestone": "completion",
-    "hash": "bd922ecc2520",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
-    "milestone": "m1",
-    "hash": "8fe3f19f8b5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
-    "milestone": "m2",
-    "hash": "d4d8337b44e2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
     "milestone": "m3",
     "hash": "4a93e6248435",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
-    "milestone": "m4",
-    "hash": "0b0c20900007",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
-    "milestone": "completion",
-    "hash": "bd922ecc2520",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
-    "milestone": "m1",
-    "hash": "8fe3f19f8b5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
-    "milestone": "m1",
-    "hash": "8fe3f19f8b5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
-    "milestone": "m2",
-    "hash": "d4d8337b44e2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
-    "milestone": "m2",
-    "hash": "d4d8337b44e2",
     "date": "2026-11-15",
     "by": "gpt-6.1-terra"
    },
@@ -1100,9 +1382,604 @@
     "hash": "4a93e6248435",
     "date": "2026-11-15",
     "by": "gpt-6.1-terra"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13370857/",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2412.10966",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2412.10966",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2412.10966",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2412.10966",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2412.10966",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2412.10966",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2412.10966",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s42256-025-01124-5.pdf",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11831152/",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-024-07487-w?code=none&error=cookies_not_supported",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595467/",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323591/",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507698/#Sec4",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://discovery.ucl.ac.uk/10197735/1/Karrenbrock%20et%20al.%20-%202024%20-%20Absolute%20Binding%20Free%20Energies%20with%20OneOPES.pdf",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3685508/",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
+    "milestone": "m4",
+    "hash": "5f687e1e7090",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924/",
+    "milestone": "completion",
+    "hash": "3660707b7ef1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13281779/",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://walter.hms.harvard.edu/wp-content/uploads/2025/11/2025.11.10.687652v1.full_.pdf",
+    "milestone": "m5",
+    "hash": "27ff8d580e03",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://imtm.cz/sites/default/files/publication/impact/li-et-al-2024-cache-challenge-1-targeting-the-wdr-domain-of-lrrk2-a-parkinson-s-disease-associated-protein%20%281%29.pdf",
+    "milestone": "m2",
+    "hash": "0c82c7f96ec5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://uu.diva-portal.org/smash/get/diva2%3A1967218/FULLTEXT01.pdf",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://atbweb.stanford.edu/atb_publications/simonson_brunger_1992.pdf",
+    "milestone": "m6",
+    "hash": "025f9669f863",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082674/",
+    "milestone": "m7",
+    "hash": "30032d017ed3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13047693/",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2611.03183",
+    "milestone": "m1",
+    "hash": "9949afedac01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -1144,20 +2021,128 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 11 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"A human protein collection covering 17,408 genes yields over 150 million possible pairs. A map of their contacts would help biologists test how a disease variant disrupts an interaction in a tissue where both partners are present. Drug discovery teams rarely have a structure of the particular protein and compound bound together. Predicting how tightly each compound binds would help them choose which compounds to make and test. A ranking of related compounds alone gives only their order.\". Reason: The current rationale counts challenge submissions but omits the scale of the biological search and the decisions that better predictions would support."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by CACHE, 2022: \"predict potent and drug-like binders for any protein\". Reason: The CACHE roadmap identifies both the intended breadth of protein targets and the small-molecule binding objective."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Critical Assessment of PRedicted Interactions (CAPRI), 2005: \"CAPRI tests docking algorithms that predict the structure of protein–protein complexes.\". Reason: CAPRI supplies a community assessment goal for the protein–protein geometry component."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"Compare the prediction with an experimentally determined complex. For a small molecule, align the protein binding pocket and calculate the root-mean-square deviation (RMSD) of the ligand\\u2019s heavy-atom coordinates. It must be <2 \\u00c5. For a protein interface, DockQ must be >0.23. DockQ combines recovery of native contacts with coordinate deviations at the interface and in the docked partner.\"; refs = [8]. Reason: The criterion mixes the geometry test with study results obtained under different scoring rules and leaves RMSD unexplained."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"For a predicted protein interaction, require at least two pieces of experimental evidence, including at least one assay of the two partners\\u2019 interaction. For a predicted small-molecule hit, confirm direct binding with a second assay that uses a different measurement principle, and check solubility and aggregation at the concentration used for confirmation.\"; refs = [1, 10]. Reason: The criterion should specify the different experimental evidence required for each partner class without including the outcomes of particular screens."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m3: \"A human proteome screen models protein interactions at about 90% estimated precision.\". Reason: Two independent human protein-interaction screens use an estimated precision of about 90% to identify a high-confidence set, providing a documented stage between one complex and joint proteome-wide validation."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "split m3 into \"A predicted change in binding free energy agrees with experiment within 1 kcal/mol.\" | \"A predicted absolute binding free energy agrees with experiment within 1 kcal/mol.\". Reason: A predicted difference can agree with experiment even when both absolute affinities are wrong, so the two results require separate verdicts."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: criterion = \"Freeze predictions for every protein pair in a named reference proteome and for every protein against a declared compound library before revealing validation data. In each partner class, test binders and nonbinders and obtain experimental complex structures and equilibrium affinities for binders. Include held-out protein families and partners, membrane proteins and disordered regions. Every tested binding call must match the assay at its stated detection limit, every measured structure must pass m1, and every measured standard binding free energy must be predicted within 1 kcal/mol under matched conditions.\"; set_by = \"Atlas. No external programme identified sets a joint proteome-wide passing test for both partner classes.\"; set_by_kind = \"atlas\"; refs = [1, 2, 5, 6, 8, 10, 11, 19, 22]. Reason: The current test can be read as passing when no nonbinders, structures or equilibrium affinities were measured in one partner class."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit completion: criterion = \"After a workflow passes m4, an independent laboratory repeats m4 with the same frozen workflow, reference proteome and compound library. It uses new blinded experimental pairs and must meet every m4 requirement in both partner classes, including the tests of binding status, complex geometry and absolute equilibrium affinity.\"; set_by = \"Atlas. No external programme identified defines a passing test for this combined demonstration and its independent replication.\"; set_by_kind = \"atlas\"; basis = \"CAPRI assesses protein-complex geometry. CASP17 assessed small-molecule binding status before disclosing binders for pose prediction. Human all-pairs protein screens estimate precision for selected interactions and provide structural models. None of these tests requires independent reproduction of binding calls, structures and absolute affinities across both partner classes.\"; refs = [2, 5, 8, 11, 19, 21, 22]. Reason: The replication test should inherit the full validation requirements of m4 and distinguish an all-pairs protein screen from a joint demonstration."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No published programme rule or independent replication was found for the combined proteome-wide binding, geometry and absolute-affinity test in both partner classes.\". Reason: The scope of the missing evidence matters because a human all-pairs protein screen has already been published."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No assessment programme or professional society statement was found disputing the value or feasibility of the combined goal.\". Reason: Technical limitations reported for individual methods do not establish an institutional judgment on the combined goal."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove statement 2. Reason: The FragFold statement describes the developers’ intended use for inhibitory fragments and does not establish a community goal for protein-interaction prediction."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove statement 1. Reason: The dated CACHE roadmap states the scientific objective more precisely than the general wording in the participation terms."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 13 of 13 proposed operations from BIF-09-revise-20261127T133327345695Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m1, m2, m5, m6, m7, m4, completion."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 4 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 4 found, 0 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [3, 7, 9]"
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 11 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 9 candidates returned, 0 dropped as sources already used, 9 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 8 of 9 new candidates, without search. Skipped: 2 no readable saved copy. Dropped rows: none. Replaced 10 earlier rows. Added 27 results: 19 from sources already used, 8 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 4 from Crossref, 0 from PubMed, 1 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 23 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 3 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-15"
- },
- "review": {
-  "state": "published",
-  "note": null,
-  "into": null,
-  "at": "2026-11-15",
-  "log": [
-   {
-    "date": "2026-11-15",
-    "state": "published"
-   }
-  ]
+  "results_run": "2026-11-27"
  }
 }
