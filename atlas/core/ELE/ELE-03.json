@@ -294,11 +294,14 @@
  "page": {
   "id": "ELE-03",
   "title": "Quantum repeater networks",
-  "definition": "A fiber network distributes entanglement, joint quantum states that cannot be written as mixtures of separate states at each node, across continental distances. Cascaded quantum repeaters store and join shorter entangled links while correcting photon loss and operational errors.",
+  "definition": "A fiber network distributes entanglement across continental distances: qubits at the endpoints share a state that cannot be written as a mixture of separate states at the two ends. One repeater design stores entangled pairs on adjacent links and measures their inner qubits together, leaving the outer qubits entangled. Another forwards error-corrected qubits from node to node. Across the full chain, the communication corrects for photon loss and errors in operations on qubits.",
   "goal": {
-   "need": "At 0.2 dB/km attenuation, an ideal pure-loss fiber transmits 1% of photons over 100 km and one in ten billion over 500 km. Its repeaterless entanglement-distribution capacity is −log₂(1−η) ebits per optical mode, where η is transmissivity and one ebit is a maximally entangled qubit pair. Repeaters address this exponential rate–distance limitation.",
+   "need": "China’s quantum key distribution backbone has 104 relay nodes that forward keys and must be physically secured. On a direct fiber link with 0.2 dB/km loss, only one photon in ten billion survives 500 km. Even ideal endpoint equipment faces a rate limit set by that loss. End-to-end entanglement would let distant users establish keys without trusting each relay. They would still need to authenticate their classical messages. Shared entanglement could also support joint measurements by distant sensors and operations between quantum processors.",
    "need_refs": [
-    1
+    23,
+    1,
+    24,
+    3
    ],
    "figures": {
     "caption": "Calculated ideal repeaterless capacities for fiber attenuation of 0.2 dB/km.",
@@ -338,6 +341,14 @@
      "context": "The Innovative Solutions Canada challenge opened on 21 May 2026 identifies this as the ultimate objective of networks supported by quantum repeater nodes.",
      "ref": 3,
      "checked": true
+    },
+    {
+     "body": "US Department of Energy",
+     "year": "2020",
+     "quote": "INTERSTATE QUANTUM ENTANGLEMENT DISTRIBUTION USING QUANTUM REPEATERS.",
+     "context": "Milestone 4 of the Quantum Internet Blueprint calls for a chain of repeaters and error-corrected quantum communication across continental distances.",
+     "ref": 4,
+     "checked": null
     }
    ]
   },
@@ -360,14 +371,15 @@
   "milestones": [
    {
     "id": "m1",
-    "title": "A Bell-state measurement connects entanglement across two repeater links.",
-    "criterion": "Demonstrate a Bell-state measurement, or an equivalent entanglement-swapping operation, enabling link-to-link entanglement distribution. Pu et al. (2021) connected two segments using two atomic memories. With each segment's preparation probability set to 0.1%, output Bell-state fidelity was 79.5 ± 4.8%, from 656 four-photon coincidences collected over 16 hours. The experiment also demonstrated approximately linear, rather than quadratic, connection-efficiency scaling with individual-link preparation probability.",
+    "title": "Entanglement swapping joins two links and leaves their outer qubits entangled.",
+    "criterion": "Prepare an entangled pair on each of two links. Perform a Bell-state measurement or equivalent swapping operation on the two inner qubits and verify entanglement between the outer qubits conditioned on the outcome.",
     "set_by": "Innovation, Science and Economic Development Canada, 2026 quantum-repeater challenge, mandatory entanglement-swapping outcome. This milestone uses its experimental demonstration option; the programme also accepts plans or models.",
     "set_by_kind": "government_programme",
     "threshold_quote": "Demonstrate or model entanglement-swapping capability",
     "threshold_ref": 3,
     "refs": [
      3,
+     25,
      5
     ],
     "status": "active",
@@ -377,14 +389,15 @@
    {
     "id": "m2",
     "title": "An elementary quantum link generates entanglement faster than its stored entanglement decays.",
-    "criterion": "The entanglement-generation rate r_ent exceeds the stored-entanglement decoherence rate r_dec: η_link = r_ent/r_dec > 1. Liu et al. (2026) reported r_ent = 2.226 s⁻¹ and an entangled-state decay time of 550 ± 36 ms, giving η_link ≈ 1.2. Bell-state fidelity remained above 0.5 for 547 ± 34 ms, exceeding the approximately 450 ms mean generation time. The two ion memories were 3 m apart, shared a master laser, and were connected through 10 km of spooled fiber.",
+    "criterion": "Measure the entanglement-generation rate and the decoherence rate of the stored entangled state on the same elementary link. Their ratio, η_link = r_ent/r_dec, must exceed 1.",
     "set_by": "The quantum-link-efficiency benchmark used by Humphreys et al. in Nature (2018) and subsequently applied by Liu et al.",
     "set_by_kind": "community_convention",
     "threshold_quote": "Moving beyond current two-node networks requires the rate of entanglement generation between nodes to exceed their decoherence rates.",
     "threshold_ref": 6,
     "refs": [
      6,
-     7
+     7,
+     27
     ],
     "status": "active",
     "replaced_by": [],
@@ -393,7 +406,7 @@
    {
     "id": "m3",
     "title": "Qubits teleport between non-neighbouring nodes with average fidelity above 2/3.",
-    "criterion": "Teleport the six equally weighted cardinal qubit states (±X, ±Y, ±Z) between non-neighbouring nodes, with average output-state fidelity above the classical measure-and-prepare bound of 2/3. Hermans et al., published on 25 May 2022, obtained 0.702 ± 0.011 at one teleportation per 117 s in a three-node diamond-spin network. These values describe their conditional teleportation protocol.",
+    "criterion": "Teleport the six cardinal qubit states (+X, −X, +Y, −Y, +Z, −Z) between non-neighbouring nodes. For each input, measure the fidelity of the output to the target state. The equally weighted mean of the six fidelities must exceed the classical measure-and-prepare bound of 2/3.",
     "set_by": "The classical qubit-teleportation benchmark applied by Hermans et al., Nature (2022).",
     "set_by_kind": "community_convention",
     "threshold_quote": "the classical bound of 2/3",
@@ -408,7 +421,7 @@
    {
     "id": "m4",
     "title": "Any two users in an intra-city network can obtain entanglement.",
-    "criterion": "Any two users obtain entangled states, deterministically or heralded, and measure them locally. Liu et al., published on 15 May 2024, demonstrated entanglement between any pair of three independent atomic-memory nodes with maximum geographical separation 12.5 km. Craddock et al.'s preprint, first posted on 17 February 2026 and not peer reviewed, reports photonic entanglement swapping over 17.6 km of deployed New York City fiber, with CHSH Bell parameter S > 2 at measured swapping rates above 0.65 s⁻¹.",
+    "criterion": "For any chosen pair of end users in an intra-city network, create an entangled state between them and allow each user to measure it locally. Creation may be deterministic or heralded, meaning that a signal tells the users when preparation has succeeded.",
     "set_by": "US Department of Energy, Quantum Internet Blueprint, milestone 2.",
     "set_by_kind": "government_programme",
     "threshold_quote": "INTER-CAMPUS AND INTRA-CITY ENTANGLEMENT DISTRIBUTION.",
@@ -416,7 +429,8 @@
     "refs": [
      4,
      9,
-     10
+     10,
+     20
     ],
     "status": "active",
     "replaced_by": [],
@@ -425,7 +439,7 @@
    {
     "id": "m5",
     "title": "An intercity memory network stores entanglement and teleports qubits between any two users.",
-    "criterion": "Between different cities, any two users obtain and store entangled qubits, teleport quantum information, and perform local measurements and operations. Memory storage meets the requirement imposed by round-trip classical communication time.",
+    "criterion": "Use entanglement swapping in an intercity network so that any two end users can obtain and store entangled qubits and teleport quantum information to each other. Each endpoint can measure and operate on the qubits it receives. The memories must retain the qubits for the round-trip classical communication time required by the protocol.",
     "set_by": "US Department of Energy, Quantum Internet Blueprint, milestone 3.",
     "set_by_kind": "government_programme",
     "threshold_quote": "INTERCITY QUANTUM COMMUNICATION USING ENTANGLEMENT SWAPPING.",
@@ -436,12 +450,58 @@
     "status": "active",
     "replaced_by": [],
     "threshold_checked": null
+   },
+   {
+    "id": "m6",
+    "title": "One repeater node integrates a quantum memory, entanglement source, swapping module and fiber interface.",
+    "criterion": "Operate the four subsystems as one node. Use the fiber interface to establish entanglement on each neighboring link, retain the first successful link in memory while establishing the other, and use the swapping module to entangle the outer systems.",
+    "set_by": "Innovation, Science and Economic Development Canada, additional integration outcome in the 2026 quantum-repeater challenge.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "Integrate multiple repeater subsystems—memory, entanglement source, swapping module, and channel interface—into a functional node.",
+    "threshold_ref": 3,
+    "refs": [
+     3,
+     13
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m7",
+    "title": "A repeater distributes entanglement faster per optical mode than an ideal direct fiber link.",
+    "criterion": "Demonstrate an end-to-end rate of distillable entanglement above −log₂(1−η) ebits per mode, where η is the transmissivity of the full direct pure-loss fiber path and one ebit is one maximally entangled qubit pair. Compare equal numbers of optical modes per link and include unsuccessful attempts in the rate.",
+    "set_by": "The Pirandola–Laurenza–Ottaviani–Banchi pure-loss channel capacity, used as a repeater benchmark in quantum network capacity theory.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "over a lossy channel (e.g., an optical fiber) is equal to −log₂(1 − η), where η is the channel’s transmissivity.",
+    "threshold_ref": 28,
+    "refs": [
+     1,
+     28
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
+   },
+   {
+    "id": "m8",
+    "title": "Two metropolitan networks share entanglement over a repeater backbone longer than 500 km.",
+    "criterion": "Operate a full-stack prototype that distributes entanglement from one metropolitan-scale network to another through quantum repeaters on a standard optical-fiber backbone. The backbone itself must exceed 500 km in length.",
+    "set_by": "Quantum Internet Alliance, Horizon Europe Phase 1 project objective, grant 101102140.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "distribute entanglement between two metropolitan-scale networks via a long-distance backbone (>500 km) using quantum repeaters.",
+    "threshold_ref": 26,
+    "refs": [
+     26
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
    }
   ],
   "measures": [],
   "not_found": [
    "Searches for intercity memory-network and continental cascaded-repeater demonstrations located no experimental report satisfying either complete DOE stage.",
-   "The full main text of the 2026 ion-memory paper and the supplied 2024 metropolitan-network PDF were inaccessible; their publisher abstracts were accessible.",
    "Event counts underlying the cited ion-memory lifetime and teleportation-fidelity estimates were not located in the accessible texts."
   ],
   "references": [
@@ -752,30 +812,187 @@
     "issue": null,
     "pages": null,
     "citation_source": "arxiv"
+   },
+   {
+    "id": 23,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/s41534-025-01089-8?code=1&error=cookies_not_supported",
+    "doi": "10.1038/s41534-025-01089-8",
+    "title": "Implementation of carrier-grade quantum communication networks over 10000 km",
+    "authors": "Chen HZ, Li MH, Wang YZ, Zhao ZG, Ye C, Li FL, et al.",
+    "container": "npj Quantum Inf",
+    "year": "2025",
+    "volume": "11",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 24,
+    "kind": "report",
+    "url": "https://www.rfc-editor.org/rfc/rfc9583.html",
+    "doi": "10.17487/RFC9583",
+    "title": "Application Scenarios for the Quantum Internet",
+    "authors": "Wang C, Rahman A, Li R, Aelmans M, Chakraborty K",
+    "container": "RFC 9583",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 25,
+    "kind": "journal",
+    "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.80.3891",
+    "doi": "10.1103/PhysRevLett.80.3891",
+    "title": "Experimental Entanglement Swapping: Entangling Photons That Never Interacted",
+    "authors": "Pan JW, Bouwmeester D, Weinfurter H, Zeilinger A",
+    "container": "Phys. Rev. Lett.",
+    "year": "1998",
+    "volume": "80",
+    "issue": "18",
+    "pages": "3891-3894",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 26,
+    "kind": "registry",
+    "url": "https://cordis.europa.eu/project/id/101102140",
+    "doi": "10.3030/101102140",
+    "title": "Quantum Internet Alliance - Phase1",
+    "authors": "European Commission",
+    "container": "CORDIS",
+    "year": "2022",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 27,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/2602.08472v1",
+    "doi": "10.48550/arXiv.2602.08472",
+    "title": "A building block of quantum repeaters for scalable quantum networks",
+    "authors": "Liu WZ, Zhou YB, Chen JP, Wang B, Teng A, Han XW, et al.",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 28,
+    "kind": "journal",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/146406/1/s42005_019_0147_3.pdf",
+    "doi": "10.1038/s42005-019-0147-3",
+    "title": "End-to-end capacities of a quantum communication network",
+    "authors": "Pirandola S",
+    "container": "Commun Phys",
+    "year": "2019",
+    "volume": "2",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 29,
+    "kind": "journal",
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "doi": null,
+    "title": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 30,
+    "kind": "preprint",
+    "url": "https://arxiv.org/pdf/0808.2972",
+    "doi": null,
+    "title": "Multistage Entanglement Swapping",
+    "authors": "Goebel AM, Wagenknecht C, Zhang Q, Chen YA, Chen K, Schmiedmayer J, et al.",
+    "container": "arXiv",
+    "year": "2008",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 31,
+    "kind": "journal",
+    "url": "https://inspirehep.net/files/1d417888936e50b32697e055781b5039",
+    "doi": "10.1364/OPTICA.4.001214",
+    "title": "Entanglement swapping over 100 km optical fiber with independent entangled photon-pair sources",
+    "authors": "Sun QC, Jiang YF, Mao YL, You LX, Zhang W, Zhang WJ, et al.",
+    "container": "Optica",
+    "year": "2017",
+    "volume": "4",
+    "issue": "10",
+    "pages": "1214",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 32,
+    "kind": "journal",
+    "url": "https://nano-oelab.ee.tsinghua.edu.cn/Uploads/20251028/af4e1c66a85a091cbe64fdc3d7fed83c.pdf",
+    "doi": "10.1038/s41377-025-01920-z",
+    "title": "Chip-to-chip photonic quantum teleportation over optical fibers of 12.3 km",
+    "authors": "Liu D, Jin Z, Liu J, Zou X, Ren X, Li H, et al.",
+    "container": "Light Sci Appl",
+    "year": "2025",
+    "volume": "14",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 33,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/1907.08229",
+    "doi": null,
+    "title": "A trusted-node-free eight-user metropolitan quantum communication network",
+    "authors": "Joshi SK, Aktas D, Wengerowsky S, Lončarić M, Neumann SP, Liu B, et al.",
+    "container": "arXiv",
+    "year": "2019",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 34,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/2607.15262",
+    "doi": null,
+    "title": "Dynamic Entanglement Distribution for Multi-User and Multi-Protocol Quantum Networking",
+    "authors": "Wang R, Clark MJ, Alia O, Bahrani S, Aktas D, Peranić M, et al.",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
    }
   ],
   "milestone_order": [
    "m1",
    "m2",
+   "m6",
    "m3",
    "m4",
-   "m5"
+   "m7",
+   "m5",
+   "m8"
   ],
   "results": [
-   {
-    "milestone": "m2",
-    "case": null,
-    "verdict": "met",
-    "finding": "Entanglement between two nodes survived beyond its average establishment time over 10 km of spooled fibre.",
-    "detail": "The provided abstract does not state the generation rate or decay time separately.",
-    "quote": "Here we demonstrate memory–memory entanglement between two nodes connected by 10 km of spooled fibre surviving beyond the average entanglement establishment time.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
    {
     "milestone": "m2",
     "case": null,
@@ -805,849 +1022,1885 @@
     "judged_on": "2026-11-15"
    },
    {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "On one 10 km trapped-ion link, stored entanglement outlasted the mean establishment time. The excerpt gives no trial count.",
+    "detail": "The reported survival time is a statement about persistence. The excerpt does not specify the decay timescale used to define r_dec.",
+    "quote": "Here we demonstrate memory–memory entanglement between two nodes connected by 10 km of spooled fibre surviving beyond the average entanglement establishment time.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "Two repeater segments were connected with 79.5 ± 4.8% entanglement fidelity, using 656 four-photon coincidences.",
-    "detail": "Each segment’s entanglement-generation probability was set to 0.1%. The coincidences were collected over 16 hours; the output photons were post-selected.",
+    "finding": "For the two Alice–Bob heralding outcomes, the lower measured read-out concurrence after storage was 0.039(12).",
+    "detail": "The single-click heralds included false positives. The authors attributed 25% of heralding events to dark counts or noise photons.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "For one elementary link, Alice–Bob, the entangling rate in the longer-storage experiment was 0.83 Hz.",
+    "detail": "The 107 μs is a storage interval at which the authors verified entanglement. The stated 560 μs concerns storage and retrieval of an atomic excitation and is cited to earlier work.",
+    "quote": "of 1.93 Hz and 0.83 Hz, considering the experiment repetition rate of \n2.76 kHz and 1.03 kHz.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "met",
+    "finding": "All three Hefei user pairs showed heralded entanglement with local readout. The minimum measured concurrence was 0.032(12).",
+    "detail": "The server selected pairs in 5.8-s time slots using a quantum random number generator to simulate user requests.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "The two outer signal photons had 79.5(4.8)% Bell-state fidelity after swapping, based on 656 four-photon coincidences.",
+    "detail": "Both segments were set to a 0.1% atom–photon entanglement generation probability for the tomography run.",
     "quote": "The ﬁdelity of\nthe reconstructed state to the nearest maximally entangled state is\n79.5(4.8)%.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "An atom-photon link retained 92.9 ± 2.8% entanglement fidelity after 1 ms; sample size was not stated.",
-    "detail": "The second link was prepared with approximately 95% success within 1 ms at a 0.3% detection probability per trial. The source does not report the entanglement decay rate and generation rate needed to establish η_link > 1.",
-    "quote": "the atom-photon entan-\nglement ﬁdelity in segment I changes only slightly in the1 ms\nwindow, and remains as high as 92.9(2.8)% at 1 ms",
-    "checked": false,
+    "finding": "Segment I atom–photon tomography across four storage settings showed 92.9(2.8)% fidelity at the longest setting.",
+    "detail": "The longest storage setting was 1 ms. The source reports no fitted decoherence rate for the stored atom–photon state.",
+    "quote": "window, and remains as high as 92.9(2.8)% at 1 ms, as illus-\ntrated in Fig. 2b.",
+    "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "A two-memory setup retained the first link during up to 1,000 second-link attempts before swapping on successful preparation.",
+    "detail": "The fiber carried idler readouts to the Bell-state measurement station. The neighboring pairs were generated locally as atom–photon pairs.",
+    "quote": "the\nwhole sequence will terminate and restart from step I.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Two-segment swaps showed linear coincidence-rate scaling across 20-minute runs at different preparation probabilities.",
+    "detail": "The measured sweep varied preparation probability. The direct-transmission comparison was theoretical, and the source gives no full-path pure-loss capacity comparison per mode.",
+    "quote": "Four-photon coincidence counts in 20 minutes are mea-\nsured at an excitation probability of p varying from 0.15% to 0.8%\n(black diamonds).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "Entanglement swapping connected two links across a three-node diamond-spin network.",
-    "detail": "A Bell-state measurement at the middle node established entanglement between the end nodes, with an estimated fidelity of 0.61.",
-    "quote": "The teleporter is prepared by establishing remote \nentanglement on the two links, followed by entanglement swapping on the middle \nnode and storage in a memory qubit.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "met",
-    "finding": "Six cardinal qubit states were teleported between non-neighbouring nodes with average fidelity 0.702 ± 0.011.",
-    "detail": "The conditional protocol achieved one teleportation per 117 s, following heralded preparation of the teleporter.",
-    "quote": "We find an average teleported state fidelity of \nF = 0.702(11) at an experimental rate of 1/(117 s).",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": null,
-    "verdict": "met",
-    "finding": "Two-source entanglement swapping yielded S > 2 over deployed fiber.",
-    "detail": "A Bell-state measurement at the hub connected the two photonic links. The text does not report a total coincidence count.",
+    "finding": "Two independent photon-pair sources yielded a heralded outer-photon Bell parameter S > 2.",
+    "detail": "The deployed experiment used 17.6 km of combined fiber and accumulated 1,200 seconds of data per pair of analyzer settings.",
     "quote": "We observe values\nofS >2 for measured swapping rates over 0.65 /s.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": null,
     "verdict": "partial",
-    "finding": "Two spoke nodes shared swapped entanglement across 17.6 km of deployed fiber.",
-    "detail": "The spokes were in separate rooms of the same building, connected through a remote hub. The experiment does not demonstrate entanglement between every pair of users in a multi-user network.",
-    "quote": "Additionally, we demonstrate the scalability of our method by maintaining the\nquality of the entanglement swapping on 17.6 km of deployed fibers in NYC, relying on commercially\navailable SPADs at the spoke nodes, SNSPDs at the hub and standard time-synchronization tech-\nniques.",
+    "finding": "One fixed pair of NYC spokes obtained heralded entanglement over 17.6 km of deployed fiber.",
+    "detail": "The hub handled the Bell-state measurement, and the two spokes were the only end users in the prototype.",
+    "quote": "Additionally, we\ndemonstrate the scalability of our platform by performing\nthe swapping experiment on 17.6-km of deployed fibers\nin New York City, placing the hub at a commercial data\ncenter, QTD Systems.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Swapping across two links gave an estimated Alice–Charlie entangled-state fidelity of 0.61.",
+    "detail": "Bob accepted events with communication-qubit outcome 0, consistent memory readouts and a passed charge-resonance check.",
+    "quote": "At this point, the teleporter is ready and Alice and Charlie share an entangled state with an estimated fidelity of 0.61.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Bob’s single memory qubit had a superposition decay constant of about 5,300 entanglement-generation attempts.",
+    "detail": null,
+    "quote": "By contrast, when we apply the decoupling pulse, the decay is slowed down by more than a factor of 6, yielding a\nN\n1/e\ndecay constant of ≈5,300 entanglement attempts, the highest number reported so far for diamond devices.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "met",
+    "finding": "One fiber-connected repeater node held the first link while attempting the second, with a 1,000-attempt timeout before restarting.",
+    "detail": "The protocol proceeded to swapping once the second link was heralded. Reaching the timeout triggered a restart.",
+    "quote": "Second, we generate entanglement between Bob and Charlie, while preserving the first entangled state on the memory qubit with the pulse sequence as described in Fig.\n3a\n. Next, we perform a BSM on Bob followed by a CR check.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "met",
+    "finding": "Charlie-to-Alice teleportation of six cardinal input states achieved a mean fidelity of 0.702(11).",
+    "detail": "The 0.702(11) result used conditional acceptance of Charlie’s Bell-state measurement. The criterion permits this conditioning.",
+    "quote": "We teleport the six cardinal states\n\\((\\pm {\\rm{X}},\\pm {\\rm{Y}},\\pm {\\rm{Z}}),\\)\nwhich form an unbiased set\n25\n, and measure the fidelity of the teleported states to the ideally prepared state (Fig.\n4b\n). We find an average teleported state fidelity of\nF\n= 0.702(11) at an experimental rate of 1/(117 s).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "Trapped-ion repeater: 2,053 successful events; simulated feedforward yielded 72 ± 2% Bell-state fidelity.",
-    "detail": "A deterministic Bell-state measurement connected two 25 km fiber links. The reported fidelity comes from a numerical feedforward calculation using the measured two-photon states.",
-    "quote": "Observing one of the four logical states of the ion qubits heralds the projection of the polarisation of the remote telecom photons into one of four ideally orthogonal maximally-entangled states.",
+    "finding": "Outer telecom photons reached a peak conditional Bell-state fidelity of 83% across eight reconstructed states.",
+    "detail": "The conditional fidelities used local basis rotations that preserve entanglement. The separate feedforward result came from numerical postprocessing.",
+    "quote": "The repeater delivers eight different entangled two-photon states",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 13,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Ion–photon memory tomography gave a 62 ± 3 ms decoherence time. The storage experiment's sample size was unreported.",
+    "detail": "The decoherence time characterizes a Gaussian dephasing fit. The deployed fiber-link data give per-attempt detection probabilities.",
+    "quote": "A fit of the model to the data yields\nτ\n=\n62\n±\n3\n\\tau=62\\pm 3\nms (solid red line, Figure 4).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "met",
+    "finding": "The integrated trapped-ion repeater recorded 2,049 successes through the memory loop in 44,720 protocol runs.",
+    "detail": "The experiment used actual fiber spools for the photons and short cables with programmed delays for the classical return signals.",
+    "quote": "The repeater protocol was executed 44720 times over 33 minutes, during which\n2,229,883\n2,229,883\nattempts were made to establish photonic entanglement between nodes A and B, and\n2053\n2053\nsuccesses occurred (2049 during Loop 2).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The 50 km trapped-ion repeater recorded 2,839 successes at a raw rate of 5.9 Hz.",
+    "detail": "The direct configuration counted a single detected photon as success. The repeater configuration required detections at both ends.",
+    "quote": "In repeater configuration, 2839 success were recorded over 8 minutes, yielding a raw success rate of 5.9 Hz.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m8",
+    "case": null,
+    "verdict": "partial",
+    "finding": "A modeled chain of 17 enhanced trapped-ion nodes distributed entanglement across 800 km of fiber.",
+    "detail": "The prediction assumes higher photon generation and detection efficiency and longer memory coherence than the demonstrated node achieved.",
+    "quote": "Furthermore, by chaining 17 of those enhanced nodes across an\n800\nkm\n800\\text{\\,}\\mathrm{k}\\mathrm{m}\nfiber,\nthe predicted average time to establish entanglement between one ion in each end node is\n0.7\ns\n0.7\\text{\\,}\\mathrm{s}\n.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "Trapped-ion repeater connected two photon links, with 3,369 successes in 4,479,061 attempts.",
-    "detail": "A deterministic Bell-state measurement on two ions swapped entanglement onto photons detected locally and after a 17 km deployed fiber. The reported 81.6% combined Bell-state fidelity assumes numerically simulated perfect feedforward.",
+    "finding": "Trapped-ion entanglement swapping yielded a conditional photon–photon Bell-state fidelity of up to 84% across 3,369 successful events.",
+    "detail": null,
+    "quote": "Fig.\n6\n(b) presents the four two-photon density matrices reconstructed from the 3369 total successes, and each measured conditioned on a different logical state of the ion-qubits.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The elementary ion–photon link generated heralded entanglement at 1.16 events/s during active operation, based on 2,167,496 attempts.",
+    "detail": "Both photons in the storage controls were detected locally along the same optical path. The reported fidelity difference does not determine the metropolitan link's decoherence rate.",
+    "quote": "Thus, only 35.3 minutes were spent running the photon distribution sequence, during which time the photon delivery rate was\n1.16\ns\n1.16\\text{\\,}\\mathrm{s}\n.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "met",
+    "finding": "One integrated trapped-ion repeater recorded 3,369 successful two-photon events in 67,000 protocol runs.",
+    "detail": "One neighboring station was connected by deployed metropolitan fiber and the other by a fiber a few metres long in the repeater laboratory.",
     "quote": "The repeater protocol was executed 67000 times over 4.5 hours, during which 4479061 attempts were made to establish photonic entanglement between nodes A and B, and 3369 successes occurred.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 14,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Two fixed Innsbruck photon analysis stations verified shared entanglement from 3,369 successful events.",
+    "detail": "The remote detector sent its click signal back to the repeater. The reported endpoint measurements supplied the data used to identify successful events.",
+    "quote": "Our repeater protocol thus succeeds in establishing entanglement between photons detected at the two analysis stations.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The trapped-ion repeater achieved a photonic entanglement success probability of 7.52(13) × 10⁻⁴ over 4,479,061 attempts.",
+    "detail": "The baseline was the product of the measured local and remote photon detection probabilities for the apparatus without memory.",
+    "quote": "The repeater protocol was executed 67000 times over 4.5 hours, during which 4479061 attempts were made to establish photonic entanglement between nodes A and B, and 3369 successes occurred.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "A five-node relay demonstrated entanglement swapping over 40 km of fiber; the number of coincidence events was not reported.",
-    "detail": "Two independent photon-pair sources were connected by a Bell-state measurement. The relay operated alongside classical traffic but did not include quantum memories.",
+    "finding": "Heralded time-bin entanglement swapping across a five-node, 40-km relay. The source gives no total event count.",
+    "detail": "The authors inferred Bell-state fidelity from X- and Z-basis visibilities, assuming symmetry about the Bloch-sphere equator.",
     "quote": "Entanglement swapping is demonstrated over a maximum fiber length of 40 km (four 10-km fibers) while simultaneously transmitting 10-Gbps classical data through all fibers.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 15,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "A five-node fiber relay with two separate photon-pair sources swapped entanglement over 40 km. The source gives no total event count.",
+    "detail": "The two sources shared a pump laser and sent photons to a separate midpoint measurement node.",
+    "quote": "Entanglement swapping is demonstrated over a maximum fiber length of 40 km (four 10-km fibers) while simultaneously transmitting 10-Gbps classical data through all fibers.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "Heralded entanglement of two Sr⁺ ions reached 96.94(9)% Bell-state fidelity in 200,000 tomographic measurements.",
+    "detail": null,
+    "quote": "Full state tomography\nwith 200,000 tomographic measurements of the Sr þ-Srþ\nions yielded a density matrix representing a state with an\nentanglement fidelity of 96.94(9)%.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "met",
-    "finding": "Two remote ion memory qubits stored entanglement for more than 100 times the state creation time.",
-    "detail": "The fitted memory-entanglement decay time was 14 ± 4 s, versus an approximately 100 ms mean generation time, giving η_link ≈ 140. Storage used dynamical decoupling and sympathetic cooling.",
-    "quote": "We demonstrate storage of the remotely entangled memory qubits for ∼10 s, more than\n100× the state creation time.",
+    "finding": "One elementary link between two trapped-ion modules had an estimated generation-to-decay rate ratio of about 140 with Ca⁺ memories.",
+    "detail": "The ratio is calculated from the reported mean generation time and fitted decay constant. The storage experiment used dynamical decoupling and sympathetic cooling. The text does not give the measurement count for the decay fit.",
+    "quote": "Using the same\nexponential decay model as above, we extract a decay time\nconstant of 14(4) s. This significantly exceeds the average\ntime taken to generate entanglement in the mixed-species\nexperiments ( ∼100 ms).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 16,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Two fiber-linked trapped-ion modules retained entanglement in their Ca⁺ memories with 69(4)% fidelity after storage.",
+    "detail": "The post-storage fidelity was measured at 10 s. The text does not report the shot count for this storage point.",
+    "quote": "For the memory qubits, we observe a marked enhance-\nment of the storage capability, observing a remote entan-\nglement fidelity of 69(4)% after 10 s.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
-    "verdict": "partial",
-    "finding": "A Bell-state measurement entangled two memories 14.5 km apart; sample size not reported.",
-    "detail": "The measurement creates an elementary link by swapping photon-pair entanglement. Connecting separate elementary repeater links is proposed, not demonstrated.",
-    "quote": "A successful Bell-state measurement (BSM) at\nnode C heralds the entanglement, with outcomes time-\nstamped and sent to nodes A and B.",
+    "verdict": "met",
+    "finding": "Swapped entanglement between two solid-state memories reached 78.6 ± 2.0% Bell-state fidelity.",
+    "detail": "Classical feed-forward mapped the two accepted Bell outcomes to the same target state before local measurement.",
+    "quote": "At a pump power of 3 mW\nand a 20-ns coincidence window, entanglement-witness\nmeasurements on the retrieved atomic excitation yield a\nfidelity of 78.6 ± 2.0% for |ψ+⟩ (Fig. 3b).",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 17,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m4",
-    "case": null,
-    "verdict": "partial",
-    "finding": "Two metropolitan quantum memories shared entanglement with 78.6 ± 2.0% fidelity; sample size not reported.",
-    "detail": "The network has two memory-equipped end nodes and a central measurement node. Entanglement between arbitrary pairs in a multi-user network was not demonstrated.",
-    "quote": "This approach achieves heralded entan-\nglement distribution between two solid-state quantum memories over a record 14.5 km separation,\ngenerating a Bell state with a fidelity of78.6 ± 2.0%.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 17,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m5",
-    "case": null,
-    "verdict": "partial",
-    "finding": "Two atomic-ensemble memories were entangled over 420 km of fiber.",
-    "detail": "Both memories were in the same laboratory, and much of the fiber was coiled. The experiment did not demonstrate intercity users or teleportation; the memories were read out 750 ns after atom-photon entanglement was created.",
-    "quote": "Here, we make a significant step further by reporting the\nentanglement between two atomic ensemble quantum memories over 420 km.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 18,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "An elementary link between two qubits generated heralded entanglement at 0.022 s⁻¹.",
-    "detail": "The qubits were protected while awaiting heralding signals, but the paper does not establish that the entanglement-generation rate exceeds the stored-entanglement decoherence rate.",
-    "quote": "The reduction in rate (0.022 s\n−1\n= 1.3 min\n−1\nat the predefined 15-ns window length) compared to the postselected case is mainly due to the added communication delay needed for the heralding signal to travel to the nodes, making each attempt a factor of ≈20 slower.",
+    "finding": "One elementary link between two solid-state memories reached an entanglement distribution rate of 0.94 ± 0.01 Hz.",
+    "detail": "The experiment verified stored entanglement at a fixed 100-µs recall time. The coherence fits used storage efficiency versus delay for each memory.",
+    "quote": "By increasing the pump power to 18 mW and extending\nthe coincidence window to 40 ns, we achieve an EDR of\n0.94 ± 0.01 Hz",
     "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 19,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "A three-node fiber setup delivered swapped entanglement between two memories using 100 µs of storage.",
+    "detail": "Both endpoint memories stored their local photons while the central station measured the traveling idlers. The experiment established a single elementary repeater link.",
+    "quote": "After a 100-µs storage period, photons are retrieved and detected within a 99.55-µs window.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": null,
-    "verdict": "partial",
-    "finding": "Two metropolitan network nodes obtained heralded entanglement at a separation of 10 km.",
-    "detail": "The nodes were in Delft and The Hague; the source demonstrates an intercity link rather than an intra-city network.",
-    "quote": "Here, we report on heralded entanglement between two independently operated quantum network nodes separated by 10 kilometers.",
+    "verdict": "met",
+    "finding": "The sole pair of Hefei end users measured heralded entanglement with a CHSH value of 2.22 ± 0.06.",
+    "detail": "The network had two end users. The third node served as the heralding station.",
+    "quote": "We distribute heralded\nentanglement between QMs over a record separation of\n14.5 km, observing a CHSH-Bell inequality violation with\nS = 2.22 ± 0.06",
     "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 19,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m5",
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "Two atomic memories had D1-heralded readout concurrence of 0.046(22) in the longest fiber configuration.",
+    "detail": "The two memories were in the same laboratory. The optical path to the middle station included deployed and coiled fiber.",
+    "quote": "The entanglement\ncan be verified even at 420 km, where we get a concur-\nrence ofC = 0.046(22) heralded by the clicks ofD1 (Ψ+).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
     "case": null,
     "verdict": "partial",
-    "finding": "Two intercity qubit nodes received heralded entanglement with fidelity 0.534.",
-    "detail": "The qubits were protected during heralding and locally measured, but the experiment did not demonstrate teleportation.",
+    "finding": "Across six fiber-length settings, two atomic memories beat the plotted PLOB bound in heralded probability per trial beyond about 230 km.",
+    "detail": "A middle station heralded entanglement by interfering photons emitted by the two endpoint memories.",
+    "quote": "As shown in\nFig. 4, when channel transmittance is lower than10−4.5\n(which refers to a distance over 230 km in our experi-\nment), the entangling probability in our experiment is\nhigher than the PLOB bound.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "The two outer NV spin qubits reached a heralded Bell-state fidelity of 0.534 ± 0.015.",
+    "detail": "The photonic qubits use vacuum and one-photon encoding. Real-time feed-forward uses the detector identity to apply the phase correction before local readout.",
     "quote": "We find that the delivered entangled states have a fidelity of 0.534 (\n15\n).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 19,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "A two-node atomic-memory link generated entanglement at 0.83 Hz.",
-    "detail": "In this experiment, entanglement was stored for 107 μs. The source does not establish the stored-entanglement decay rate or demonstrate that the generation rate exceeds it.",
-    "quote": "which corresponds to an entangling rate of 1.93 Hz and 0.83 Hz, considering the experiment repetition rate of 2.76 kHz and 1.03 kHz.",
+    "finding": "One deployed NV-spin link delivered fully heralded entanglement at 1.3 events per minute.",
+    "detail": "The postselected protocol reached 0.48 Hz with a 20-ns acceptance window. In that protocol the spins were read out before the midpoint outcome was available.",
+    "quote": "The reduction in rate (0.022 s\n−1\n= 1.3 min\n−1\nat the predefined 15-ns window length) compared to the postselected case is mainly due to the added communication delay needed for the heralding signal to travel to the nodes, making each attempt a factor of ≈20 slower.",
     "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 20,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": null,
-    "verdict": "met",
-    "finding": "All pairs of three atomic-memory nodes obtained entanglement in a metropolitan network spanning up to 12.5 km.",
-    "detail": "The server switched between user pairs; entanglement was verified using local operations and measurements. The three links were served concurrently in time slots, not all in parallel.",
-    "quote": "We demonstrated heralded entanglement generation between two quantum nodes situated 12.5 km apart, and the storage of entanglement exceeding the round-trip communication time. We also showed the concurrent entanglement generation on three links.",
+    "verdict": "partial",
+    "finding": "Two independently operated nodes 10 km apart shared heralded entanglement and measured their qubits locally.",
+    "detail": null,
+    "quote": "Here, we report on heralded entanglement between two independently operated quantum network nodes separated by 10 kilometers.",
     "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 20,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
-    "case": null,
-    "verdict": "met",
-    "finding": "A two-node diamond-spin link achieved a quantum link efficiency of approximately 8.",
-    "detail": "The nodes were 2 metres apart. Entangled-state decoherence was suppressed using dynamical decoupling.",
-    "quote": "The combination of dynamical decoupling with the\nsingle-photon entanglement protocol achieves a quantum\nlink eﬃciency ofη link∼ 8",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 21,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "In a three-node network, entanglement swapping achieved an average Bell-state fidelity of 0.551 ± 0.013.",
-    "detail": "The central node performed a Bell-state measurement on its two qubits, connecting the two previously established links.",
-    "quote": "Figure 5C compares the state ﬁdelities across the dif-\nferent BSM outcomes, displaying the expected lower ﬁ-\ndelities for outcomes of |1⟩ and an average ﬁdelity over\nall outcomes of F = 0 .551(13).",
+    "finding": "For the Alice–Bob pair, herald-conditioned readout concurrence exceeded zero for both detector outcomes.",
+    "detail": "The input pairs used atom–photon entanglement on the two fiber arms.",
+    "quote": "The interference and the detection of the write-out photons herald the entanglement of two atomic ensembles.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 22,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "In a three-node network, the central memory qubit had an intrinsic dephasing time of 11.6 ± 0.2 ms.",
-    "detail": "The paper also reports elementary-link generation rates, but does not establish that an elementary link's entanglement-generation rate exceeds its stored-entanglement decoherence rate.",
-    "quote": "We ﬁnd this intrinsic dephasing time to be\nT∗2 = 11.6(2) ms, equivalent to the duration of≈ 2000 en-\ntanglement generation attempts.",
+    "finding": "One fixed elementary link, Alice–Bob, generated heralded entanglement at 0.83 Hz in the longer-storage experiment.",
+    "detail": "The longer storage delay exceeded the round-trip communication time between the quantum and server nodes.",
+    "quote": "which corresponds to an entangling rate of 1.93 Hz and 0.83 Hz, considering the experiment repetition rate of 2.76 kHz and 1.03 kHz.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "met",
+    "finding": "The Hefei network generated heralded entanglement and verified it by local measurements for all 3 end-user pairs.",
+    "detail": "The demonstration used randomly assigned 5.8-second slots to simulate pair requests.",
+    "quote": "We also showed the concurrent entanglement generation on three links.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "met",
+    "finding": "One elementary link between two diamond spin qubits achieved a generation-to-decoherence rate ratio of approximately 8.",
+    "detail": "The peak generation rate was measured at a bright-state population of 0.30. The entangled-state storage measurements used bright-state populations of 0.12 and 0.20.",
+    "quote": "single-photon entanglement protocol achieves a quantum\nlink eﬃciency ofη link∼ 8",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 21,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "Alice–Charlie swapped Bell states had fidelity 0.587(28) across 853 events heralded on outcome 00.",
+    "detail": "Heralding also required Bob to pass a charge and resonance check. Charlie applied real-time feed-forward based on the measurement results.",
+    "quote": "Figure 5B\nshows the results of the correlation measurements on the\ndelivered state for heralding on Bob obtaining twice the\noutcome|0⟩, yielding a state ﬁdelity of F = 0 .587(28).",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 22,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Alice–Bob generated entanglement at 9 Hz in a two-link benchmark with 49,254 Alice–Bob Bell-state events in the associated fidelity checks.",
+    "detail": "The memory test tracked single-qubit Bloch-vector decay during entanglement attempts. The event count comes from the link fidelity checks.",
+    "quote": "slightly higher than in Ref. [14] (9 Hz and 7 Hz for links\nAlice-Bob and Bob-Charlie, respectively), despite the ad-\nditional channel loss from connecting the two links.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "met",
+    "finding": "Bob’s integrated repeater node produced one heralded Alice–Charlie pair per 40 s across 4,055 swapping events.",
+    "detail": "The elementary fiber links were 30 m and 2 m long. The reported rate combines all Bell-state measurement outcomes that passed the charge and resonance check.",
+    "quote": "The combined herald-\ning rate is 1/(40 s).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": null,
     "verdict": "partial",
-    "finding": "A three-node network achieved any-to-any entanglement connectivity in two laboratories.",
-    "detail": "The nodes were separated by meters within two laboratories; the demonstration was not an intra-city network.",
+    "finding": "Heralded entanglement and local readout were demonstrated for all 3 node pairs, with 4,055 swapping events for Alice–Charlie.",
+    "detail": null,
     "quote": "We achieved multipar-\ntite entanglement distribution across the three nodes and\nany-to-any connectivity through entanglement swapping.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 22,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Deterministic swapping combines two modeled link pairs into an outer EPR pair, with 1000 simulated sessions per parameter setting.",
+    "detail": "The simulations start successful elementary links in pure Bell states and apply modeled initialization, gate, measurement, and storage errors.",
+    "quote": "After this, entanglement swapping combines the den-\nsity matrices for all links, two at a time. This generates\na final density matrix for the EPR pair of that session.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 29,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "A modeled elementary link succeeds with probability η²/2 per attempt. No physical links were measured.",
+    "detail": "Trial frequency counts attempts. The successful generation rate also depends on the modeled heralding probability, and the decay model uses an assumed spin coherence time.",
+    "quote": "When the trial rate is low, the time it takes to\nsuccessfully achieve HEG is comparable to the coherence\ntime and the errors grow rapidly which results in a sharp\ncutoff in the secret key rate.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 29,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The integrated repeater design requires 6–32 qubits per modeled inner node. No physical nodes were operated.",
+    "detail": "The resource estimate includes memory for heralding trials in flight and for successful pairs retained for swapping or purification.",
+    "quote": "To achieve the\nresults presented in this work, inner nodes require be-\ntween 6 ( L0 = 11 km PL = 0) and 32 ( L0 = 100 km\nPL = 1) qubits, which should be achievable in randomly\ndoped crystals [22].",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 29,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The modeled repeater projects about 10 Hz of secret key at 1000 km. No physical networks were tested.",
+    "detail": "The direct-link benchmark converts the PLOB bound to a rate using an assumed repetition frequency. The paper gives no matched optical-mode accounting.",
+    "quote": "All combined, an experimental implementation of the\nquantum repeater network spanning 1000 km should be\nable to reach secret key rates of around 10 Hz as shown\nin Fig. 5(a).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 29,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Two-stage photonic swapping yielded an endpoint entanglement witness of −0.16 ± 0.03 from about 180 desired coincidences per local measurement.",
+    "detail": "The endpoint witness used linear, diagonal, and circular polarization measurements conditioned on the fourfold coincidence heralding both Bell-state projections.",
+    "quote": "However, after the two-stage entan-\nglement swapping, entanglement arises as unambiguously\nconﬁrmed by negativity of expectation value for the wit-\nness ⟨W ⟩ = −0.16 ± 0.03 as discussed above.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 30,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "Swapped entanglement between outer photons showed 73.2 ± 5.6% fringe visibility, with about 100 four-fold coincidences per data point.",
+    "detail": "The analysis used raw coincidence counts. The authors derived the 1/3 visibility threshold assuming the outer photons were in a Werner state.",
+    "quote": "The four-fold coincidence counts show\na clear interference fringe and the average visibility of the fitted\ncurves is /.013373.2 /.0006 5.6/.0134%.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 31,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "met",
+    "finding": "Photonic teleportation via an intermediate relay reached 81.2% mean fidelity across six cardinal input states for one Bell outcome.",
+    "detail": "The three node circuits shared one silicon chip. Two indoor fiber spools formed the 12.3 km path. The authors measured each input for 24 h and used the expected Pauli-transformed state as the target for each post-selected Bell outcome.",
+    "quote": "with an average value of\n81.2% when the result of BSM is Ψþji and 81.0% when the\nresult of BSM is Ψ/C0ji .",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 32,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Bristol’s 8-user fiber network distributed polarization entanglement for local measurement across all 28 user pairs.",
+    "detail": "The metropolitan testbed used four deployed fiber loopbacks, two fiber spools and two short fibers. All 28 pairs yielded secure keys from coincidence-selected measurements.",
+    "quote": "Thus each user receives 4 wavelength multiplexed channels simultaneously via one single mode fiber and 8 different entangled states are shared between the 28 different pairs of users.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 33,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Bristol’s six-user fibre network distributed entanglement with local polarisation measurements across all 15 user pairs.",
+    "detail": "All six user modules were at NSQI and connected through deployed fibre loopbacks. The reported source heralding efficiency does not establish that users received a preparation-success signal.",
+    "quote": "The six-user full-mesh network supported all 15 pairwise quantum links and maintained stable secret-key-rate performance over more than 150 hours, confirming the feasibility of long-term dynamic entanglement distribution over deployed fibre infrastructure.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 34,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://www.nature.com/articles/s41586-026-10177-4",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-026-10177-4",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-10177-4",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-026-10177-4",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-026-10177-4",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-10177-4",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-026-10177-4",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-10177-4",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-026-10177-4",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pure.tudelft.nl/ws/portalfiles/portal/206513967/s41586-024-07308-0.pdf",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2101.08541",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2101.08541",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2101.08541",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2101.08541",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2101.08541",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2101.08541",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2101.08541",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2101.08541",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2101.08541",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-022-04697-y.pdf",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2602.15653",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2602.15653",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2602.15653",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2602.15653",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2602.15653",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2602.15653",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2602.15653",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2602.15653",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2602.15653",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m1",
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m2",
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m3",
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m5",
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-022-04697-y?code=1&error=cookies_not_supported",
+    "milestone": "completion",
+    "hash": "502ebce1fbaf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2210.05418",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "m2",
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "m3",
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "m5",
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2210.05418",
+    "milestone": "completion",
+    "hash": "502ebce1fbaf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2610.27854v1",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "m2",
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "m3",
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "m5",
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.27854v1",
+    "milestone": "completion",
+    "hash": "502ebce1fbaf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2609.18899",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "m2",
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "m3",
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "m5",
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18899",
+    "milestone": "completion",
+    "hash": "502ebce1fbaf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "m1",
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "m3",
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "m5",
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prl/pdf/10.1103/qpsf-nlp9",
+    "milestone": "completion",
+    "hash": "502ebce1fbaf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2508.17940",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2508.17940",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2508.17940",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2508.17940",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2508.17940",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2508.17940",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2508.17940",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2508.17940",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2508.17940",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
-    "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
-    "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
-    "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
-    "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
-    "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
-    "milestone": "completion",
-    "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2504.05660",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2504.05660",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2504.05660",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2504.05660",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2504.05660",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2504.05660",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2504.05660",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2504.05660",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2504.05660",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11524177/",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2309.00221v1",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2309.00221v1",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2309.00221v1",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2309.00221v1",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2309.00221v1",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2309.00221v1",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2309.00221v1",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2309.00221v1",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2309.00221v1",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/1712.07567",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/1712.07567",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/1712.07567",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/1712.07567",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/1712.07567",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/1712.07567",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/1712.07567",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/1712.07567",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/1712.07567",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2102.04471",
     "milestone": "m1",
-    "hash": "a5bf41c27464",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2102.04471",
     "milestone": "m2",
-    "hash": "209f35985533",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2102.04471",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2102.04471",
     "milestone": "m3",
-    "hash": "3a8e5ab2f2aa",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2102.04471",
     "milestone": "m4",
-    "hash": "f821616701c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2102.04471",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2102.04471",
     "milestone": "m5",
-    "hash": "8438b2a144d1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2102.04471",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/pdf/2102.04471",
     "milestone": "completion",
     "hash": "502ebce1fbaf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m1",
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m2",
+    "hash": "fe26233e7e01",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m6",
+    "hash": "64d3497f7082",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m3",
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m7",
+    "hash": "5563f6b54117",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m5",
+    "hash": "b74e5d28f1ff",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "m8",
+    "hash": "b45579a0b048",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.aps.org/prresearch/abstract/10.1103/frtv-p5zy",
+    "milestone": "completion",
+    "hash": "502ebce1fbaf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/0808.2972",
+    "milestone": "m1",
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://inspirehep.net/files/1d417888936e50b32697e055781b5039",
+    "milestone": "m1",
+    "hash": "0444e39f4a4b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://nano-oelab.ee.tsinghua.edu.cn/Uploads/20251028/af4e1c66a85a091cbe64fdc3d7fed83c.pdf",
+    "milestone": "m3",
+    "hash": "1a553f3d9710",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/1907.08229",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2607.15262",
+    "milestone": "m4",
+    "hash": "53cbafbfe9fb",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -1714,8 +2967,118 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 12 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "definition = \"A fiber network distributes entanglement across continental distances: qubits at the endpoints share a state that cannot be written as a mixture of separate states at the two ends. One repeater design stores entangled pairs on adjacent links and measures their inner qubits together, leaving the outer qubits entangled. Another forwards error-corrected qubits from node to node. Across the full chain, the communication corrects for photon loss and errors in operations on qubits.\". Reason: The definition makes storage and swapping universal even though encoded qubits can also be forwarded through a repeater chain."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"China\\u2019s quantum key distribution backbone has 104 relay nodes that forward keys and must be physically secured. On a direct fiber link with 0.2 dB/km loss, only one photon in ten billion survives 500 km. Even ideal endpoint equipment faces a rate limit set by that loss. End-to-end entanglement would let distant users establish keys without trusting each relay. They would still need to authenticate their classical messages. Shared entanglement could also support joint measurements by distant sensors and operations between quantum processors.\". Reason: The existing rationale quantifies fiber loss but omits who relies on trusted relays, what end-to-end entanglement would change for them, and which security requirement would remain."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by US Department of Energy, 2020: \"INTERSTATE QUANTUM ENTANGLEMENT DISTRIBUTION USING QUANTUM REPEATERS.\". Reason: The statements omit the government roadmap that explicitly names the goal and supplies the completion test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: title = \"Entanglement swapping joins two links and leaves their outer qubits entangled.\"; criterion = \"Prepare an entangled pair on each of two links. Perform a Bell-state measurement or equivalent swapping operation on the two inner qubits and verify entanglement between the outer qubits conditioned on the outcome.\"; refs = [3, 27, 5]. Reason: The current test includes one experiment’s coincidence count and efficiency scaling while leaving implicit the entanglement that swapping must produce."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"Measure the entanglement-generation rate and the decoherence rate of the stored entangled state on the same elementary link. Their ratio, \\u03b7_link = r_ent/r_dec, must exceed 1.\"; refs = [6, 7, 29]. Reason: The link-efficiency test ends at a ratio greater than one, while the remaining figures describe a particular ion-memory experiment."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m2: \"One repeater node integrates a quantum memory, entanglement source, swapping module and fiber interface.\". Reason: The Canadian challenge identifies operating the source, memory, swapping module and channel interface together as a separate result from testing any component."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"Teleport the six cardinal qubit states (+X, \\u2212X, +Y, \\u2212Y, +Z, \\u2212Z) between non-neighbouring nodes. For each input, measure the fidelity of the output to the target state. The equally weighted mean of the six fidelities must exceed the classical measure-and-prepare bound of 2/3.\". Reason: The six-state fidelity benchmark is independent of the date, rate and conditional fidelity reported for one three-node network."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: criterion = \"For any chosen pair of end users in an intra-city network, create an entangled state between them and allow each user to measure it locally. Creation may be deterministic or heralded, meaning that a signal tells the users when preparation has succeeded.\"; refs = [4, 9, 10, 20]. Reason: The city-network test concerns every pair of end users, while the distances and swapping rates in the current criterion describe individual experiments."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m4: \"A repeater distributes entanglement faster per optical mode than an ideal direct fiber link.\". Reason: The entry names the direct-transmission limit as a goal but has no test that compares an end-to-end entanglement rate with that limit."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m5: criterion = \"Use entanglement swapping in an intercity network so that any two end users can obtain and store entangled qubits and teleport quantum information to each other. Each endpoint can measure and operate on the qubits it receives. The memories must retain the qubits for the round-trip classical communication time required by the protocol.\"; threshold_quote = \"INTERCITY QUANTUM COMMUNICATION USING ENTANGLEMENT SWAPPING.\"; threshold_ref = 4. Reason: The intercity criterion omits the entanglement-swapping operation that distinguishes DOE milestone 3 from a direct memory link."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m5: \"Two metropolitan networks share entanglement over a repeater backbone longer than 500 km.\". Reason: The European prototype objective supplies a measurable backbone length and requires entanglement to pass between two networks."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 1. Reason: Full author manuscripts are available for both the 2026 ion-memory experiment and the 2024 metropolitan memory network."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 12 of 12 proposed operations from ELE-03-revise-20261127T143225266649Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m1, m2, m6, m3, m4, m7, m5, m8."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 6 from Crossref, 0 from PubMed, 1 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 2 found, 1 not found, 2 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "definition is 480 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 17 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 5 candidates returned, 0 dropped as sources already used, 5 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 5 of 5 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: none. Replaced 27 earlier rows. Added 59 results: 54 from sources already used, 5 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 3 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 57 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-11-27"
  }
 }
