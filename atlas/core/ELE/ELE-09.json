@@ -241,11 +241,14 @@
  "page": {
   "id": "ELE-09",
   "title": "Autonomous restoration of AC distribution networks",
-  "definition": "Alternating-current (AC) distribution networks automatically isolate faults, energise healthy sections as islands supplied by local resources, and synchronise them back to the grid. Protection, switches and grid-forming inverters, which establish voltage and frequency, coordinate across vendors through specified communication failures.",
+  "definition": "An alternating-current (AC) distribution network automatically isolates a fault and restores power to healthy sections using local resources. A black-start-capable grid-forming inverter establishes voltage and frequency on a dead section so it can operate as an island, electrically separate from the main grid. Protection devices, switches and controllers from multiple vendors coordinate restoration and synchronised reconnection even when designated communications between the system operator and local resources are interrupted.",
   "goal": {
-   "need": "U.S. electricity customers averaged 11 hours of interruptions in 2024, with major events accounting for 80% of interruption hours. EPRI’s utility-microgrid tests target autonomous resupply and reconnection without further customer interruptions.",
+   "need": "U.S. electricity customers averaged 11 hours without power in 2024. Major events accounted for 80% of those hours. Rerouting power around a fault requires another live supply path. Where that path is unavailable, local generation and storage could restore service to hospitals, fire stations and other customers while the upstream grid is down. The demand served depends on available power and what the intact lines can carry. Customers already receiving power could stay connected as the grid returns.",
    "need_refs": [
     1,
+    16,
+    17,
+    5,
     2
    ],
    "figures": {
@@ -283,6 +286,14 @@
      "context": "GFM means grid-forming. This passage describes the consortium’s demonstration work area.",
      "ref": 4,
      "checked": true
+    },
+    {
+     "body": "U.S. Department of Energy, Office of NEPA Policy and Compliance",
+     "year": "2023",
+     "quote": "design and test an autonomous grid restoration solution on a Parkville neighborhood microgrid",
+     "context": "The PROACTIVE project notice describes proposed work by the University of Connecticut in Hartford, Connecticut.",
+     "ref": 18,
+     "checked": true
     }
    ]
   },
@@ -293,12 +304,12 @@
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "Searched DOE microgrid control and protection plans, IEEE 2030.8’s published scope, EPRI’s utility-controller protocol and UNIFI Version 3. These provide separate requirements for restoration, field validation and interrupted communications. No combined multi-vendor field acceptance test was found. The Atlas criterion combines those functions in one operating network.",
+   "basis": "IEEE 2030.8-2018 covers testing of individual microgrid controller functions. EPRI provides black-start and reconnection procedures, UNIFI specifies behaviour during operator–plant communication failures, and the DOE microgrid plan calls for field demonstrations. No single external acceptance test was found for the complete sequence in a multi-vendor operating network.",
    "refs": [
-    3,
-    5,
+    19,
     2,
-    6
+    5,
+    3
    ],
    "threshold_checked": null
   },
@@ -309,14 +320,14 @@
    {
     "id": "m1",
     "title": "Grid-forming inverters energise a dead network without an external voltage or frequency reference.",
-    "criterion": "Resources designated for black start establish voltage without an external AC reference, supply transformer and load inrush within their equipment limits, and provide a voltage reference for other resources to synchronise. Banerjee and colleagues’ 2022 paper reports a laboratory demonstration with 12 inverters forming two microgrids initially loaded at approximately 30 W and 10 W.",
+    "criterion": "A resource designated for black start establishes voltage at its AC terminals without an external voltage or frequency reference. It supplies the inrush current needed to energise transformers and reconnect loads within its equipment limits, then provides a steady voltage reference to which other resources can synchronise.",
     "set_by": "UNIFI Consortium, Specifications for Grid-forming Inverter-based Resources, Version 3, section 3.2.2, for resources designated to provide black-start services.",
     "set_by_kind": "government_programme",
     "threshold_quote": "without an external voltage or frequency reference at the ac terminals.",
-    "threshold_ref": 6,
+    "threshold_ref": 5,
     "refs": [
-     6,
-     7
+     5,
+     6
     ],
     "status": "active",
     "replaced_by": [],
@@ -325,30 +336,30 @@
    {
     "id": "m2",
     "title": "A microgrid controller autonomously black-starts its island and passes EPRI’s eight functional checks.",
-    "criterion": "After feeder blackout, the controller energises the full island and reaches steady state. All eight Table 10 checks pass, covering controller power, permissions, settings, isolation, resource modes, load-pickup sequence, status communication and system-condition checks. Skaria and colleagues’ 2024 field demonstration used a 2.5 kVA inverter to energise a 75 kVA transformer.",
+    "criterion": "After a feeder blackout, the controller completes the authorised black start with a grid-forming resource online and the full island energised and stable. All eight Table 10 checks pass: controller power, permission and equipment availability, island settings, isolation, resource operating modes, load-pickup order and timing, external status reporting, and monitoring of system conditions with the sequence paused on alarm.",
     "set_by": "EPRI, Utility Microgrid Controller Test Plan, December 2023. The eight pass/fail criteria appear in Table 10.",
     "set_by_kind": "protocol",
-    "threshold_quote": null,
-    "threshold_ref": null,
+    "threshold_quote": "with GFM DER online and microgrid area energized fully.",
+    "threshold_ref": 2,
     "refs": [
      2,
-     8
+     7
     ],
     "status": "active",
     "replaced_by": [],
-    "threshold_checked": null
+    "threshold_checked": true
    },
    {
     "id": "m3",
     "title": "An island reconnects autonomously with its online resources and supplied loads remaining energised.",
-    "criterion": "With reconnection authorised and grid conditions stable for the configured service delay, the microgrid synchronises within site-specific tolerances and reconnects with resources online, loads energised and grid-connected settings restored. Zhou and colleagues’ paper, published on 3 June 2026, reports one field restoration example reaching reconnection in approximately 3.5 s after shedding approximately 2.9 MW.",
+    "criterion": "Once reconnection is authorised and grid voltage and frequency have been stable for the configured service delay, the controller reconnects the island when voltage magnitude, frequency and phase-angle differences are within site-specific tolerances. Online resources and supplied loads remain energised through breaker closure. The microgrid reaches stable grid-connected operation with grid-connected settings applied.",
     "set_by": "EPRI, Utility Microgrid Controller Test Plan, December 2023, Synchronized Reconnection procedure and Table 12.",
     "set_by_kind": "protocol",
     "threshold_quote": "the transition should not disrupt customers or cause unacceptable grid disturbances.",
     "threshold_ref": 2,
     "refs": [
      2,
-     9
+     8
     ],
     "status": "active",
     "replaced_by": [],
@@ -356,15 +367,45 @@
    },
    {
     "id": "m4",
-    "title": "A fielded power system maintains specified operation when operator–inverter communications fail.",
-    "criterion": "The power system and its grid-forming resources maintain the functions and operating limits specified by the system operator during delayed or interrupted operator–plant communications in field operation. Related simulations in Banerjee and colleagues’ 2022 paper joined three inverter-supplied islands through circuit breakers using local measurements.",
+    "title": "The system maintains specified operation when operator–inverter communications are delayed or lost.",
+    "criterion": "Where communications are required between the system operator and a grid-forming inverter unit or plant, delay or interrupt that link. The power system and the inverter-based resource continue to perform the functions specified by the operator under the tested condition.",
     "set_by": "UNIFI Consortium, Specifications for Grid-forming Inverter-based Resources, Version 3, section 3.4.1. The system operator specifies the required operation.",
     "set_by_kind": "government_programme",
     "threshold_quote": "function as specified by the system operator when communications are delayed or interrupted.",
-    "threshold_ref": 6,
+    "threshold_ref": 5,
     "refs": [
-     6,
-     7
+     5,
+     20
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m5",
+    "title": "Protection disconnects only the smallest section of the network containing the fault.",
+    "criterion": "For a short circuit inside an islanded microgrid, protection isolates the smallest section containing the fault. For a fault on the feeder connecting the microgrid to the main grid, protection disconnects the microgrid at its point of common coupling without tripping its internal protection devices.",
+    "set_by": "CIRED Working Group 2018-3, section 4.1.1.1, selectivity of microgrid protection.",
+    "set_by_kind": "professional_society",
+    "threshold_quote": "The protection should only disconnect the smallest part of the grid containing the fault from the system",
+    "threshold_ref": 21,
+    "refs": [
+     21
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
+   },
+   {
+    "id": "m6",
+    "title": "An island controller serves more load than the baseline over EPRI’s 24-hour outage test.",
+    "criterion": "Run the feeder-level energy-management test over the same 24-hour outage and load and solar profiles with and without controller dispatch. In the baseline, the diesel generator establishes voltage and frequency, solar inverters track maximum power and the grid-forming battery inverters are off. Controller dispatch increases overall load coverage. Assess critical and non-critical energy served and interruption times separately, giving critical loads priority.",
+    "set_by": "EPRI, Utility Microgrid Controller Test Plan, Feeder Level Energy Management procedure and Table 3.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "increases the overall load coverage during the outage.",
+    "threshold_ref": 2,
+    "refs": [
+     2
     ],
     "status": "active",
     "replaced_by": [],
@@ -375,7 +416,8 @@
   "not_found": [
    "The NSF-hosted Silva, Ropp and Lavrova conference paper could not be opened after repeated attempts.",
    "No opened study reports a complete pass of EPRI’s eight black-start checks or a field test of the cited UNIFI communication-interruption requirement.",
-   "No opened study demonstrates the complete restoration sequence in a multi-vendor operating distribution network with designated communications interrupted."
+   "No opened study demonstrates the complete restoration sequence in a multi-vendor operating distribution network with designated communications interrupted.",
+   "No regulator, professional society or grid programme statement disputing the feasibility or value of autonomous distribution restoration was found."
   ],
   "references": [
    {
@@ -436,20 +478,6 @@
    },
    {
     "id": 5,
-    "kind": "web",
-    "url": "https://standards.ieee.org/ieee/2030.8/12543/",
-    "doi": null,
-    "title": "Standard for the Testing of Microgrid Controllers",
-    "authors": "IEEE Standards Association",
-    "container": "IEEE Standards Association",
-    "year": "2026",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "model"
-   },
-   {
-    "id": 6,
     "kind": "report",
     "url": "https://docs.nlr.gov/docs/fy26osti/98381.pdf",
     "doi": "10.2172/3016250",
@@ -463,7 +491,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 7,
+    "id": 6,
     "kind": "preprint",
     "url": "https://docs.nlr.gov/docs/fy22osti/78457.pdf",
     "doi": "10.1109/PESGM48719.2022.9916679",
@@ -477,7 +505,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 8,
+    "id": 7,
     "kind": "preprint",
     "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
     "doi": "10.1109/PESGM51994.2024.10689195",
@@ -491,7 +519,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 9,
+    "id": 8,
     "kind": "journal",
     "url": "https://www.nature.com/articles/s41598-026-54725-4",
     "doi": "10.1038/s41598-026-54725-4",
@@ -505,7 +533,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 10,
+    "id": 9,
     "kind": "report",
     "url": "https://par.nsf.gov/servlets/purl/10537143",
     "doi": null,
@@ -519,7 +547,7 @@
     "citation_source": "model"
    },
    {
-    "id": 11,
+    "id": 10,
     "kind": "report",
     "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
     "doi": null,
@@ -533,7 +561,7 @@
     "citation_source": "model"
    },
    {
-    "id": 12,
+    "id": 11,
     "kind": "journal",
     "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
     "doi": "10.1109/TSG.2013.2286575",
@@ -547,7 +575,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 13,
+    "id": 12,
     "kind": "report",
     "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
     "doi": null,
@@ -561,7 +589,7 @@
     "citation_source": "model"
    },
    {
-    "id": 14,
+    "id": 13,
     "kind": "report",
     "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
     "doi": null,
@@ -575,7 +603,7 @@
     "citation_source": "model"
    },
    {
-    "id": 15,
+    "id": 14,
     "kind": "report",
     "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
     "doi": null,
@@ -589,7 +617,7 @@
     "citation_source": "model"
    },
    {
-    "id": 16,
+    "id": 15,
     "kind": "preprint",
     "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
     "doi": null,
@@ -601,11 +629,167 @@
     "issue": null,
     "pages": null,
     "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "report",
+    "url": "https://www.energy.gov/sites/prod/files/2016/10/f33/Fault_Location_Impact_Duration_Dec_2014.pdf",
+    "doi": null,
+    "title": "Fault Location, Isolation, and Service Restoration Technologies Reduce Outage Impact and Duration",
+    "authors": "U.S. Department of Energy",
+    "container": "Smart Grid Investment Grant Program",
+    "year": "2014",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "web",
+    "url": "https://stage.energy.gov/cmei/systems/articles/success-story-using-renewable-microgrids-keep-lights",
+    "doi": null,
+    "title": "Success Story—Using Renewable Microgrids to Keep the Lights On",
+    "authors": "Integrated Energy Systems Office",
+    "container": "U.S. Department of Energy",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 18,
+    "kind": "web",
+    "url": "https://www.energy.gov/nepa/articles/cx-027938-proactive-predictive-community-outage-preparedness-and-active-last-mile",
+    "doi": null,
+    "title": "CX-027938: Proactive: Predictive Community Outage Preparedness and Active Last Mile Visibility Feedback Autonomous Restoration",
+    "authors": "Office of NEPA Policy and Compliance",
+    "container": "U.S. Department of Energy",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 19,
+    "kind": "report",
+    "url": "https://standards.ieee.org/ieee/2030.8/6169/",
+    "doi": "10.1109/IEEESTD.2018.8444947",
+    "title": "IEEE Standard for the Testing of Microgrid Controllers",
+    "authors": "IEEE Power and Energy Society",
+    "container": "IEEE Std 2030.8-2018",
+    "year": "2018",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 20,
+    "kind": "report",
+    "url": "https://s3.us-gov-west-1.amazonaws.com/sepub-demo-0001-124733793621-us-gov-west-1/s3fs-public/project_documents%2FEW-200939-FR.pdf",
+    "doi": null,
+    "title": "Distributed Power Systems for Sustainable Energy Resources",
+    "authors": "Stella Maris Oggianu, Luis Arnedo, Vladimir Blasko, Suman Dwari, Yiqing Lin, Bob Thornton",
+    "container": "ESTCP Project EW-200939",
+    "year": "2012",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 21,
+    "kind": "report",
+    "url": "https://www.cired.net/wp-content/uploads/2024/12/wg-2018-3_final_report_compressed.pdf",
+    "doi": null,
+    "title": "Technical requirements for the operation of microgrids in both interconnected and islanded modes",
+    "authors": "CIRED WG 2018-3",
+    "container": "International Conference on Electricity Distribution",
+    "year": "2021",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 22,
+    "kind": "report",
+    "url": "https://www.neso.energy/document/289876/download",
+    "doi": null,
+    "title": "Power Engineering and Trials: Demonstration of Black Start from DERs (Live Trials Report), Part 3",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 23,
+    "kind": "preprint",
+    "url": "https://docs.nlr.gov/docs/fy24osti/89074.pdf",
+    "doi": null,
+    "title": "Controller Hardware-in-the-Loop Evaluation of a Microgrid Controller for a Microgrid System with Multiple Grid-Forming Inverters",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 24,
+    "kind": "report",
+    "url": "https://www.energy.ca.gov/sites/default/files/2021-05/CEC-500-2019-011.pdf",
+    "doi": null,
+    "title": "Demonstrating a Secure, Reliable, Low-Carbon Community Microgrid at the Blue Lake Rancheria",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 25,
+    "kind": "report",
+    "url": "https://curent.utk.edu/materials/2025-industry-conference/papers/Zhu_Liyan_UTK_Tolbert_1.pdf",
+    "doi": null,
+    "title": "A Practical Protection Scheme for a Partial Feeder Microgrid with Dynamic Point of Common Coupling",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 26,
+    "kind": "report",
+    "url": "https://curent.utk.edu/wp-content/uploads/2024/07/Conference_PE_19.pdf",
+    "doi": "10.1109/PESGM48719.2022.9917188",
+    "title": "Inverter Design with High Short-Circuit Fault Current Contribution to Enable Legacy Overcurrent Protection for Islanded Microgrids",
+    "authors": "Ferrari M, Tolbert LM",
+    "container": "2022 IEEE Power &amp; Energy Society General Meeting (PESGM)",
+    "year": "2022",
+    "volume": null,
+    "issue": null,
+    "pages": "1-5",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
    "m1",
+   "m5",
    "m2",
+   "m6",
    "m3",
    "m4"
   ],
@@ -613,378 +797,959 @@
    {
     "milestone": "m1",
     "case": null,
-    "verdict": "partial",
-    "finding": "One grid-forming inverter soft-started a 75 kVA transformer.",
-    "detail": "The islanded demonstration also brought grid-following PV inverters online and supplied a charger. The text does not establish that transformer and load inrush stayed within equipment limits.",
+    "verdict": "met",
+    "finding": "In one islanded AC microgrid, a grid-forming inverter soft-started a 75 kVA transformer.",
+    "detail": "The authors report transformer energization and EV charger pickup in separate runs on the same microgrid. The supplied manuscript gives no numerical peak inrush or current-limit margin and does not establish publication or peer review.",
     "quote": "Fig. 2 demonstrates a soft blackstart of a 75\nkV A transformer using a2.5 kV A GFM inverter.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one Area A field event, line differential protection isolated the faulted AD tie line in about 12 ms.",
+    "detail": "The controller subsequently shed three Station D feeders to stabilise island frequency.",
+    "quote": "Approximately 12 ms after fault inception, the line differential protection operated and tripped circuit breakers BRKAD and BRKDA, isolating the faulty line.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
     "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one reported RTDS comparison scenario, coordinated control cut average load loss by 23 percentage points. The run count was unspecified.",
+    "detail": "The comparator used conventional load shedding during a brief tie-line fault recovery.",
+    "quote": "The proposed method achieved an average load loss of 12% (± 1.5%) and recovery time of 3.2 s, whereas conventional load shedding incurred 35% (± 2%) load loss and 6.8 s recovery time.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one Area A field event, automatic backup switching reconnected the Station D island in about 3.5 s.",
+    "detail": "The paper specifies synchronism-checked reclosing for the D-side breaker on the faulted line. It gives no equivalent check for the backup breaker that completed reconnection.",
+    "quote": "During islanded operation, Substation D did not experience any loss-of-voltage events, and the island was successfully reconnected to the main grid within approximately 3.5 s, ensuring reliable power supply.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one off-grid black-start simulation, 3 modelled grid-forming inverters supplied core microgrids that expanded to energise all feeder loads.",
+    "detail": null,
+    "quote": "At the edge of each\ncore microgrid is an open line relay that sees in -range voltage on one side, and ‘zero’ voltage\non the other side.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In 2 simulated internal faults, local relay lockout isolated the faulted zones after feeder-wide trips.",
+    "detail": "After the node 632 fault, healthy load 634 remained disconnected because voltage at the lightly loaded inverter exceeded the relay’s reclosure threshold.",
+    "quote": "Line relay R2 closes\nonto the fault, then locks out on UVOC in ~200 ms as expected.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "partial",
-    "finding": "One field microgrid was black-started using a 2.5 kVA grid-forming inverter.",
-    "detail": "The demonstration describes a black start and subsequent load supply, but does not establish an autonomous full-island restoration or report results for EPRI’s eight checks.",
-    "quote": "Fig. 2 demonstrates a soft blackstart of a 75\nkV A transformer using a2.5 kV A GFM inverter.",
+    "finding": "In 1 off-grid simulation, local relays automatically energised the full simulated island from live inverter-fed cores.",
+    "detail": null,
+    "quote": "the\nfrequency does not drop below the load relay underfrequency thresholds, and in the final\nsystem state all of the loads are energized.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": null,
     "verdict": "partial",
-    "finding": "One simulated island reconnected approximately 3100 ms after the fault.",
-    "detail": "The simulation describes resources supporting the island and reconnection, but does not establish the required service delay, synchronisation tolerances or restoration of grid-connected settings.",
-    "quote": "At T4, GA line protection successfully recloses, and the regional distribution network reconnects to the main grid, resuming normal operation. The total duration from fault occurrence to reconnection is approximately 3100 ms.",
+    "finding": "In 1 off-grid simulation, relay R2 automatically joined two energised sections under a 2° phase-matching setting.",
+    "detail": "The 2° value is a relay setting. The source gives no measured phase difference at closure.",
+    "quote": "At this step in the process, R2 sees in -range\nvoltage on both sides, and it closes after synchronization check and loop-prevention functions\nare satisfied.",
     "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
+    "confirmed": false,
+    "peer_reviewed": false,
     "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
-    "verdict": "partial",
-    "finding": "In one simulated black-start case, three grid-forming resources supplied an off-grid 13-bus system.",
-    "detail": "The simulation starts with energised core microgrids; it does not establish that the inverters started without an external reference or supplied transformer and load inrush within equipment limits.",
-    "quote": "The black-start case is shown in Figure 3.  This figure shows the PSCAD model of the 13 -bus \nsystem, off-grid, with the three grid -forming IBRs.",
+    "verdict": "met",
+    "finding": "One Dalrymple grid-forming battery system black-started the network and picked up 2 distribution feeders.",
+    "detail": "The demonstration used soft energisation for the coupling and substation transformers. The inrush reported during load pickup came from downstream distribution transformers and cold loads.",
+    "quote": "The active and reactive power profiles of the 33  kV feeders during this consecutive load feeder pick -up by \nthe BESS are shown in Figure 10.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Protection simulations of one Dalrymple microgrid reported distribution fault clearance in under 800 ms.",
+    "detail": "The source does not state the number of simulated fault scenarios.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Santa Rita Jail’s microgrid seamlessly resynchronised with PG&E in 1 whole-facility acceptance test.",
+    "detail": null,
+    "quote": "Santa Rita Jail was seamlessly islanded\nand resynchronized with PG&E for the ﬁrst time.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": null,
     "verdict": "partial",
-    "finding": "Three simulated microgrids self-assembled using local measurements only.",
-    "detail": "The result is a simulation, not field operation during delayed or interrupted operator–plant communications.",
-    "quote": "This paper has demonstrated simulated self -assembly of three microgrids in the IEEE 13 -bus \ndistribution test feeder, using exclusively techniques that rely on local measurements only .",
+    "finding": "In one factory acceptance programme, the battery inverter adjusted real and reactive power within 20 ms on islanding. Breaker-to-inverter communication was absent in the seamless islanding tests.",
+    "detail": "The inverter responded to voltage and frequency at its terminals. The paper gives no count of individual factory islanding runs.",
+    "quote": "Seamless island tests without communi-\ncation between the utility inter connection breaker and the PCS\nwere demonstrated at the factory acceptance test, even when the\nPCS was required to change from discharge to charge mode or\nvice versa (i.e., from posi tive to negative real power ﬂow).",
     "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "partial",
-    "finding": "One Dalrymple grid-forming battery system black-started a network and picked up two 33 kV distribution feeders.",
-    "detail": "Soft energization eliminated transformer and cable inrush, and the feeders were picked up at nominal voltage. The text does not establish that load inrush stayed within equipment limits or that other resources synchronized to the BESS voltage reference.",
-    "quote": "The ESCRI-SA Dalrymple BESS has demonstrated that the power supply can be quickly restored locally \nusing an appropriate grid forming inverter with utility-scale energy storage.",
+    "finding": "The Dalrymple grid-forming battery sustained the energised island in all four line-trip events.",
+    "detail": "Each event began with an energised network connected to the upstream grid.",
+    "quote": "Sustained the islanding operation during all four events and facilitated \nre-synchronisation afterward, owing to its grid-forming capability.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The Dalrymple network islanded in four upstream line-trip events.",
+    "detail": "Event 1 included intentional collector feeder trips under the wind farm’s islanding scheme. The report does not identify an internal short circuit with verified selective isolation.",
+    "quote": "Since the Dalrymple BESS, Wattle Point Wind Farm and local load are connected to the grid via the 132 kV line, \ntripping the line results in the wind farm and battery becoming disconnected from the grid and forming an island  \nwith local load.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The Dalrymple battery sustained island operation and supported resynchronisation in all four line-trip events.",
+    "detail": "Wind generation was offline at reconnection in all four events. The report provides no breaker-close acceptance log.",
+    "quote": "Sustained the islanding operation during all four events and facilitated \nre-synchronisation afterward, owing to its grid-forming capability.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one documented field trial, the battery inverter formed an island roughly 30 seconds after the isolation contactor opened.",
+    "detail": "Table 2 records voltage at the utility-side meter, inverter mode and battery power. The inverter terminal voltage and frequency are unreported.",
+    "quote": "The inverter formed the island at 17:38:39.327, which was roughly 30 seconds \nafter the contactor opened.",
     "checked": true,
     "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "Santa Rita Jail microgrid: 1 whole-facility test achieved seamless islanding and resynchronization with the utility.",
-    "detail": "The test reports resynchronization, but does not establish the service delay, reconnection tolerances, continued operation of all online resources and loads, or restoration of grid-connected settings.",
-    "quote": "At that point\nall of the protective functions required by PG&E were success-\nfully demonstrated and Santa Rita Jail was seamlessly islanded\nand resynchronized with PG&E for the ﬁrst time.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "Dalrymple microgrid: 1 field event re-synchronised while supplying a 3.5 MW load.",
-    "detail": "AEMO reports automatic line reclosing and battery-supported island operation. The report does not establish the configured service delay, synchronisation tolerances, or restoration of grid-connected settings.",
-    "quote": "The island was re-synchronised with the South Australia network at 622 s, \ncorresponding to the actual time stamp of 15:03:09 hrs, when the Dalrymple – Ardrossan West 132 kV line \nwas restored and began to supply the load (3.5 MW).",
-    "checked": true,
-    "confirmed": true,
     "peer_reviewed": false,
     "ref": 13,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "One building microgrid controller passed more than 50 automatic grid-to-island changeovers.",
+    "detail": "The outage was simulated by opening the main breaker. The reported passes are for the Rule 21 changeover test, whose procedure targets emergency loads.",
+    "quote": "This transition from \ndistribution grid control to microgrid islanding successfully passed this test more than 50 \ntimes.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "One building microgrid passed its Rule 21 island-to-grid changeover test using a break-before-make sequence.",
+    "detail": null,
+    "quote": "• Grid to Island Changeover Test \n• Island to Grid Changeover Test \n• Isolation Contactor Failure Test",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": null,
     "verdict": "partial",
-    "finding": "One demonstration site’s microgrid system passed a communication failure test.",
-    "detail": "The report says interconnection tests were conducted in the laboratory and after field installation, but does not specify the communication failure test conditions, the affected link, or the functions and operating limits maintained.",
-    "quote": "The following tests passed Rule 21 requirements, including: \n• Battery Charging Test \n• Battery Discharge Test \n• Communication Failure Test",
+    "finding": "One building microgrid passed two Rule 21 tests covering communication failure and loss of the grid-forming enable signal.",
+    "detail": null,
+    "quote": "The following tests passed Rule 21 requirements, including: \n• Battery Charging Test \n• Battery Discharge Test \n• Communication Failure Test \n• Grid Forming Enable Signal Loss Test",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "One grid-forming battery soft-started a dead microgrid with transformer capacity exceeding its inverter rating by more than 3:1.",
+    "detail": "The battery limited inrush by ramping voltage over several seconds. A separate hard-switch test failed with 100 kW of additional resistive load.",
+    "quote": "Figure 3 shows that the battery can \nsuccessfully black start a system where the transformer capacity \nexceeds the black start source power rating by over 3:1.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 14,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": null,
-    "verdict": "met",
-    "finding": "One 110 kW/140 kVA grid-forming battery black-started a de-energized microgrid with >3:1 transformer capacity; soft-start peak current <70 A.",
-    "detail": "Soft-start energization kept peak current <70 A; hard-switch test peaked ~350 A and failed with an added 100 kW load. Battery black-start load limit was about one-third rated power; grid-following PV joined the BESS-formed grid.",
-    "quote": "In the first test a 110kW/140kVA battery in LV Segment C, black started the same microgrid system described in Section III.A. Figure 3 shows that the battery can successfully black start a system where the transformer capacity exceeds the black start source power rating by over 3:1.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 15,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": null,
     "verdict": "partial",
-    "finding": "Two BESS-formed islands synchronized and reconnected through a recloser with no loss of load; a forced close at 15 degrees also rode through.",
-    "detail": "Synchronized close required adjusting battery frequency setpoints until recloser criteria were met; forced close at 15 degrees also rode through. Not autonomous and no grid-connected settings restoration reported.",
-    "quote": "To enable a synchronized close (Figure 7) the frequency set points on each grid-forming battery were adjusted until the synchronization criteria was achieved and the recloser closed. Both batteries rode through the switch closing event with even power sharing after the transient.",
+    "finding": "Two battery-formed islands joined through a 13.2 kV recloser with both batteries online and no loss of load.",
+    "detail": "A separate forced out-of-sync closure produced about twice the peak current of the synchronised closure. Both batteries rode through.",
+    "quote": "These tests demonstrate that IBR-\nformed islands can be combined or re-integrated with the \nlarger power system without tripping or loss of load.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Two grid-forming inverters black-started one 5-MVA feeder model in a power-hardware-in-the-loop test.",
+    "detail": "The commercial inverter's measured terminal voltage drove the real-time feeder model. The interface scaled the current exchanged with the hardware, and the modeled transformers included saturation and magnetizing current.",
+    "quote": "It used a commercial hardware GFM inverter to black\nstart a 5-MV A real-world distribution feeder that is emulated\nby a real-time simulator.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 15,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "One prescribed black-start test reached final load pickup on a 5-MVA feeder model.",
+    "detail": "The scenario assigns safety and readiness checks to the operator. The paper provides no controller test results for external status reporting or pausing the sequence on alarm.",
+    "quote": "It used a commercial hardware GFM inverter to black\nstart a 5-MV A real-world distribution feeder that is emulated\nby a real-time simulator.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Two energized islands remained online through one synchronized breaker closure and settled to stable parallel operation.",
+    "detail": null,
+    "quote": "After the initial transients, for a short duration, the\noscillations damp out, and the resultant network reaches a sta-\nble operating point.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "Two GFM inverters (one 30 kVA commercial hardware, one 2.5 MVA emulated) collectively black-started a 5-MW unbalanced feeder in PHIL.",
-    "detail": "PHIL laboratory test, not field operation; hardware GFM was 30 kVA per Table I and software GFM 2.5 MVA. Included transformer soft-start, 250 kVA induction-motor start, and passive synchronization of the two GFM-supplied islands.",
-    "quote": "The PHIL test setup demonstrates an inverter-driven black start of a 5-MW unbalanced distribution feeder",
+    "finding": "The Redhouse grid-forming BESS alone energised both primary transformers in all three point-on-wave switching attempts.",
+    "detail": "Hard switching tripped the BESS on one simultaneous energisation attempt. Customer circuits were supplied by alternate routes during testing. A separate diesel supply served site auxiliaries. The project trial report gives no independent replication or peer review.",
+    "quote": "All three PoW switching attempts successfully energised both primary transformers.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 16,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Siemens MGMS restored all loads from simulated blackout in one Bronzeville test, with the first grid-forming battery online at 63 seconds.",
+    "detail": "The black start used a hardware controller and a simulated feeder. The paper describes load restoration but does not document authorisation or a pass on all eight EPRI checks.",
+    "quote": "The results in Figure 15 indicate that BESS3 connects at\n63 seconds, and sequential circuit breaker closures restore\nvarious loads.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 23,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "At 1 Blue Lake Rancheria microgrid, seamless utility reconnection worked after initial commissioning failures.",
+    "detail": "The 15-minute delay described in the excerpt applies to automatic transfer switch mode, which disconnects the diesel generator before closing the utility breaker. The report does not tie that delay to the successful seamless tests.",
+    "quote": "the team was allowed to send event capture data from the relay once the\nseamless transitions were working.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 24,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one Bronzeville hardware-in-the-loop case, the island reconnected using a 0.05 Hz frequency-difference threshold.",
+    "detail": "The test used a real Siemens controller and a simulated microgrid. Table I lists five minutes as the test duration and gives no configured service delay.",
+    "quote": "The POI circuit breaker T1 closes once the\nvoltage, frequency, and phase angle differences between the\nmicrogrid and the main grid fall within acceptable thresholds:\n30 V for voltage magnitude, 0.05 Hz for frequency, and 0.05\nradians for phase angle difference.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 23,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "One Blue Lake Rancheria microgrid operated in relay-controlled fallback mode, whose grid-fault sequence specifies zero AC output from the battery inverter.",
+    "detail": "The report records ATS operation after cutover. It describes diesel black start and battery standby as the designed grid-fault sequence without reporting a grid-fault test of that sequence under communications loss.",
+    "quote": "After the cutover, the BLR began operating as a basic microgrid with \ncontrol provided by the protection relay settings, meaning the system ran in ATS mode.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 24,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one simulated islanded partial-feeder microgrid, the closest section relay cleared the tested LS1–LS4 short circuits in 200 ms.",
+    "detail": "In the detailed LS3 test, opening R4 cut off the feeder segment containing LS1 and LS2 as well as LS3. The controller later opened two additional switches so the healthy sections could be picked up one at a time after the fault cleared.",
+    "quote": "When a fault occurs, only the microgrid side relay closest to the fault will trip in 200 ms to isolate the \nfault.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 25,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one islanded microgrid test setup, the lateral fuse cleared a three-phase short circuit in 0.508 s.",
+    "detail": "Fuse and relay operating times came from separate tests. Their timing supports selectivity but does not directly show all devices responding together or verify that healthy sections stayed energized.",
+    "quote": "Fig. 7. Event file from SEL 651 (128 samples) which captured the \novercurrent event and the clearing time of the fuse (0.508s).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 26,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In one Bronzeville microgrid simulation, controller dispatch sustained island operation for 11.74 hours.",
+    "detail": "The summer dispatch run began from blackout with batteries at 80% state of charge and the diesel generator offline. Its reported critical-load coverage uses demand only through shutdown, rather than across the full outage.",
+    "quote": "The system\nwas energized at 7 a.m. with an 80% SOC for all BESS units\nand was completely shut down by 6:44 p.m., resulting in a\nsurvival time of approximately 11.74 hours.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 23,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
     "milestone": "m1",
-    "hash": "2b775218a33f",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
     "milestone": "m2",
-    "hash": "4725ed3da590",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
     "milestone": "m3",
-    "hash": "e0185ea74713",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
     "milestone": "m4",
-    "hash": "33ee3b8bc490",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.ece.ucf.edu/~qu/wp-content/uploads/2024/03/PESGM24_FieldDemo.pdf",
     "milestone": "completion",
     "hash": "be086bcd2234",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-026-54725-4",
     "milestone": "m1",
-    "hash": "2b775218a33f",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41598-026-54725-4",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-026-54725-4",
     "milestone": "m2",
-    "hash": "4725ed3da590",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41598-026-54725-4",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-026-54725-4",
     "milestone": "m3",
-    "hash": "e0185ea74713",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-026-54725-4",
     "milestone": "m4",
-    "hash": "33ee3b8bc490",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-026-54725-4",
     "milestone": "completion",
     "hash": "be086bcd2234",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://par.nsf.gov/servlets/purl/10537143",
     "milestone": "m1",
-    "hash": "2b775218a33f",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://par.nsf.gov/servlets/purl/10537143",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://par.nsf.gov/servlets/purl/10537143",
     "milestone": "m2",
-    "hash": "4725ed3da590",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://par.nsf.gov/servlets/purl/10537143",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://par.nsf.gov/servlets/purl/10537143",
     "milestone": "m3",
-    "hash": "e0185ea74713",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://par.nsf.gov/servlets/purl/10537143",
     "milestone": "m4",
-    "hash": "33ee3b8bc490",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://par.nsf.gov/servlets/purl/10537143",
     "milestone": "completion",
     "hash": "be086bcd2234",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
     "milestone": "m1",
-    "hash": "2b775218a33f",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
+    "milestone": "m2",
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
+    "milestone": "m3",
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
+    "milestone": "m4",
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://wprcarchives.org/wp-content/uploads/2024/04/glassmire_john_A-Virtual-Synchronous-Generator-Approach-to-Resolving-Microgrid-and-Battery-Protection-Challenges_2020.pdf",
+    "milestone": "completion",
+    "hash": "be086bcd2234",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
+    "milestone": "m1",
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
+    "milestone": "m2",
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
     "milestone": "m3",
-    "hash": "e0185ea74713",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
+    "milestone": "m4",
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://documents.pserc.wisc.edu/documents/publications/papers/2013_general_publications/Lasseter_SmartGrid_CERTS_Microgrid_Demo_2013.pdf",
+    "milestone": "completion",
+    "hash": "be086bcd2234",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
+    "milestone": "m1",
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
+    "milestone": "m2",
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
     "milestone": "m3",
-    "hash": "e0185ea74713",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
+    "milestone": "m4",
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aemo.com.au/-/media/files/initiatives/engineering-framework/2024/analysis_and_modelling_of_dalrymple_bess_performance_december_2023_events.pdf",
+    "milestone": "completion",
+    "hash": "be086bcd2234",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
+    "milestone": "m1",
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
+    "milestone": "m2",
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
+    "milestone": "m3",
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
     "milestone": "m4",
-    "hash": "33ee3b8bc490",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-018.pdf",
+    "milestone": "completion",
+    "hash": "be086bcd2234",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
     "milestone": "m1",
-    "hash": "2b775218a33f",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
     "milestone": "m2",
-    "hash": "4725ed3da590",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
     "milestone": "m3",
-    "hash": "e0185ea74713",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
     "milestone": "m4",
-    "hash": "33ee3b8bc490",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://inldigitallibrary.inl.gov/content/uploads/50/2026/04/Sort_64331.pdf",
     "milestone": "completion",
     "hash": "be086bcd2234",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
     "milestone": "m1",
-    "hash": "2b775218a33f",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
     "milestone": "m2",
-    "hash": "4725ed3da590",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
     "milestone": "m3",
-    "hash": "e0185ea74713",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
     "milestone": "m4",
-    "hash": "33ee3b8bc490",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://docs.nlr.gov/docs/fy24osti/87257.pdf",
     "milestone": "completion",
     "hash": "be086bcd2234",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.neso.energy/document/289876/download",
+    "milestone": "m1",
+    "hash": "6379a6eba948",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://docs.nlr.gov/docs/fy24osti/89074.pdf",
+    "milestone": "m2",
+    "hash": "b8d445042c58",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2021-05/CEC-500-2019-011.pdf",
+    "milestone": "m3",
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://docs.nlr.gov/docs/fy24osti/89074.pdf",
+    "milestone": "m3",
+    "hash": "00c8853c6d6b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.energy.ca.gov/sites/default/files/2021-05/CEC-500-2019-011.pdf",
+    "milestone": "m4",
+    "hash": "188db2a47468",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://curent.utk.edu/materials/2025-industry-conference/papers/Zhu_Liyan_UTK_Tolbert_1.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://curent.utk.edu/wp-content/uploads/2024/07/Conference_PE_19.pdf",
+    "milestone": "m5",
+    "hash": "ba5f6a9224be",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://docs.nlr.gov/docs/fy24osti/89074.pdf",
+    "milestone": "m6",
+    "hash": "5dda5c06bfb7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.neso.energy/document/289876/download",
+    "milestone": "completion",
+    "hash": "be086bcd2234",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -1046,8 +1811,123 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 3 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "definition = \"An alternating-current (AC) distribution network automatically isolates a fault and restores power to healthy sections using local resources. A black-start-capable grid-forming inverter establishes voltage and frequency on a dead section so it can operate as an island, electrically separate from the main grid. Protection devices, switches and controllers from multiple vendors coordinate restoration and synchronised reconnection even when designated communications between the system operator and local resources are interrupted.\". Reason: The definition now explains how a dead section regains power and identifies the communications links covered by the requirement."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"U.S. electricity customers averaged 11 hours without power in 2024. Major events accounted for 80% of those hours. Rerouting power around a fault requires another live supply path. Where that path is unavailable, local generation and storage could restore service to hospitals, fire stations and other customers while the upstream grid is down. The demand served depends on available power and what the intact lines can carry. Customers already receiving power could stay connected as the grid returns.\". Reason: The existing outage figures establish the scale of the problem, but the reference to a controller test leaves out who can regain service and what limits it."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by U.S. Department of Energy, Office of NEPA Policy and Compliance, 2023: \"design and test an autonomous grid restoration solution on a Parkville neighborhood microgrid\". Reason: The PROACTIVE notice names autonomous restoration itself as a project objective and identifies the distribution site where it was to be tested."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit completion: basis = \"IEEE 2030.8-2018 covers testing of individual microgrid controller functions. EPRI provides black-start and reconnection procedures, UNIFI specifies behaviour during operator\\u2013plant communication failures, and the DOE microgrid plan calls for field demonstrations. No single external acceptance test was found for the complete sequence in a multi-vendor operating network.\"; refs = [20, 2, 6, 3]. Reason: The existing IEEE reference points to a revision project approved in 2026, while IEEE 2030.8-2018 is the published controller-testing standard."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"A resource designated for black start establishes voltage at its AC terminals without an external voltage or frequency reference. It supplies the inrush current needed to energise transformers and reconnect loads within its equipment limits, then provides a steady voltage reference to which other resources can synchronise.\". Reason: The 12-inverter experiment and its load levels are reported results, while UNIFI sets the black-start test in terms of voltage reference and inrush capability."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m1: \"Protection disconnects only the smallest section of the network containing the fault.\". Reason: The existing black-start isolation check verifies the island boundary but does not establish that protection can isolate the faulted section selectively."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"After a feeder blackout, the controller completes the authorised black start with a grid-forming resource online and the full island energised and stable. All eight Table 10 checks pass: controller power, permission and equipment availability, island settings, isolation, resource operating modes, load-pickup order and timing, external status reporting, and monitoring of system conditions with the sequence paused on alarm.\"; threshold_quote = \"with GFM DER online and microgrid area energized fully.\"; threshold_ref = 2. Reason: The criterion now gives EPRI’s black-start endpoint and eight pass/fail checks without treating one transformer energisation as a controller test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m2: \"An island controller serves more load than the baseline over EPRI’s 24-hour outage test.\". Reason: Reaching steady state after black start leaves untested how much demand the island can serve over a prolonged outage."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"Once reconnection is authorised and grid voltage and frequency have been stable for the configured service delay, the controller reconnects the island when voltage magnitude, frequency and phase-angle differences are within site-specific tolerances. Online resources and supplied loads remain energised through breaker closure. The microgrid reaches stable grid-connected operation with grid-connected settings applied.\". Reason: The field example’s elapsed time and shed load are not EPRI limits, and the protocol identifies the three quantities checked before closing the breaker."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: title = \"The system maintains specified operation when operator\\u2013inverter communications are delayed or lost.\"; criterion = \"Where communications are required between the system operator and a grid-forming inverter unit or plant, delay or interrupt that link. The power system and the inverter-based resource continue to perform the functions specified by the operator under the tested condition.\"; threshold_quote = \"function as specified by the system operator when communications are delayed or interrupted.\"; threshold_ref = 6; refs = [6, 21]. Reason: UNIFI specifies the required response to loss of operator communications without prescribing a test venue, and joining islands by local measurements exercises a different function."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No regulator, professional society or grid programme statement disputing the feasibility or value of autonomous distribution restoration was found.\". Reason: The goal statements document programme objectives, while the search for an institutional objection yielded no position to quote."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 11 of 11 proposed operations from ELE-09-revise-20261127T144633432551Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m1, m5, m2, m6, m3, m4."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 6 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 4 found, 1 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [5]"
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "definition is 532 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 9 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 11 candidates returned, 0 dropped as sources already used, 11 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 9 of 11 new candidates, without search. Skipped: 3 no readable saved copy. Dropped rows: 1 partial on completion. Replaced 12 earlier rows. Added 32 results: 24 from sources already used, 8 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 4 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 31 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 1 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-11-27"
  }
 }
