@@ -144,6 +144,8 @@ export function milestoneOf(row) {
 export const loadField = (id) => once('field/' + encodeURIComponent(id) + '.json');
 export const loadBreakthrough = (id) => once('b/' + encodeURIComponent(id) + '.json');
 export const loadSearch = () => once('search.json');
+// Every milestone and finding as short rows, for the Lenses page (store.lens).
+export const loadLens = () => once('lens.json');
 
 // A field file, or null until it arrives (or if it fails).
 export function useField(id) {

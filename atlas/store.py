@@ -646,11 +646,96 @@ def search_index(db, view=None):
     ]
 
 
+# Who set a milestone's bar, and what kind of reference a finding cites, in the order the Lenses
+# page lists them. lens.json stores positions in these lists.
+SET_BY = (
+    'regulator',
+    'government_programme',
+    'standards_body',
+    'professional_society',
+    'prize',
+    'protocol',
+    'community_convention',
+    'atlas',
+)
+REFERENCE_KINDS = (
+    'journal',
+    'preprint',
+    'report',
+    'registry',
+    'filing',
+    'book',
+    'press_release',
+    'web',
+)
+STATUS_NUMBER = {'none': 0, 'in_progress': 1, 'met': 2}
+
+
+def position(names, name):
+    return names.index(name) if name in names else -1
+
+
+def lens(db, view=None):
+    """data/lens.json: every milestone and every finding as short rows, for the Lenses page.
+
+    One entry per breakthrough, in ID order: `milestones` as the catalog counts them, each
+    [title, status, set_by] (status 0 not yet assessed, 1 in progress, 2 met; set_by a position
+    in `set_by`, -1 when unknown), and `findings`, each [milestone, verdict, kind, year,
+    confirmed, peer_reviewed]: the milestone's position in `milestones`, 1 partial or 2 met, a
+    position in `kinds` (-1 unknown), the cited reference's year (0 when it has none) and two
+    0/1 flags. Results on the completion test and on retired milestones are left out, as on the
+    page. A breakthrough whose page is not published has its milestones and no findings.
+    """
+    view = view or site_view(db)
+    out = []
+    for identifier, item in sorted(view['items'].items()):
+        entry = {
+            'id': identifier,
+            'sequence': False,
+            'milestones': [
+                [m['label'] or '', STATUS_NUMBER[m['status']], -1] for m in item['milestones']
+            ],
+            'findings': [],
+        }
+        if published(item):
+            page = item['page']
+            entry['sequence'] = page.get('milestone_structure') == 'sequence'
+            known = {m['id']: m for m in page['milestones']}
+            at = {m['id']: n for n, m in enumerate(item['milestones'])}
+            for m in item['milestones']:
+                kind = known[m['id']].get('set_by_kind')
+                entry['milestones'][at[m['id']]][2] = position(SET_BY, kind)
+            references = {r['id']: r for r in page.get('references', [])}
+            for row in page.get('results', []):
+                if row['milestone'] not in at:
+                    continue
+                reference = references.get(row.get('ref')) or {}
+                year = str(reference.get('year') or '')[:4]
+                entry['findings'].append(
+                    [
+                        at[row['milestone']],
+                        2 if row['verdict'] == 'met' else 1,
+                        position(REFERENCE_KINDS, reference.get('kind')),
+                        int(year) if year.isdigit() else 0,
+                        int(row.get('confirmed') is True),
+                        int(row.get('peer_reviewed') is True),
+                    ]
+                )
+        out.append(entry)
+    return {
+        'as_of': AS_OF,
+        'set_by': list(SET_BY),
+        'kinds': list(REFERENCE_KINDS),
+        'breakthroughs': out,
+    }
+
+
 def site_files(db, public=False):
     """Every data file of the contract: (path under data/, value). public: published only."""
     view = site_view(db, public)
     yield 'catalog.json', catalog(db, view)
     yield 'search.json', search_index(db, view)
+    yield 'lens.json', lens(db, view)
     for prefix in view['fields']:
         yield f'field/{prefix}.json', field_data(db, prefix, view)
     for identifier in view['items']:

@@ -277,6 +277,10 @@ Loaded by the Breakthrough page (`loadBreakthrough`).
 
 Loaded on first use of the search box (`Layout.jsx`). 206 KB on November 11; no budget. Each entry: `id`, `field`, `title`, `summary` (first `concept` paragraph cut at a word boundary to about 160 characters by `store.cut`). Ranking is in `data.jsx` `search`: ID, then title whole-word and prefix matches, then field name, then summary.
 
+### `data/lens.json` (`store.lens`)
+
+Loaded only by the Lenses page (`/lenses`, `atlas/web/src/lenses/`). 641 KB on November 27 (170 KB compressed); no budget. It adds no table: it is the pages' milestones and results as short rows. `set_by` and `kinds` are lists of names (`store.SET_BY`, `store.REFERENCE_KINDS`) that the rows refer to by position. `breakthroughs[]`, in ID order, each: `id`; `sequence` (true when the page's `milestone_structure` is `sequence`); `milestones[]`, the same active milestones in the same order as the catalog counts them, each `[title, status, set_by]` with status 0 not yet assessed, 1 in progress, 2 met, and `set_by` a position in `set_by` or -1 when unknown; `findings[]`, one per page result on an active milestone, each `[milestone, verdict, kind, year, confirmed, peer_reviewed]`: the milestone's position in `milestones`, 1 partial or 2 met, a position in `kinds` (-1 unknown), the cited reference's year (0 when it has none or it is not a number), and two 0/1 flags. Results on the completion test and on retired milestones are left out. A breakthrough whose page is not published has its milestones (with `set_by` -1) and no findings. The page joins titles, fields, regions and chart positions from the catalog (`lenses/model.js`).
+
 ### Deliberately left out
 
 - **Saved copies and their hashes** (`copies`, `copy`, `asset`). The copies are private research files, possibly under copyright; the public site links to the originals only (plan, Track B step 4).

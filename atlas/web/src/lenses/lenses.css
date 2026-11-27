@@ -1,0 +1,544 @@
+/* Lenses: a list of questions beside one field of cells. The look is the site's own (paper by
+   default, the dark sky with ?style=sky): one serif for headings, one sans for everything
+   else, mono for codes. Colour means progress and nothing else: ink is met, ochre is in
+   progress, grey is not yet assessed. The accent marks only what is pointed at or followed. */
+
+.lens-page {
+  --lens-sans: var(--sans, 'DM Sans', 'Helvetica Neue', Arial, sans-serif);
+  --lens-serif: var(--serif, 'Newsreader', Georgia, serif);
+  --lens-mono: var(--mono, 'JetBrains Mono', ui-monospace, monospace);
+  display: grid;
+  grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 44px);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 660px;
+  padding: calc(var(--header) + 22px) var(--gutter) 22px;
+  font-family: var(--lens-sans);
+  color: var(--text);
+}
+
+.lens-page button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ---------- The side: questions, and fields to follow ---------- */
+
+.lens-side {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-width: thin;
+}
+
+.lens-eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.lens-side h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.lens-intro {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--soft, var(--muted));
+}
+
+.lens-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hair);
+}
+
+.lens-list button {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 0 6px;
+  width: 100%;
+  padding: 8px 8px 8px 6px;
+  border-bottom: 1px solid var(--hair);
+  border-left: 2px solid transparent;
+  transition: background 0.15s ease;
+}
+
+.lens-list button b {
+  grid-row: span 2;
+  font-family: var(--lens-mono);
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.lens-name {
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 20px;
+}
+
+.lens-q {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.lens-list button:hover {
+  background: var(--band, rgba(127, 178, 255, 0.07));
+}
+
+.lens-list button.on {
+  border-left-color: var(--text);
+  background: var(--band, rgba(127, 178, 255, 0.1));
+}
+
+.lens-list button.on .lens-q {
+  color: var(--soft, var(--text));
+}
+
+.lens-follow {
+  margin-top: 20px;
+}
+
+.lens-follow h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 8px;
+  font-family: var(--lens-sans);
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.lens-follow h2 button {
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lens-follow p {
+  margin: 0 0 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 2px;
+}
+
+.lens-follow p span {
+  flex: 1 0 100%;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.lens-follow p button {
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: var(--lens-mono);
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--soft, var(--muted));
+}
+
+.lens-follow p button:hover {
+  background: var(--band, rgba(127, 178, 255, 0.12));
+  color: var(--text);
+}
+
+.lens-follow p button.on {
+  background: var(--accent);
+  color: var(--paper, var(--void));
+}
+
+/* ---------- The main: a question, its answer, and the cells ---------- */
+
+.lens-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.lens-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 8px clamp(20px, 3vw, 56px);
+  align-items: end;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.lens-head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 2.05rem);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+
+.lens-head h2 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.lens-take {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  min-height: 2.9em;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.lens-reads {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+.lens-legend {
+  margin: 8px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 12.5px;
+  color: var(--soft, var(--text));
+}
+
+.lens-legend span,
+.lens-card-state {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lens-legend i,
+.lens-card-state i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--hair-strong);
+}
+
+.lens-legend .s1 i,
+.lens-card-state.s1 i {
+  background: var(--amber);
+}
+
+.lens-legend .s2 i,
+.lens-card-state.s2 i {
+  background: var(--met);
+}
+
+.lens-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 14px;
+}
+
+.lens-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.lens-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Words on the cells: the names of groups, fields and years. They arrive with the cells. */
+.lens-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: lens-in 0.45s ease 0.75s both;
+}
+
+@keyframes lens-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lens-label {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.lens-label small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.lens-label.left {
+  transform: none;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lens-label.group.left small {
+  display: inline;
+  margin-left: 6px;
+}
+
+.lens-label.axis {
+  font-family: var(--lens-mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.lens-label.region {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.lens-label.code {
+  font-family: var(--lens-mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.lens-page button.lens-label.field {
+  transform: none;
+  pointer-events: auto;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 12px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.lens-page button.lens-label.field:hover,
+.lens-page button.lens-label.field.on {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* What is pointed at. */
+.lens-card {
+  position: absolute;
+  z-index: 3;
+  width: min(320px, 78vw);
+  padding: 12px 14px 13px;
+  background: var(--raised, #fff);
+  border: 1px solid var(--hair-strong);
+  box-shadow: 0 10px 30px rgba(20, 24, 34, 0.12);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.lens-card p {
+  margin: 0;
+}
+
+.lens-card-id {
+  color: var(--muted);
+}
+
+.lens-card-id b {
+  margin-right: 6px;
+  font-family: var(--lens-mono);
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.lens-card .lens-card-title {
+  margin-top: 3px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 16.5px;
+  line-height: 1.18;
+  color: var(--text);
+}
+
+.lens-card .lens-card-milestone {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair);
+  color: var(--soft, var(--text));
+}
+
+.lens-card-milestone span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.lens-card .lens-card-state {
+  display: block;
+  margin-top: 7px;
+  font-weight: 500;
+}
+
+.lens-card-state i {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.lens-card-state span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.lens-card .lens-card-count {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.lens-card-open {
+  display: inline-block;
+  margin-top: 9px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* With a mouse the cell itself is the link, and the card must not sit under the pointer. */
+@media (hover: hover) {
+  .lens-card {
+    pointer-events: none;
+  }
+
+  .lens-card-open {
+    display: none;
+  }
+}
+
+/* ---------- Narrow screens: questions as a strip, cells below, fields last ---------- */
+
+@media (max-width: 900px) {
+  .lens-page {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: auto;
+    min-height: 0;
+    padding-top: calc(var(--header) + 18px);
+  }
+
+  .lens-side {
+    display: contents;
+  }
+
+  .lens-intro {
+    display: none;
+  }
+
+  .lens-list {
+    order: 1;
+    display: flex;
+    gap: 6px;
+    margin: 14px calc(-1 * var(--gutter)) 0;
+    padding: 0 var(--gutter) 4px;
+    border: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .lens-list button {
+    display: block;
+    width: auto;
+    padding: 6px 11px;
+    border: 1px solid var(--hair-strong);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .lens-list button b,
+  .lens-q {
+    display: none;
+  }
+
+  .lens-list button.on {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--paper, var(--void));
+  }
+
+  .lens-main {
+    order: 2;
+    margin-top: 16px;
+  }
+
+  .lens-head {
+    grid-template-columns: 1fr;
+  }
+
+  .lens-take {
+    min-height: 4.4em;
+  }
+
+  .lens-stage {
+    flex: none;
+    height: max(420px, 62vh);
+  }
+
+  .lens-follow {
+    order: 3;
+    margin-top: 22px;
+  }
+
+  .lens-follow p button {
+    padding: 5px 6px;
+    font-size: 11.5px;
+  }
+
+  .lens-label {
+    font-size: 10.5px;
+  }
+
+  .lens-label small {
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-labels {
+    animation: none;
+  }
+}

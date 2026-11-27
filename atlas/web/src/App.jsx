@@ -17,6 +17,9 @@ const Share = lazy(() => import('./Share.jsx'));
 // Takeoff (/takeoff) is a full-screen flight through the atlas's sky: its own page, outside the
 // layout, with its renderer and typeface loaded only when it is opened.
 const Takeoff = lazy(() => import('./takeoff/Takeoff.jsx'));
+// Lenses (/lenses) sorts every milestone and finding by one question at a time; its data file
+// and layout code load only when it is opened.
+const Lenses = lazy(() => import('./lenses/Lenses.jsx'));
 
 // Each page sets its own document.title (pages/common.jsx useTitle; Atlas.jsx sets its own).
 export default function App() {
@@ -51,6 +54,14 @@ export default function App() {
             <Route path="/hand/:id" element={<Breakthrough draft hand />} />
             <Route path="/field/:field" element={<Field />} />
             <Route path="/about" element={<About />} />
+            <Route
+              path="/lenses"
+              element={
+                <Suspense fallback={null}>
+                  <Lenses />
+                </Suspense>
+              }
+            />
             <Route path="/review" element={<ReviewQueue />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

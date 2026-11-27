@@ -57,6 +57,13 @@ def routes(files):
     for route, (eyebrow, text) in PAGES.items():
         yield '/' + route, f'{eyebrow} · {NAME}', text, 'default'
     yield (
+        '/lenses',
+        'Lenses · ' + NAME,
+        'Eight ways to sort the same milestones: by field, by distance from done, by who set '
+        'each bar, by how solid the evidence is, and by when it was published.',
+        'default',
+    )
+    yield (
         '/takeoff',
         'Takeoff · ' + NAME,
         f'A flight through the atlas’s own sky: {total} breakthroughs, passed one at a time, '

@@ -210,6 +210,34 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(cut('short text'), 'short text')
         self.assertEqual(cut('alpha beta gamma', 12), 'alpha beta…')
 
+    def test_lens_rows_match_the_catalog(self):
+        with connect(self.db) as db:
+            files = dict(site_files(db))
+        lens, catalog_file = files['lens.json'], files['catalog.json']
+        numbers = {'none': 0, 'in_progress': 1, 'met': 2}
+        self.assertEqual(
+            [b['id'] for b in lens['breakthroughs']],
+            [b['id'] for b in catalog_file['breakthroughs']],
+        )
+        for mine, theirs in zip(lens['breakthroughs'], catalog_file['breakthroughs']):
+            # The same milestones in the same order and state as the catalog counts them.
+            self.assertEqual(
+                [m[1] for m in mine['milestones']], [numbers[s] for s in theirs['milestones']]
+            )
+            for title, _, set_by in mine['milestones']:
+                self.assertIsInstance(title, str)
+                self.assertIn(set_by, range(-1, len(lens['set_by'])))
+            for milestone, verdict, kind, year, confirmed, peer in mine['findings']:
+                self.assertIn(milestone, range(len(mine['milestones'])))
+                self.assertIn(verdict, (1, 2))
+                self.assertIn(kind, range(-1, len(lens['kinds'])))
+                self.assertIsInstance(year, int)
+                self.assertIn(confirmed, (0, 1))
+                self.assertIn(peer, (0, 1))
+            # A met finding makes its milestone met; any finding makes it at least in progress.
+            for milestone, verdict, *_ in mine['findings']:
+                self.assertGreaterEqual(mine['milestones'][milestone][1], verdict)
+
     def test_data_files_have_no_order_claims(self):
         with connect(self.db) as db:
             files = dict(site_files(db))
@@ -224,6 +252,7 @@ class SiteTests(unittest.TestCase):
                 'catalog.json',
                 'field/QUA.json',
                 'field/ZZZ.json',
+                'lens.json',
                 'search.json',
             ],
         )
@@ -328,7 +357,7 @@ class SiteTests(unittest.TestCase):
     def test_export_writes_site_data_and_one_page_per_route(self):
         out = self.root / 'out'
         result = export(out, self.db, self.site, base_url='https://atlas.example/')
-        self.assertEqual(result['data'], 2 + 2 + 4)
+        self.assertEqual(result['data'], 3 + 2 + 4)
         self.assertEqual((out / 'assets/index.js').read_text(), 'run()')
         with connect(self.db) as db:
             self.assertEqual(json.loads((out / 'data/catalog.json').read_text()), catalog(db))

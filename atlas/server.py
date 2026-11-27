@@ -17,6 +17,7 @@ from .store import (
     connect,
     encode,
     field_data,
+    lens,
     search_index,
     sha,
 )
@@ -151,6 +152,8 @@ class Handler(BaseHTTPRequestHandler):
             value = catalog(db) | {'local': True}  # offers the review tools (Review.jsx)
         elif name == 'search.json':
             value = search_index(db)
+        elif name == 'lens.json':
+            value = lens(db)
         elif name.startswith('field/') and name.endswith('.json'):
             value = field_data(db, name[len('field/') : -len('.json')])
         elif name.startswith('b/') and name.endswith('.json'):
