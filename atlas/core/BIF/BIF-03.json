@@ -235,14 +235,30 @@
   ],
   "prompt": "5e97d4b8dfc3"
  },
+ "review": {
+  "state": "published",
+  "note": null,
+  "into": null,
+  "at": "2026-11-14",
+  "log": [
+   {
+    "date": "2026-11-14",
+    "state": "published"
+   }
+  ]
+ },
  "page": {
   "id": "BIF-03",
   "title": "Virtual cells with cross-context generalization",
   "definition": "A computational cell model predicts molecular changes over time and cellular growth, survival and division after genetic, chemical or environmental perturbations, meaning imposed changes. Predictions transfer to perturbations and cell types absent from model construction or training.",
   "goal": {
-   "need": "GEARS used 102 single-gene and 128 two-gene perturbations to predict 5,151 gene pairs. Such predictions address the combinatorial cost of choosing interventions for laboratory testing.",
+   "need": "Drug developers face more than 200 million possible single- and double-gene perturbations in humans before accounting for cell type. Larger screens can test more combinations in cultured cells, but some primary cells cannot be expanded and some diseased cells lose their properties in culture. If effects measured in accessible cells transfer to disease-relevant cells, developers could prioritize drug targets and combinations for laboratory testing. A predicted effect still needs experimental confirmation.",
    "need_refs": [
-    1
+    15,
+    8,
+    5,
+    1,
+    7
    ],
    "figures": {
     "caption": "The combination space explored in GEARS Figure 4",
@@ -291,6 +307,14 @@
      "context": "Nicole Kleinstreuer describes the goal in Biohub’s announcement of collaboration with NIH and the Department of Energy.",
      "ref": 4,
      "checked": true
+    },
+    {
+     "body": "Open Problems in Single-Cell Analysis",
+     "year": "2023",
+     "quote": "The objective is to develop methods that can generalize to unseen perturbations and cell types",
+     "context": "The NeurIPS Single-Cell Perturbation Prediction competition concerned gene-expression responses to chemicals in human blood cells.",
+     "ref": 16,
+     "checked": true
     }
    ]
   },
@@ -321,7 +345,7 @@
    {
     "id": "m1",
     "title": "A whole-cell model predicts mutant growth within a band four wild-type standard deviations wide.",
-    "criterion": "Apply Karr et al.’s Figure 7A agreement test to predicted and measured growth-rate pairs: the agreement band has a total width of four standard deviations of the wild-type growth measurement. On 20 July 2012, the authors reported measurements for 12 single-gene disruption strains of Mycoplasma genitalium; two-thirds of the predictions met their agreement criterion. The paper sets no minimum fraction of mutants that a general whole-cell model must predict correctly.",
+    "criterion": "Compare the predicted and measured growth rates of a single-gene disruption strain using the agreement band in Figure 7A. A pair of values agrees if it falls within the band, whose total width is four standard deviations of the measured wild-type growth rate. The protocol specifies no minimum fraction of strains that must agree.",
     "set_by": "Karr et al., experimental validation protocol in Figure 7A; a study-specific agreement test.",
     "set_by_kind": "protocol",
     "threshold_quote": "the region has a width of four times the SD of the wild-type strain growth measurement.",
@@ -336,7 +360,7 @@
    {
     "id": "m2",
     "title": "A whole-cell model simulates a complete cell cycle and reproduces measured cellular physiology.",
-    "criterion": "Integrate genetic information processing, metabolism, growth and division in a spatial simulation, and recover measured cellular properties. On 9 March 2026, Thornburg et al. reported the approximately 100-minute cycle of JCVI-syn3A, recovering doubling time, messenger-RNA half-lives, protein distributions, ribosome counts and the DNA origin-to-terminus ratio. This is an organism-specific demonstration; its abstract supplies neither a numerical agreement cutoff nor the number of simulated cells.",
+    "criterion": "Simulate one complete JCVI-syn3A cell cycle in three spatial dimensions and time, coupling genetic information processing and metabolism to growth and division. Reproduce measured doubling time, messenger-RNA half-lives, protein distributions, ribosome counts and the ratio of DNA abundance at the replication origin to that at the terminus. The study specifies no common numerical tolerance for these readouts.",
     "set_by": "Thornburg et al., published integration and validation demonstration for JCVI-syn3A; not a general accuracy standard.",
     "set_by_kind": "protocol",
     "threshold_quote": "We simulate the complete cell cycle in 4D (space and time), including all genetic information processes, metabolic networks, growth, and cell division.",
@@ -350,15 +374,14 @@
    },
    {
     "id": "m3",
-    "title": "A model lowers expression-prediction error when neither perturbed target appeared in training.",
-    "criterion": "Use GEARS’s two-of-two-unseen split and mean-squared error on the 20 most changed genes. Its evaluation used 131 two-gene perturbations; GEARS reported 53% improvement in the class with both targets unseen. The 2025 reanalysis found all tested models worse than an additive baseline for double perturbations under its different protocol. These are benchmark-specific findings.",
+    "title": "A model beats a no-change prediction for gene pairs whose two targets were unseen in training.",
+    "criterion": "Use the two-of-two-unseen split in GEARS Figure 2e–f on the Norman two-gene perturbation dataset. For each held-out pair, evaluate predicted expression on the 20 genes with the largest measured differential expression. The mean-squared error for this class must be lower than that obtained by predicting unperturbed expression, or below 1 on the figure’s normalized scale.",
     "set_by": "Roohani et al., GEARS evaluation protocol, Figure 2e–f.",
     "set_by_kind": "protocol",
-    "threshold_quote": "both genes (two of two unseen) have not been seen individually perturbed at the time of training",
+    "threshold_quote": "normalized to the no perturbation case",
     "threshold_ref": 1,
     "refs": [
-     1,
-     9
+     1
     ],
     "status": "active",
     "replaced_by": [],
@@ -366,15 +389,15 @@
    },
    {
     "id": "m4",
-    "title": "A model ranks first in Arc’s six-cell-line zero-shot prediction challenge.",
-    "criterion": "Rank first under Arc’s 2026 aggregate of six metrics. Predict gene-expression responses to CRISPR-interference gene repression in six cell lines: three for validation and three for final testing. Only unperturbed target-context profiles and target-gene identifiers are supplied; perturbation responses are withheld. This is a relative prize criterion. The 2025 Generalist Prize went to Altos Labs across seven metrics after H1 stem-cell fine-tuning; that organiser-reported result is not peer reviewed.",
+    "title": "A model ranks first on Arc’s three final test cell lines in the 2026 Virtual Cell Challenge.",
+    "criterion": "Predict expression profiles for 400 cells per CRISPR-interference knockdown from control-cell profiles and target identities. Arc withholds its measured responses and permits public or private training data. Three lines serve for validation. Rank first on 300 test knockdowns in AC16, MOLM13 and U-87MG by the unweighted mean of six scores across the three lines. Within each line, 0 represents the mean response across knockdowns and 1 the reference from five random half-splits of the measured cells. Scoring excludes the knocked-down gene.",
     "set_by": "Arc Institute, 2026 Virtual Cell Challenge task and prize evaluation; written for human cell lines.",
     "set_by_kind": "prize",
-    "threshold_quote": "final rankings use an aggregate across a broader panel of six metrics",
-    "threshold_ref": 8,
+    "threshold_quote": "the overall score is the unweighted average across six metrics and three lines.",
+    "threshold_ref": 17,
     "refs": [
      8,
-     12
+     17
     ],
     "status": "active",
     "replaced_by": [],
@@ -383,14 +406,13 @@
    {
     "id": "m5",
     "title": "Virtual cells predict and explain core cellular responses across environments and over time.",
-    "criterion": "Meet Valence/Recursion’s proposed VC level 2: predict and explain functional responses of core biology across environmental variation and over time. Core biology means processes observable across measurement modalities. No numerical accuracy cutoff is specified. On 9 September 2026, Sun et al. reported ProteinTalks using over 38 million temporal protein-abundance measurements, with drug-response prediction and transfer to organoids and biopsies. This supports a proteomic component; it does not establish the entire proposed level.",
+    "criterion": "Meet proposed virtual-cell level 2 by predicting and explaining how a cellular response changes over time as the environment varies. The response must concern a biological process observable across measurement methods, such as the coupling of transcription and translation. The framework specifies no numerical accuracy cutoff.",
     "set_by": "Valence Labs and Recursion, proposed evaluation framework, section 3.4; a developer proposal in a preprint, not an adopted community standard.",
     "set_by_kind": "protocol",
     "threshold_quote": "VC level 2. Predicts and explains functional response for core biology, across environmental variation, and over time.",
     "threshold_ref": 6,
     "refs": [
-     6,
-     13
+     6
     ],
     "status": "active",
     "replaced_by": [],
@@ -399,7 +421,7 @@
    {
     "id": "m6",
     "title": "Laboratory experiments confirm a multiscale virtual cell’s novel intervention predictions.",
-    "criterion": "Confirm novel predictions of multi-step, multiscale cellular responses in new laboratory experiments within developed cell contexts. GenBio identifies novel-prediction wet-lab validation as its test without specifying numerical tolerances. On 18 August 2026 it reported AIDO Cell prototypes for K-562 and Hep-G2 and leading performance on 24 of 31 benchmark metrics, while describing novel-prediction experiments as underway. These are developer-reported results, not peer reviewed.",
+    "criterion": "Use a multiscale virtual cell to make a novel prediction about a cellular response that unfolds in multiple steps after an intervention. Confirm the predicted response in a new laboratory experiment in a cell context for which the model was developed. The proposed test specifies no numerical tolerance.",
     "set_by": "GenBio AI, AIDO Cell development and validation statement of 18 August 2026; written for its human-cell prototypes.",
     "set_by_kind": "protocol",
     "threshold_quote": "wet-lab validation on novel predictions is the ultimate test.",
@@ -410,14 +432,60 @@
     "status": "active",
     "replaced_by": [],
     "threshold_checked": true
+   },
+   {
+    "id": "m7",
+    "title": "A model ranks first in predicting held-out chemical responses in B cells and myeloid cells.",
+    "criterion": "Rank first on the private test set of the 2023 NeurIPS Single-Cell Perturbation Prediction leaderboard track. Predict differential-expression signatures for compound–cell-type pairs withheld in B cells and myeloid cells. Training includes responses to roughly 10% of the compounds in those cell types and responses to the test compounds in other blood cell types. Rank submissions by the root-mean-squared error across genes for each pair, averaged over pairs, with lower values scoring better.",
+    "set_by": "Open Problems in Single-Cell Analysis, 2023 NeurIPS leaderboard track",
+    "set_by_kind": "prize",
+    "threshold_quote": "The final score was computed only on the private test set.",
+    "threshold_ref": 18,
+    "refs": [
+     16,
+     18
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m8",
+    "title": "A model ranks first across seven metrics for held-out perturbations in H1 stem cells.",
+    "criterion": "Predict gene expression after held-out gene knockdowns in H1 human embryonic stem cells, with a subset of perturbation responses from H1 available for training. Qualify among the 50 final entries with the highest scores on Arc’s three original challenge metrics, then obtain the best average rank across the seven Generalist Prize metrics.",
+    "set_by": "Arc Institute, 2025 Virtual Cell Challenge Generalist Prize",
+    "set_by_kind": "prize",
+    "threshold_quote": "the winner had the highest average ranking across all seven",
+    "threshold_ref": 12,
+    "refs": [
+     3,
+     12
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m9",
+    "title": "A virtual cell predicts and explains a response in one measurement modality at one time point.",
+    "criterion": "Meet proposed virtual-cell level 1 by predicting and explaining the functional response observable with a particular measurement method, given both the cell’s intrinsic state and its external environment, at a single time point. The framework sets no numerical accuracy cutoff.",
+    "set_by": "Valence Labs and Recursion, proposed performance level 1 in section 3.4",
+    "set_by_kind": "protocol",
+    "threshold_quote": "given intrinsic and extrinsic context, at a single timepoint.",
+    "threshold_ref": 6,
+    "refs": [
+     6
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
    }
   ],
   "measures": [],
   "not_found": [
    "No independent prospective demonstration jointly satisfying the completion criterion was located.",
-   "No final ranking for the 2026 Virtual Cell Challenge was found as of 14 November 2026.",
-   "The Ahlmann-Eltze benchmark’s full text could not be reopened at PMC or Nature.",
-   "GenBio’s technical whitepaper could not be opened from its public announcement; access was offered by request."
+   "GenBio’s technical whitepaper could not be opened from its public announcement; access was offered by request.",
+   "No academy or professional-society position disputing the value or feasibility of cross-context virtual cells was located."
   ],
   "references": [
    {
@@ -615,101 +683,146 @@
     "issue": "Supplement_1",
     "pages": "i453-i461",
     "citation_source": "crossref"
+   },
+   {
+    "id": 15,
+    "kind": "journal",
+    "url": "https://link.springer.com/article/10.1038/s44320-025-00131-3",
+    "doi": "10.1038/s44320-025-00131-3",
+    "title": "PerturbNet predicts single-cell responses to unseen chemical and genetic perturbations",
+    "authors": "Yu H, Qian W, Song Y, Welch JD",
+    "container": "Mol Syst Biol",
+    "year": "2025",
+    "volume": "21",
+    "issue": "8",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 16,
+    "kind": "web",
+    "url": "https://openproblems.bio/events/2023-08_neurips/",
+    "doi": null,
+    "title": "NeurIPS 2023: Single-Cell Perturbation Prediction",
+    "authors": "Open Problems in Single-Cell Analysis",
+    "container": "Open Problems",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "web",
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+    "doi": null,
+    "title": "Virtual Cell Challenge 2026: Winners and Wrap-Up",
+    "authors": "Arc Institute",
+    "container": "Arc Institute",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 18,
+    "kind": "report",
+    "url": "https://openreview.net/pdf/f2047090073bf2a66ddd01df6f8da93f084b6476.pdf",
+    "doi": "10.52202/079017-0650",
+    "title": "A benchmark for prediction of transcriptomic responses to chemical perturbations across cell types",
+    "authors": "Szalata A, Benz A, Cannoodt R, Cortes M, Fong J, Kuppasani S, et al.",
+    "container": "Advances in Neural Information Processing Systems 37",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": "20566-20616",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 19,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/s41467-026-69102-y?error=cookies_not_supported",
+    "doi": null,
+    "title": "scLong: a billion-parameter foundation model for capturing long-range gene context in single-cell transcriptomics",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 20,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/nature24299?error=cookies_not_supported",
+    "doi": "10.1038/nature24299",
+    "title": "A global resource allocation strategy governs growth transition kinetics of Escherichia coli",
+    "authors": "Erickson DW, Schink SJ, Patsalo V, Williamson JR, Gerland U, Hwa T",
+    "container": "Nature",
+    "year": "2017",
+    "volume": "551",
+    "issue": "7678",
+    "pages": "119-123",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 21,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11954927/",
+    "doi": "10.1038/s41467-025-57789-4",
+    "title": "Incoherent feedback from coupled amino acids and ribosome pools generates damped oscillations in growing E. coli",
+    "authors": "Droghetti R, Fuchs P, Iuliani I, Firmano V, Tallarico G, Calabrese L, et al.",
+    "container": "Nat Commun",
+    "year": "2025",
+    "volume": "16",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 22,
+    "kind": "report",
+    "url": "https://papers.nips.cc/paper_files/paper/2024/file/24c4d51f3ef48dd2dbab78243ecb26a1-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "doi": null,
+    "title": "A benchmark for prediction of transcriptomic responses to chemical perturbations across cell types",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 23,
+    "kind": "journal",
+    "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.2002930",
+    "doi": "10.1371/journal.pbio.2002930",
+    "title": "Cell signaling heterogeneity is modulated by both cell-intrinsic and -extrinsic mechanisms: An integrated approach to understanding targeted therapy",
+    "authors": "Kim E, Kim JY, Smith MA, Haura EB, Anderson ARA",
+    "container": "PLoS Biol",
+    "year": "2018",
+    "volume": "16",
+    "issue": "3",
+    "pages": "e2002930",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
    "m1",
    "m2",
+   "m7",
    "m3",
+   "m8",
    "m4",
+   "m9",
    "m5",
    "m6"
   ],
   "results": [
-   {
-    "milestone": "m2",
-    "case": null,
-    "verdict": "met",
-    "finding": "A JCVI-syn3A whole-cell model simulated the approximately 100-minute cell cycle; the number of simulated cells was not stated.",
-    "detail": "The spatial model integrated genetic processes, metabolism, growth and division and recovered measured cellular properties.",
-    "quote": "The model captures the origin-to-terminus ratio measured in our DNA sequencing and recovers other experimental measurements, such as doubling time, mRNA half-lives, protein distributions, and ribosome counts.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m1",
-    "case": null,
-    "verdict": "met",
-    "finding": "For 12 single-gene disruption strains, two-thirds of predicted growth rates agreed with measurements.",
-    "detail": "The Figure 7A agreement band had a total width of four wild-type growth-measurement standard deviations.",
-    "quote": "We found that two-\nthirds of the predictions were consistent with the measured\ngrowth rates.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m2",
-    "case": null,
-    "verdict": "partial",
-    "finding": "The model simulated 128 wild-type cells and reproduced measured doubling time and other cellular properties.",
-    "detail": "The model integrated metabolism, genetic information processing, growth and division, but the supplied text does not establish a spatial simulation as required by the criterion.",
-    "quote": "We simulated 128 wild-type cells in a typical\nMycoplasma culture environment, with each simulation predict-\ning not only cellular properties such as the cell mass and growth\nrate but also molecular properties including the count, localiza-\ntion, and activity of each molecule",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "met",
-    "finding": "GEARS reported 53% improvement for two unseen targets in a dataset of 131 two-gene perturbations.",
-    "detail": "The evaluation used mean-squared error on the 20 most differentially expressed genes. The number of perturbations in the two-unseen class is not stated.",
-    "quote": "GEARS improves performance \nby more than 30% across all cases (Fig. 2f), with the highest improve-\nment of 53% observed when both perturbed genes in the combination \nare unseen.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "For 62 held-out double perturbations, all tested models had higher expression-prediction error than the additive baseline.",
-    "detail": "The models were trained on all single perturbations, so both targets had appeared individually in training. The primary metric was L2 distance for the 1,000 most highly expressed genes, rather than the specified two-of-two-unseen split and top-20-gene MSE.",
-    "quote": "All models had a prediction error substantially higher than the additive baseline (Fig.\n1a,b\n).",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "met",
-    "finding": "AttentionPert achieved a top-20-gene MSE of 0.159 across 9 two-gene perturbations with both targets unseen.",
-    "detail": "On Norman dataset Split 1, AttentionPert's MSE was 0.159 versus 0.219 for GEARS. The full dataset contained 131 two-gene perturbations; the reported unseen-target test class contained nine.",
-    "quote": "Among them, AttentionPert outperforms GEARS on all nine perturbations of the hardest seen 0/2 scenario.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 14,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
    {
     "milestone": "m5",
     "case": null,
@@ -723,221 +836,760 @@
     "ref": 13,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-14"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "met",
+    "finding": "The JCVI-syn3A whole-cell model simulated a complete ∼100 min cell cycle and reproduced all specified physiological readouts. Replicate count was unreported.",
+    "detail": "Fluorescence imaging constrained growth, and nucleotide pools from metabolism influenced replication rates. The excerpt gives no numerical errors for the physiological readouts.",
+    "quote": "The model captures the origin-to-terminus ratio measured in our DNA sequencing and recovers other experimental measurements, such as doubling time, mRNA half-lives, protein distributions, and ribosome counts.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "Growth predictions agreed with measurements for 8 of 12 M. genitalium single-gene disruption strains.",
+    "detail": null,
+    "quote": "We found that two-\nthirds of the predictions were consistent with the measured\ngrowth rates.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The M. genitalium whole-cell study simulated 128 wild-type cells and reported a 9.0 h predicted mean doubling time.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m9",
+    "case": null,
+    "verdict": "partial",
+    "finding": "The M. genitalium study simulated 128 wild-type cells and predicted a mean doubling time of 9.0 h.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "In 1 simulated M. genitalium cell, bursts of protein synthesis followed intermittent mRNA production.",
+    "detail": null,
+    "quote": "Temporal dynamics of cytadherence high-molecular-weight protein 2 (HMW2, MG218) mRNA and protein expression of one in silico cell.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "partial",
+    "finding": "New growth assays agreed with model predictions for 8 of 12 M. genitalium single-gene disruption strains.",
+    "detail": "The new experiments tested growth. The multistep cellular responses were inferred from the simulations.",
+    "quote": "We found that two-\nthirds of the predictions were consistent with the measured\ngrowth rates.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "met",
+    "finding": "GEARS achieved about 0.47 normalized MSE for two-of-two-unseen pairs in the Norman dataset (131 pairs total).",
+    "detail": "The paper reports a 53% improvement for this class. The supplied text gives the full dataset size and the number of splits. The count of held-out pairs in this class is unspecified.",
+    "quote": "GEARS improves performance \nby more than 30% across all cases (Fig. 2f), with the highest improve-\nment of 53% observed when both perturbed genes in the combination \nare unseen.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m9",
+    "case": null,
+    "verdict": "partial",
+    "finding": "GEARS improved endpoint expression MSE by 30–50% on held-out perturbations from RPE-1 and K562 screens (1,543 and 1,092 perturbations total).",
+    "detail": "GEARS was trained separately on each dataset. Its knowledge graphs inform the predictions, and the reported benchmark measures predictive accuracy.",
+    "quote": "GEARS significantly out -\nperformed all baselines on both datasets with an m.s.e. improvement \nof 30–50% (Fig. 2b ).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "On 62 held-out Norman K562 gene pairs per split, zero of seven deep learning models beat the additive baseline for expression prediction.",
+    "detail": "The paper also reports that no model beat no-change at detecting genetic interactions. That comparison used recall and false discovery proportion, while m3 requires a comparison of expression mean-squared error.",
+    "quote": "All models had a prediction error substantially higher than the additive baseline",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "AttentionPert achieved 31.6% of the no-change MSE across nine Norman gene pairs with both targets unseen in training.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m9",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Across 79 tested Norman gene pairs, AttentionPert's residual analysis found near-zero error for FOX-family perturbations.",
+    "detail": "The authors suggest that transcriptome complexity decreases in the absence of FOX-family factors based on the low prediction error.",
+    "quote": "AttentionPert achieves near-zero error on perturbations to the FOX* transcription factor family across all genes, suggesting that these are degenerate cases where the complexity of the transcriptome decreases in their absence.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m9",
+    "case": null,
+    "verdict": "partial",
+    "finding": "ProteinTalks attributed antimitotic efficacy predictions to protein features. The excerpt gives no sample count or numerical effect for this analysis.",
+    "detail": "Extended Data Fig. 7A describes protein contributions for individual samples. The excerpt gives no single-time-point evaluation.",
+    "quote": "Beeswarm plots illustrate the protein-level contributions to the model’s predictions for antimitotic agents.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "partial",
+    "finding": "ProteinTalks reported dynamic protein attributions across 6 drug classes. The excerpt gives no sample count for that analysis.",
+    "detail": "The study generated more than 38 million temporal protein-abundance measurements. That count describes the proteomics resource.",
+    "quote": "Drug-class-specific mechanistic signatures are highlighted.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": null,
+    "verdict": "partial",
+    "finding": "scLong achieved MSE 0.170 on Norman Seen 0/2 across 5 training runs.",
+    "detail": "The 26,279 test cells span all four evaluation categories. The text does not give a separate count of Seen 0/2 cells or pairs.",
+    "quote": "In the Seen 0/2 scenario, scLong obtained an MSE of 0.170,",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "met",
+    "finding": "Illumina’s CellularAI algorithm won Arc’s 2026 Virtual Cell Challenge with a final score of 0.4399 across 300 CRISPRi test knockdowns in AC16, MOLM13 and U-87MG.",
+    "detail": "Arc’s final results table gives the exact score of 0.4399. The narrative rounds it to 0.440.",
+    "quote": "The winning entry, CellularAI Algorithm from Illumina, scored 0.440 on these three held-out lines.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "met",
+    "finding": "An E. coli model predicted growth trajectories across 12 co-utilized carbon-shift conditions.",
+    "detail": "The 12 counts conditions in Extended Data Figures 3 and 4. The excerpt gives no pooled replicate count. Some pre-expression experiments used a fitted initial condition.",
+    "quote": "The resulting flux-controlled regulation model accurately predicts the time course of gene expression and biomass accumulation in response to carbon upshifts and downshifts (for example, diauxic shifts) without adjustable parameters.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": null,
+    "verdict": "met",
+    "finding": "After a nutrient upshift, new E. coli microfluidic assays showed damped growth-rate oscillations, and 8 of 21 batch replicates showed clear overshoots.",
+    "detail": "The text gives no exact microfluidic sample size. In batch culture, nine replicates lacked a predicted visible overshoot and four showed very small effects consistent with the model.",
+    "quote": "The results from experiments in batch culture are more ambiguous, as we found clearly visible overshoots in eight (roughly half) of the experimental replicates",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 21,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m7",
+    "case": null,
+    "verdict": "met",
+    "finding": "jeannkouagou’s LSTM-GRU-CNN ensemble ranked 1st on the private leaderboard in a track with 1,097 teams.",
+    "detail": "Final standings used the private test set alone. The excerpt gives the winning rank but omits the numerical MRRMSE and the exact number of private test pairs.",
+    "quote": "Kaggle user jeannkouagou had the highest score on the private test",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m8",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Altos Labs’ go-with-the-flow ranked first by average rank across seven Generalist Prize metrics among 50 finalists.",
+    "detail": "Arc says fine-tuning targeted both the H1 cell line and perturbations in the Challenge test sets. It gives no breakdown of which cell types supplied responses to those test perturbations.",
+    "quote": "The Altos Labs team achieved the highest average ranking across seven metrics\n        (three challenge metrics plus four metrics from the\nS\ntate\npaper) among the 50 final entries with the highest scores on the challenge\n        metrics",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m9",
+    "case": null,
+    "verdict": "met",
+    "finding": "An A549 model with 500 simulated cells predicted HGF effects on viability that experiments corroborated across three drug combinations.",
+    "detail": "The model predicted little HGF effect for AKT/MEK and EGFR/MEK inhibition and a substantial effect for EGFR/AKT inhibition. The viability assay tested population averages. The proposed MET-to-wild-type RAS mechanism was inferred from model weights.",
+    "quote": "The calibrated model predicts distributional responses to kinase inhibitors and suggests drug resistance mechanisms that can be exploited in drug combination strategies. The suggested combination strategies are validated using in vitro experimental data.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 23,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
     "milestone": "m1",
-    "hash": "0f478210c279",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "5536f24668fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
     "milestone": "m2",
-    "hash": "39811108e6f9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f3747512fdcf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
+    "milestone": "m7",
+    "hash": "b5c664aa3a53",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
     "milestone": "m3",
-    "hash": "e6229e3fe496",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f8aef329b1b7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
+    "milestone": "m8",
+    "hash": "121552213142",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
     "milestone": "m4",
-    "hash": "6124c8daf502",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b12c7fb21dd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
+    "milestone": "m9",
+    "hash": "e73a92e31840",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
     "milestone": "m5",
-    "hash": "0977b83a4fe7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "7bd902697542",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
     "milestone": "m6",
-    "hash": "9c82172200fc",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4d8e98d5913f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41806832/",
     "milestone": "completion",
     "hash": "cbd62f7738fe",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
     "milestone": "m1",
-    "hash": "0f478210c279",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "5536f24668fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
     "milestone": "m2",
-    "hash": "39811108e6f9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f3747512fdcf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "m7",
+    "hash": "b5c664aa3a53",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
     "milestone": "m3",
-    "hash": "e6229e3fe496",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f8aef329b1b7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "m8",
+    "hash": "121552213142",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
     "milestone": "m4",
-    "hash": "6124c8daf502",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b12c7fb21dd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
+    "milestone": "m9",
+    "hash": "e73a92e31840",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
     "milestone": "m5",
-    "hash": "0977b83a4fe7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "7bd902697542",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
     "milestone": "m6",
-    "hash": "9c82172200fc",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4d8e98d5913f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://karr-lab.org/static/doc/papers/Karr2012.pdf",
     "milestone": "completion",
     "hash": "cbd62f7738fe",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
     "milestone": "m1",
-    "hash": "0f478210c279",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "5536f24668fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
     "milestone": "m2",
-    "hash": "39811108e6f9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f3747512fdcf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
+    "milestone": "m7",
+    "hash": "b5c664aa3a53",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
     "milestone": "m3",
-    "hash": "e6229e3fe496",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f8aef329b1b7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
+    "milestone": "m8",
+    "hash": "121552213142",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
     "milestone": "m4",
-    "hash": "6124c8daf502",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b12c7fb21dd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
+    "milestone": "m9",
+    "hash": "e73a92e31840",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
     "milestone": "m5",
-    "hash": "0977b83a4fe7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "7bd902697542",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
     "milestone": "m6",
-    "hash": "9c82172200fc",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4d8e98d5913f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cs.stanford.edu/people/jure/pubs/gears-natbio23.pdf",
     "milestone": "completion",
     "hash": "cbd62f7738fe",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
     "milestone": "m1",
-    "hash": "0f478210c279",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "5536f24668fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
     "milestone": "m2",
-    "hash": "39811108e6f9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f3747512fdcf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
+    "milestone": "m7",
+    "hash": "b5c664aa3a53",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
     "milestone": "m3",
-    "hash": "e6229e3fe496",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f8aef329b1b7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
+    "milestone": "m8",
+    "hash": "121552213142",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
     "milestone": "m4",
-    "hash": "6124c8daf502",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "b12c7fb21dd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
+    "milestone": "m9",
+    "hash": "e73a92e31840",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
     "milestone": "m5",
-    "hash": "0977b83a4fe7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "7bd902697542",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
     "milestone": "m6",
-    "hash": "9c82172200fc",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "4d8e98d5913f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12328236/",
     "milestone": "completion",
     "hash": "cbd62f7738fe",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m1",
+    "hash": "5536f24668fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m2",
+    "hash": "f3747512fdcf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m7",
+    "hash": "b5c664aa3a53",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
     "milestone": "m3",
-    "hash": "e6229e3fe496",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "f8aef329b1b7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m8",
+    "hash": "121552213142",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m4",
+    "hash": "b12c7fb21dd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m9",
+    "hash": "e73a92e31840",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m5",
+    "hash": "7bd902697542",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "m6",
+    "hash": "4d8e98d5913f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211811/",
+    "milestone": "completion",
+    "hash": "cbd62f7738fe",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m1",
+    "hash": "5536f24668fd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m2",
+    "hash": "f3747512fdcf",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m7",
+    "hash": "b5c664aa3a53",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m3",
+    "hash": "f8aef329b1b7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m8",
+    "hash": "121552213142",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m4",
+    "hash": "b12c7fb21dd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m9",
+    "hash": "e73a92e31840",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
     "milestone": "m5",
-    "hash": "0977b83a4fe7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "7bd902697542",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "m6",
+    "hash": "4d8e98d5913f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41586-026-11001-9?error=cookies_not_supported",
+    "milestone": "completion",
+    "hash": "cbd62f7738fe",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-026-69102-y?error=cookies_not_supported",
+    "milestone": "m3",
+    "hash": "f8aef329b1b7",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2026-wrap-up",
+    "milestone": "m4",
+    "hash": "b12c7fb21dd4",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/nature24299?error=cookies_not_supported",
+    "milestone": "m5",
+    "hash": "7bd902697542",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11954927/",
+    "milestone": "m6",
+    "hash": "4d8e98d5913f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://papers.nips.cc/paper_files/paper/2024/file/24c4d51f3ef48dd2dbab78243ecb26a1-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "milestone": "m7",
+    "hash": "b5c664aa3a53",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up",
+    "milestone": "m8",
+    "hash": "121552213142",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.2002930",
+    "milestone": "m9",
+    "hash": "e73a92e31840",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -979,20 +1631,123 @@
     "date": "2026-11-14",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 7 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"Drug developers face more than 200 million possible single- and double-gene perturbations in humans before accounting for cell type. Larger screens can test more combinations in cultured cells, but some primary cells cannot be expanded and some diseased cells lose their properties in culture. If effects measured in accessible cells transfer to disease-relevant cells, developers could prioritize drug targets and combinations for laboratory testing. A predicted effect still needs experimental confirmation.\". Reason: The current rationale gives one model’s training-set size but omits the scale of the screening problem and why transfer to a different cell type matters for drug discovery."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Open Problems in Single-Cell Analysis, 2023: \"The objective is to develop methods that can generalize to unseen perturbations and cell types\". Reason: The 2023 Open Problems competition named cross-context prediction of chemical responses as a goal before the genetic-perturbation challenges already listed."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"Compare the predicted and measured growth rates of a single-gene disruption strain using the agreement band in Figure 7A. A pair of values agrees if it falls within the band, whose total width is four standard deviations of the measured wild-type growth rate. The protocol specifies no minimum fraction of strains that must agree.\". Reason: Figure 7A defines agreement for an individual growth-rate prediction, while the fraction of strains that agreed is an experimental result."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"Simulate one complete JCVI-syn3A cell cycle in three spatial dimensions and time, coupling genetic information processing and metabolism to growth and division. Reproduce measured doubling time, messenger-RNA half-lives, protein distributions, ribosome counts and the ratio of DNA abundance at the replication origin to that at the terminus. The study specifies no common numerical tolerance for these readouts.\". Reason: The published study identifies the physiological measurements to reproduce, so the criterion can specify the test without including the reported outcome."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: title = \"A model beats a no-change prediction for gene pairs whose two targets were unseen in training.\"; criterion = \"Use the two-of-two-unseen split in GEARS Figure 2e\\u2013f on the Norman two-gene perturbation dataset. For each held-out pair, evaluate predicted expression on the 20 genes with the largest measured differential expression. The mean-squared error for this class must be lower than that obtained by predicting unperturbed expression, or below 1 on the figure\\u2019s normalized scale.\"; threshold_quote = \"normalized to the no perturbation case\"; threshold_ref = 1; refs = [1]. Reason: The original title leaves the comparator unspecified, and the criterion mixes the GEARS test with results from a different train–test split."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m2: \"A model ranks first in predicting held-out chemical responses in B cells and myeloid cells.\". Reason: The Open Problems competition supplies a missing test of transfer between cell types for chemical interventions."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m3: \"A model ranks first across seven metrics for held-out perturbations in H1 stem cells.\". Reason: The 2025 Generalist Prize tests transfer after seeing some responses in the target cell line and has its own ranking rule."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: title = \"A model ranks first on Arc\\u2019s three final test cell lines in the 2026 Virtual Cell Challenge.\"; criterion = \"Predict expression profiles for 400 cells per CRISPR-interference knockdown from control-cell profiles and target identities. Arc withholds its measured responses and permits public or private training data. Three lines serve for validation. Rank first on 300 test knockdowns in AC16, MOLM13 and U-87MG by the unweighted mean of six scores across the three lines. Within each line, 0 represents the mean response across knockdowns and 1 the reference from five random half-splits of the measured cells. Scoring excludes the knocked-down gene.\"; threshold_quote = \"the overall score is the unweighted average across six metrics and three lines.\"; threshold_ref = 17; refs = [8, 17]. Reason: Arc’s final rule identifies the three lines used for ranking and permits outside training data, including prior measurements for the same targets."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m4: \"A virtual cell predicts and explains a response in one measurement modality at one time point.\". Reason: The framework that defines level 2 also defines an earlier explanatory milestone for a single readout at one time point."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m5: criterion = \"Meet proposed virtual-cell level 2 by predicting and explaining how a cellular response changes over time as the environment varies. The response must concern a biological process observable across measurement methods, such as the coupling of transcription and translation. The framework specifies no numerical accuracy cutoff.\"; refs = [6]. Reason: The level-2 test concerns biological processes shared across measurement methods, while the proteomics study is evidence about one component of that test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m6: criterion = \"Use a multiscale virtual cell to make a novel prediction about a cellular response that unfolds in multiple steps after an intervention. Confirm the predicted response in a new laboratory experiment in a cell context for which the model was developed. The proposed test specifies no numerical tolerance.\". Reason: GenBio identifies a new laboratory experiment as its validation test, while the benchmark score and the status of ongoing experiments are results."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 2. Reason: The publisher’s PDF provides the full Ahlmann-Eltze benchmark, including its data splits, baseline definitions and results."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 1. Reason: Arc published the final ranking on 19 November 2026, with Illumina’s BioInsight AI Lab first at an aggregate test score of 0.4399."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No academy or professional-society position disputing the value or feasibility of cross-context virtual cells was located.\". Reason: Published criticisms of current models’ performance leave open whether a scientific body disputes the goal itself."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 14 of 14 proposed operations from BIF-03-revise-20261127T132141156644Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m1, m2, m3, m7, m8, m4, m9, m5, m6."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 5 found, 0 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 6 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 7 candidates returned, 0 dropped as sources already used, 7 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 of 7 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: none. Replaced 6 earlier rows. Added 20 results: 13 from sources already used, 7 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 3 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 17 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-14"
- },
- "review": {
-  "state": "published",
-  "note": null,
-  "into": null,
-  "at": "2026-11-14",
-  "log": [
-   {
-    "date": "2026-11-14",
-    "state": "published"
-   }
-  ]
+  "results_run": "2026-11-27"
  }
 }
