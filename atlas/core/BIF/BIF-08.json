@@ -237,14 +237,28 @@
   ],
   "prompt": "5e97d4b8dfc3"
  },
+ "review": {
+  "state": "published",
+  "note": null,
+  "into": null,
+  "at": "2026-11-14",
+  "log": [
+   {
+    "date": "2026-11-14",
+    "state": "published"
+   }
+  ]
+ },
  "page": {
   "id": "BIF-08",
   "title": "Single-cell fate reconstruction and forecasting",
   "definition": "A model reconstructs cell ancestry and predicts later distributions of cell states from earlier molecular measurements, including responses to interventions absent from training. Its fate probabilities—chances of reaching specified cell states—agree with independently observed outcome frequencies.",
   "goal": {
-   "need": "In the mouse blood-cell benchmark below, improved fate discrimination remained below a clonal-data reference. Training used days 2, 4 and 6, so these results leave forecasting before later observations, and responses to untested interventions, as separate experimental goals.",
+   "need": "Developing one 4–5-week protocol for making pancreatic beta cells from human stem cells took tests of more than 150 combinations involving more than 70 compounds. Single-cell RNA sequencing destroys each sampled cell, so snapshots alone cannot show which early cells gave rise to the desired cells. Fate forecasts could help cell-therapy developers choose which signals to test and when to apply them to increase the fraction of beta cells. The resulting cells still need to secrete insulin in response to repeated glucose challenges.",
    "need_refs": [
-    1
+    9,
+    10,
+    4
    ],
    "figures": {
     "caption": "Fate discrimination in the published mouse blood-cell benchmark.",
@@ -285,6 +299,14 @@
      "context": null,
      "ref": 3,
      "checked": true
+    },
+    {
+     "body": "Allen Institute Cell Lineage Reconstruction DREAM Challenge",
+     "year": "2019",
+     "quote": "Reconstruct the lineage of each of 30 colonies",
+     "context": "In Sub-challenge 1, entrants received barcode measurements for the test colonies and barcode measurements paired with lineage trees for 76 training colonies.",
+     "ref": 11,
+     "checked": true
     }
    ]
   },
@@ -313,7 +335,7 @@
    {
     "id": "m1",
     "title": "A model reconstructs worm ancestry across seven time bins with lower error than competing mappings.",
-    "criterion": "Use 6,476 C. elegans ABpxp cells in seven time bins spanning 170–510 minutes after fertilization. Fit cross-time mappings using expression and within-time lineage distances; evaluate against the published cross-time ancestry annotations using mean ancestor/descendant error. Obtain lower error than LineageOT and expression-only transport for every evaluated time-point pair. Moslin reported this result on 21 October 2024; it is retrospective reconstruction.",
+    "criterion": "Use the 6,476 cells of the C. elegans ABpxp lineage sampled in seven time bins spanning 170–510 minutes after fertilization. Infer mappings across time from gene expression and within-time lineage distances. Score them against the published lineage annotations using the mean of the ancestor and descendant prediction errors. Obtain lower mean error than LineageOT, expression-only transport and lineage-only transport for every time-point pair evaluated in Figure 3b.",
     "set_by": "Lange et al., published C. elegans comparative benchmark in the moslin paper; a study-specific test rather than a field-wide acceptance cutoff.",
     "set_by_kind": "protocol",
     "threshold_quote": "For all time point pairs, moslin outperforms other methods and achieves a lower mean error",
@@ -328,10 +350,10 @@
    {
     "id": "m2",
     "title": "A model outperforms Waddington-OT and FateID on the published clonal-fate benchmark.",
-    "criterion": "Predict day-6 neutrophil bias for 335 day-2 mouse progenitors: neutrophils divided by neutrophils plus monocytes. Beat Waddington-OT and FateID on both Pearson correlation and discrimination of bias greater than 0.5, using the published test set. PRESCIENT reported this comparison on 28 May 2021; its discrimination score appears above.",
+    "criterion": "Use the published test set of 335 day-2 mouse blood progenitors and training measurements from days 2, 4 and 6. Estimate each progenitor’s day-6 neutrophil bias, the fraction of neutrophils among neutrophils and monocytes in its clone. Exceed both Waddington-OT and FateID on Pearson correlation with measured bias and on area under the receiver operating characteristic curve for classifying measured bias greater than 0.5.",
     "set_by": "Yeo et al., PRESCIENT Figure 2 comparison using the Weinreb clonal-fate benchmark; a study-specific comparative test.",
     "set_by_kind": "protocol",
-    "threshold_quote": "We show that when accounting for cell proliferation, PRESCIENT outperforms existing methods on predicting cell fate bias.",
+    "threshold_quote": "PRESCIENT outperforms existing methods on predicting cell fate bias.",
     "threshold_ref": 1,
     "refs": [
      1
@@ -342,8 +364,8 @@
    },
    {
     "id": "m3",
-    "title": "A model predicts a new fate shift confirmed by two experimental perturbations.",
-    "criterion": "Predict increased prechordal-plate differentiation after loss of noto, then confirm that direction in both mutant and CRISPR-disrupted zebrafish embryos at 10 hours after fertilization. CellOracle reported this on 8 February 2023. Mutant samples pooled 25 embryos, with two biological replicates per condition; the prechordal-plate fraction increased 38.6% relative to controls (chi-square P = 1.07 × 10⁻⁴). CRISPR disruption provided a second experimental validation.",
+    "title": "A model predicts prechordal plate expansion in two zebrafish tests of noto loss.",
+    "criterion": "Predict that loss of noto increases the fraction of cells assigned to the prechordal plate. At 10 hours after fertilization, confirm the predicted increase as a fraction of all sampled cells in each of two comparisons: floating head mutants versus sibling controls, and embryos with CRISPR disruption of noto versus embryos with CRISPR disruption of tyrosinase.",
     "set_by": "Kamimoto et al., CellOracle experimental validation in Figures 3–4; this test concerns zebrafish noto loss of function specifically.",
     "set_by_kind": "protocol",
     "threshold_quote": "Next, we experimentally validated the predicted expansion of prechordal plate after noto LOF.",
@@ -357,16 +379,30 @@
    },
    {
     "id": "m4",
-    "title": "One architecture exceeds 150 points across the three Virtual Embryo Challenge tasks.",
-    "criterion": "Use one shared architecture across all three Virtual Embryo Challenge tasks and obtain a final hidden-test total above 150 out of 300. Tasks cover future expression distributions, spatial-temporal prediction and an unseen knockout. Scores average each task’s boards and sum the three task scores; the floor scores 50 per task. Separate training and prediction heads are allowed. This combines the organisers’ prize-eligibility floor with their shared-architecture condition; it does not establish calibration or ancestry reconstruction.",
-    "set_by": "Qiu Lab at Stanford University and collaborators, Virtual Embryo Challenge 2026 Official Rules, sections 13–14; shared architecture is the Generality Award condition.",
+    "title": "One architecture beats the combined floor on two or more Virtual Embryo Challenge tasks.",
+    "criterion": "Enter at least two of the three hidden-test tasks and use the same architecture for every task entered. Separate training and task-specific input and prediction heads are allowed. Describe the shared and task-specific components in the method summary. Average the board scores within each task and sum the task scores, counting unattempted boards as zero. Exceed the total of a floor entry on the same boards. With every board entered, the required total is greater than 150 out of 300.",
+    "set_by": "Qiu Lab at Stanford University and collaborators, Virtual Embryo Challenge 2026 Official Rules, sections 13–14, Generality Award.",
     "set_by_kind": "prize",
-    "threshold_quote": "The floor is published on every board and scores 50 there by construction, so a team entering all three tasks must total more than 150.",
+    "threshold_quote": "enters at least two tasks and answers them with one shared architecture.",
     "threshold_ref": 6,
     "refs": [
      6,
-     7,
-     9
+     7
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m5",
+    "title": "DNA measurements recover the exact branching patterns of three cultured cell trees.",
+    "criterion": "Reconstruct the three published LS174T human cell lineage trees with 8, 10 and 12 leaves using measurements at 51 microsatellite loci, short repeated sequences in DNA. Use DNA from clones of the root and leaf cells. Compare each inferred tree with its known branching pattern and recover every partition of the leaves in all three trees.",
+    "set_by": "Frumkin et al., cultured cell tree reconstruction protocol and Figure 5.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "Three CCTs (A–C) were created using LS174T cells that display MS instability. All topologies were reconstructed precisely.",
+    "threshold_ref": 12,
+    "refs": [
+     12
     ],
     "status": "active",
     "replaced_by": [],
@@ -377,7 +413,8 @@
   "not_found": [
    "Cellular Intelligence’s roadmap specifies 80% and 90% accuracy targets without defining the accuracy metric or a fixed evaluation population.",
    "Virtual Embryo Challenge team scores were not exposed in the accessible leaderboard page on 14 November 2026.",
-   "The publisher-hosted PRESCIENT PDF was inaccessible; its PMC PDF mirror was accessible."
+   "The publisher-hosted PRESCIENT PDF was inaccessible; its PMC PDF mirror was accessible.",
+   "No academy, society or benchmark organiser statement disputing the feasibility or value of the combined goal was located."
   ],
   "references": [
    {
@@ -494,20 +531,63 @@
    },
    {
     "id": 9,
+    "kind": "journal",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0092867414012288/pdfft?md5=15d9a7793053cf789b4f296997aeff4b&pid=1-s2.0-S0092867414012288-main.pdf",
+    "doi": "10.1016/j.cell.2014.09.040",
+    "title": "Generation of Functional Human Pancreatic β Cells In Vitro",
+    "authors": "Pagliuca FW, Millman JR, Gürtler M, Segel M, Van Dervort A, Ryu JH, et al.",
+    "container": "Cell",
+    "year": "2014",
+    "volume": "159",
+    "issue": "2",
+    "pages": "428-439",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 10,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7608074/",
+    "doi": "10.1126/science.aaw3381",
+    "title": "Lineage tracing on transcriptional landscapes links state to fate during differentiation",
+    "authors": "Weinreb C, Rodriguez-Fraticelli A, Camargo FD, Klein AM",
+    "container": "Science",
+    "year": "2020",
+    "volume": "367",
+    "issue": "6479",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 11,
     "kind": "web",
-    "url": "https://virtualembryo.ai/challenge/leaderboard",
+    "url": "https://github.com/Sage-Bionetworks-Challenges/Allen-DREAM-Challenge",
     "doi": null,
-    "title": "Leaderboard",
-    "authors": "Virtual Embryo Challenge Organisers",
-    "container": "Virtual Embryo Challenge",
-    "year": "2026",
+    "title": "Allen-DREAM-Challenge",
+    "authors": "Sage-Bionetworks-Challenges",
+    "container": "GitHub",
+    "year": "2019",
     "volume": null,
     "issue": null,
     "pages": null,
     "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0010050",
+    "doi": "10.1371/journal.pcbi.0010050",
+    "title": "Genomic Variability within an Organism Exposes Its Cell Lineage Tree",
+    "authors": "Frumkin D, Wasserstrom A, Kaplan S, Feige U, Shapiro E",
+    "container": "PLoS Comput Biol",
+    "year": "2005",
+    "volume": "1",
+    "issue": "5",
+    "pages": "e50",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m5",
    "m1",
    "m2",
    "m3",
@@ -518,125 +598,237 @@
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "Moslin reconstructed ancestry for 6,476 C. elegans ABpxp cells with lower mean error than competing methods across all evaluated time-point pairs.",
-    "detail": "The retrospective analysis used seven time points spanning 170–510 minutes after fertilization and evaluated mappings against published lineage annotations. Comparators included LineageOT and expression-only transport.",
-    "quote": "For all time point pairs, moslin outperforms other methods and achieves a lower mean error",
+    "finding": "Across 6,476 C. elegans ABpxp cells, moslin had the lowest mean prediction error on 100% of the evaluated time-point pairs.",
+    "detail": "The authors selected the best hyperparameters for each method separately for each time-point pair.",
+    "quote": "For all time point pairs, moslin outperforms other methods and achieves a lower mean error (Fig.\n3\nb).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": null,
     "verdict": "met",
-    "finding": "PRESCIENT predicted clonal fate bias for 335 mouse progenitors, achieving AUROC 0.725.",
-    "detail": "With expression-derived proliferation estimates, Pearson r was 0.399. Waddington-OT scored r = 0.150 and AUROC = 0.599; FateID scored r = 0.225 and AUROC = 0.602. Models were trained on all three time points.",
+    "finding": "PRESCIENT achieved AUROC 0.725 for day-6 clonal neutrophil bias in 335 day-2 mouse blood progenitors.",
+    "detail": "Each prediction used 2,000 simulated trajectories. A pseudocount yielded a bias of 0.5 when no trajectory ended in either a neutrophil or a monocyte.",
     "quote": "We found\nthat models incorporating gene-expression-derived estimates\nachieved r = 0.399 ± 0.025 and AUROC = 0.725 ± 0.008, a slight\nimprovement over empirical proliferation rate based models\n(Fig. 2f, g).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": null,
     "verdict": "met",
-    "finding": "In noto-loss zebrafish embryos, pooled samples of 25 mutants showed a 38.6% increase in the prechordal-plate fraction.",
-    "detail": "CellOracle predicted enhanced prechordal-plate differentiation. At 10 hours post-fertilization, both mutants and CRISPR-disrupted embryos showed expansion. Mutant and control samples had two biological replicates each; the mutant chi-square P value was 1.07 × 10⁻⁴.",
+    "finding": "In zebrafish, noto loss increased the prechordal plate fraction by 38.6% in the floating head comparison (57,175 cells). The CRISPR comparison confirmed the increase (55,625 cells).",
+    "detail": "Figure 4c normalizes cluster counts to the total number of cells in each group. The text gives a relative increase for the mutant comparison and a P value for the CRISPR comparison.",
     "quote": "Furthermore, as predicted by\nnoto\nLOF simulation, we observed a significant expansion of the prechordal plate cluster in\nflh\nn1/n1\nmutants (+38.6%;\nP\n= 1.07 × 10\n−4\n; Fig.\n4c\n, left).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": null,
+    "verdict": "met",
+    "finding": "Across three cultured human LS174T lineage trees, 100% of leaf partitions were recovered.",
+    "detail": null,
+    "quote": "Three CCTs (A–C) were created using LS174T cells that display MS instability. All topologies were reconstructed precisely.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://link.springer.com/article/10.1186/s13059-024-03422-4",
+    "milestone": "m5",
+    "hash": "91360eea76a2",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://link.springer.com/article/10.1186/s13059-024-03422-4",
     "milestone": "m1",
-    "hash": "a5ab186261b7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "020e3e01c113",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1186/s13059-024-03422-4",
     "milestone": "m2",
-    "hash": "db99340b8038",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "5d12fff39d34",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1186/s13059-024-03422-4",
     "milestone": "m3",
-    "hash": "49b58487d4a9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "a98d84d4f67b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1186/s13059-024-03422-4",
     "milestone": "m4",
-    "hash": "82055cb49a96",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "00b842657603",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1186/s13059-024-03422-4",
     "milestone": "completion",
     "hash": "36773e72009e",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-021-23518-w.pdf",
+    "milestone": "m5",
+    "hash": "91360eea76a2",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-021-23518-w.pdf",
     "milestone": "m1",
-    "hash": "a5ab186261b7",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "020e3e01c113",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-021-23518-w.pdf",
     "milestone": "m2",
-    "hash": "db99340b8038",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "5d12fff39d34",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-021-23518-w.pdf",
     "milestone": "m3",
-    "hash": "49b58487d4a9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "a98d84d4f67b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-021-23518-w.pdf",
     "milestone": "m4",
-    "hash": "82055cb49a96",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "00b842657603",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-021-23518-w.pdf",
     "milestone": "completion",
     "hash": "36773e72009e",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://rcastoragev2.blob.core.windows.net/7f64abccdd2d9eac713838924df36025/PMC8163769.pdf",
+    "milestone": "m5",
+    "hash": "91360eea76a2",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://rcastoragev2.blob.core.windows.net/7f64abccdd2d9eac713838924df36025/PMC8163769.pdf",
+    "milestone": "m1",
+    "hash": "020e3e01c113",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://rcastoragev2.blob.core.windows.net/7f64abccdd2d9eac713838924df36025/PMC8163769.pdf",
+    "milestone": "m2",
+    "hash": "5d12fff39d34",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://rcastoragev2.blob.core.windows.net/7f64abccdd2d9eac713838924df36025/PMC8163769.pdf",
+    "milestone": "m3",
+    "hash": "a98d84d4f67b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://rcastoragev2.blob.core.windows.net/7f64abccdd2d9eac713838924df36025/PMC8163769.pdf",
+    "milestone": "m4",
+    "hash": "00b842657603",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://rcastoragev2.blob.core.windows.net/7f64abccdd2d9eac713838924df36025/PMC8163769.pdf",
+    "milestone": "completion",
+    "hash": "36773e72009e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
+    "milestone": "m5",
+    "hash": "91360eea76a2",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
+    "milestone": "m1",
+    "hash": "020e3e01c113",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
+    "milestone": "m2",
+    "hash": "5d12fff39d34",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
     "milestone": "m3",
-    "hash": "49b58487d4a9",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "a98d84d4f67b",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
+    "milestone": "m4",
+    "hash": "00b842657603",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9946838/",
+    "milestone": "completion",
+    "hash": "36773e72009e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0010050",
+    "milestone": "m5",
+    "hash": "91360eea76a2",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -678,20 +870,103 @@
     "date": "2026-11-14",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 3 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"Developing one 4\\u20135-week protocol for making pancreatic beta cells from human stem cells took tests of more than 150 combinations involving more than 70 compounds. Single-cell RNA sequencing destroys each sampled cell, so snapshots alone cannot show which early cells gave rise to the desired cells. Fate forecasts could help cell-therapy developers choose which signals to test and when to apply them to increase the fraction of beta cells. The resulting cells still need to secrete insulin in response to repeated glucose challenges.\". Reason: The current rationale reports a benchmark result but omits the experimental burden, the decision a forecast would inform, and the need to verify cell function."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Allen Institute Cell Lineage Reconstruction DREAM Challenge, 2019: \"Reconstruct the lineage of each of 30 colonies\". Reason: The existing statements name virtual-cell and perturbation goals but omit a programme that explicitly called for reconstruction of measured cell lineages."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"DNA measurements recover the exact branching patterns of three cultured cell trees.\". Reason: A controlled laboratory test of ancestry reconstruction from DNA precedes the existing benchmark on worm embryos."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"Use the 6,476 cells of the C. elegans ABpxp lineage sampled in seven time bins spanning 170\\u2013510 minutes after fertilization. Infer mappings across time from gene expression and within-time lineage distances. Score them against the published lineage annotations using the mean of the ancestor and descendant prediction errors. Obtain lower mean error than LineageOT, expression-only transport and lineage-only transport for every time-point pair evaluated in Figure 3b.\"; threshold_quote = \"For all time point pairs, moslin outperforms other methods and achieves a lower mean error\"; threshold_ref = 5; refs = [5]. Reason: The worm criterion omits the lineage-only comparator from the published comparison and includes the date and outcome of the study."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"Use the published test set of 335 day-2 mouse blood progenitors and training measurements from days 2, 4 and 6. Estimate each progenitor\\u2019s day-6 neutrophil bias, the fraction of neutrophils among neutrophils and monocytes in its clone. Exceed both Waddington-OT and FateID on Pearson correlation with measured bias and on area under the receiver operating characteristic curve for classifying measured bias greater than 0.5.\"; threshold_quote = \"PRESCIENT outperforms existing methods on predicting cell fate bias.\"; threshold_ref = 1; refs = [1]. Reason: The criterion leaves the discrimination metric unnamed and omits that the published comparison used training measurements through day 6."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: title = \"A model predicts prechordal plate expansion in two zebrafish tests of noto loss.\"; criterion = \"Predict that loss of noto increases the fraction of cells assigned to the prechordal plate. At 10 hours after fertilization, confirm the predicted increase as a fraction of all sampled cells in each of two comparisons: floating head mutants versus sibling controls, and embryos with CRISPR disruption of noto versus embryos with CRISPR disruption of tyrosinase.\"; threshold_quote = \"Next, we experimentally validated the predicted expansion of prechordal plate after noto LOF.\"; threshold_ref = 8; refs = [8]. Reason: Both experiments test loss of the same gene, and the published readout is a change in cell fraction relative to a control specific to each experiment."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: title = \"One architecture beats the combined floor on two or more Virtual Embryo Challenge tasks.\"; criterion = \"Enter at least two of the three hidden-test tasks and use the same architecture for every task entered. Separate training and task-specific input and prediction heads are allowed. Describe the shared and task-specific components in the method summary. Average the board scores within each task and sum the task scores, counting unattempted boards as zero. Exceed the total of a floor entry on the same boards. With every board entered, the required total is greater than 150 out of 300.\"; set_by = \"Qiu Lab at Stanford University and collaborators, Virtual Embryo Challenge 2026 Official Rules, sections 13\\u201314, Generality Award.\"; set_by_kind = \"prize\"; threshold_quote = \"enters at least two tasks and answers them with one shared architecture.\"; threshold_ref = 6; refs = [6, 7]. Reason: The Generality Award rules allow entry on two tasks, and the 150-point floor applies to a full three-task entry."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No academy, society or benchmark organiser statement disputing the feasibility or value of the combined goal was located.\". Reason: The institutional goal statements address components of the capability and leave the question of formal opposition unanswered."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 8 of 8 proposed operations from BIF-08-revise-20261127T133219748460Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m5, m1, m2, m3, m4."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 3 from Crossref, 0 from PubMed, 0 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 6 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [9]"
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 4 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 1 candidates returned, 0 dropped as sources already used, 1 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 1 of 1 new candidates, without search. Skipped: none. Dropped rows: none. Replaced 4 earlier rows. Added 5 results: 4 from sources already used, 1 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 5 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 1 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-14"
- },
- "review": {
-  "state": "published",
-  "note": null,
-  "into": null,
-  "at": "2026-11-14",
-  "log": [
-   {
-    "date": "2026-11-14",
-    "state": "published"
-   }
-  ]
+  "results_run": "2026-11-27"
  }
 }
