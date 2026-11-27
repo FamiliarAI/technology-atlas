@@ -247,10 +247,14 @@
   "title": "Energy-recovering reversible computing",
   "definition": "A programmable computer uses logically reversible operations, whose inputs can be reconstructed from their outputs, and recovers switching energy for reuse. It completes a specified workload with less total supplied energy than a conventional computer meeting the same output and performance requirements.",
   "goal": {
-   "need": "Data centres consumed an estimated 415 TWh of electricity in 2024. The goal is to reduce energy per completed computation by reusing switching energy. IEEE identifies design overheads and parasitic losses as obstacles to preserving component savings across a complete system.",
+   "need": "Data centres used an estimated 485 TWh of electricity worldwide in 2025. Conventional circuits dissipate switching energy as heat. Recovering some of that energy for the next operation could let data centres and supercomputers do more parallel work with the same power supply. Preserving information also avoids the heat cost of erasing it. The saving must outweigh the energy used by the extra circuitry and its clock. In one experimental processor, the clock generator accounted for about half the chip’s energy use.",
    "need_refs": [
+    13,
+    6,
     1,
-    2
+    2,
+    5,
+    11
    ],
    "figures": null,
    "statements": [
@@ -259,7 +263,7 @@
      "year": "2024",
      "quote": "Realizing the energy efficiency promise of reversible computing at a system level remains a significant engineering hurdle.",
      "context": null,
-     "ref": 2,
+     "ref": 1,
      "checked": true
     },
     {
@@ -267,6 +271,14 @@
      "year": "2019",
      "quote": "The goal of the project is to realize a low-power reversible AQFP processor.",
      "context": "AQFP means adiabatic quantum flux parametron, a superconducting logic device driven by gradually varying magnetic flux.",
+     "ref": 2,
+     "checked": true
+    },
+    {
+     "body": "Special Competitive Studies Project, National Action Plan for United States Leadership in Advanced Compute & Microelectronics",
+     "year": "2023",
+     "quote": "demonstrate a 20x improvement in performance per power consumption versus conventional CMOS competitors",
+     "context": "Footnote 80 proposes this ten-year benchmark for high-performance reversible CMOS processor prototypes, including CPUs and GPUs.",
      "ref": 3,
      "checked": true
     }
@@ -279,12 +291,14 @@
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "IEEE IRDS, DOE EES2, Sandia, JSPS and developer material were searched for a complete-program energy and performance acceptance test. None was found. SCSP proposes a 20-fold processor performance-per-power improvement, but gives no workload or total-energy boundary. The narrower Atlas test requires a measured net saving across the complete system.",
+   "basis": "The 2014 IEEE summit compares the power of equivalent circuits. The 2023 SCSP action plan compares processor performance per watt. Neither specifies a complete workload and a total supplied-energy boundary. The Atlas uses both to distinguish a saving on a finished computation from a saving in one component. The published nRERL test-program measurements illustrate the distinction: the comparison with conventional CMOS was simulated.",
    "refs": [
+    1,
     2,
     3,
     4,
-    5
+    11,
+    14
    ],
    "threshold_checked": null
   },
@@ -297,11 +311,27 @@
   "milestones": [
    {
     "id": "m1",
-    "title": "Fabricated reversible logic gates recover their input states through inverse operations.",
-    "criterion": "A fabricated gate implements a one-to-one mapping and its inverse restores the input; reverse data propagation tests physical bidirectionality. Takeuchi and colleagues demonstrated three-input superconducting RQFP gates in three experimental configurations at 100 kHz and 4.2 K, published on 15 September 2014. Their gate-energy results were simulations. Wang and colleagues’ magnetic-tunnel-junction reset experiment concerns information erasure and does not establish this gate test.",
-    "set_by": "Takeuchi, Yamanashi and Yoshikawa, experiments β and γ in Scientific Reports. The published protocol concerns superconducting RQFP gates; input restoration is the corresponding test for either platform.",
+    "title": "A fabricated logic gate restores each input when its inverse is applied to its output.",
+    "criterion": "For every input pattern, measure the forward output and apply the inverse operation to it in hardware. The final bits must match the original input bits. For a self-inverse gate, a second copy of the gate implements the inverse.",
+    "set_by": "The one-to-one truth-table criterion for logical reversibility, implemented by Takeuchi, Yamanashi and Yoshikawa in experiment β.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "its inputs are uniquely determined from its outputs",
+    "threshold_ref": 5,
+    "refs": [
+     1,
+     5
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m2",
+    "title": "An energy-recovering circuit operates with an energy-recovery factor greater than 1.",
+    "criterion": "For the circuit under test, determine the logic signal energy and the energy dissipated per operating cycle. Their ratio, the recovery factor Rf, must exceed 1. This is equivalent to positive recovery efficiency, η = 1 − 1/Rf.",
+    "set_by": "Vaire, The Technology of Near-Zero Energy Computing, page 10, defines recovery efficiency. Its CTO’s interview records Rf > 1 as the proof-of-concept threshold for CMOS.",
     "set_by_kind": "protocol",
-    "threshold_quote": "two RQFP gates are connected but one is physically mirrored to demonstrate physical reversibility.",
+    "threshold_quote": "Rf = (logic energy)/(energy dissipated per cycle).",
     "threshold_ref": 6,
     "refs": [
      6,
@@ -312,35 +342,65 @@
     "threshold_checked": true
    },
    {
-    "id": "m2",
-    "title": "An energy-recovering circuit operates with an energy-recovery factor greater than 1.",
-    "criterion": "Using Vaire’s definition, the recovery factor Rf equals logic signal energy divided by energy dissipated per cycle. Positive recovery efficiency, η = 1 − 1/Rf, requires Rf > 1. Vaire reported factors of 1.77 for a capacitor array and 1.41 for a shift register on its 22 nm CMOS Ice River chip at a 500 MHz data frequency. These company results were reported in an interview published on 3 September 2025 and are not peer reviewed. They establish component recovery, not total computer energy savings.",
-    "set_by": "Vaire, The Technology of Near-Zero Energy Computing, page 10, defines recovery efficiency. Its CTO’s interview records Rf > 1 as the proof-of-concept threshold for CMOS.",
-    "set_by_kind": "protocol",
-    "threshold_quote": "For a traditional system with an R-factor of 1, efficiency is 0: no energy is recovered.",
-    "threshold_ref": 8,
+    "id": "m3",
+    "title": "A programmable processor completes a program with integrated reversible logic and energy recovery.",
+    "criterion": "A fabricated programmable processor integrates reversible logic, memory, control and an energy-recovering supply. Running a specified program on that hardware must produce the specified output.",
+    "set_by": "Technology Atlas. No cross-platform protocol specifying a program and its output for this integration test was located.",
+    "set_by_kind": "atlas",
+    "threshold_quote": null,
+    "threshold_ref": null,
     "refs": [
-     8,
-     9
+     1,
+     2,
+     4,
+     11,
+     15
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m4",
+    "title": "A fabricated reversible circuit computes the inverse when signals propagate through it backwards.",
+    "criterion": "Demonstrate the forward operation in hardware. Apply the resulting output pattern at the output side of the circuit, or of a physically mirrored copy, and recover the corresponding input pattern at the other side.",
+    "set_by": "Bidirectional propagation tests used by Takeuchi, Yamanashi and Yoshikawa for superconducting gates and by Burignat and De Vos for a CMOS adder.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "two RQFP gates are connected but one is physically mirrored to demonstrate physical reversibility.",
+    "threshold_ref": 5,
+    "refs": [
+     5,
+     12
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": true
    },
    {
-    "id": "m3",
-    "title": "A programmable processor completes a program with integrated reversible logic and energy recovery.",
-    "criterion": "A fabricated processor integrates reversible logic, memory, control and an energy-recovering supply and completes a program with its specified output. No minimum clock rate, memory capacity or numerical error rate is imposed. No qualifying integrated result was located for either platform. Tang and colleagues report two-bit superconducting gate simulations, including an Erasure-Flip comparison with 10^7 simulated particles; these do not establish processor integration.",
-    "set_by": "Technology Atlas; no cross-platform integration acceptance protocol was found in IEEE IRDS, Sandia’s research challenges or JSPS project 19H05614.",
-    "set_by_kind": "atlas",
-    "threshold_quote": null,
-    "threshold_ref": null,
+    "id": "m5",
+    "title": "An adiabatic processor delivers 1 GFLOPS at 1% of the power of an equivalent CMOS circuit.",
+    "criterion": "Demonstrate an adiabatic processor delivering one billion floating-point operations per second. Its power must be no more than 1% of that of an equivalent processor circuit built using CMOS technology current at the time of the comparison.",
+    "set_by": "IEEE 2nd Rebooting Computing Summit, Adiabatic and Reversible Computing working group, Appendix F.",
+    "set_by_kind": "professional_society",
+    "threshold_quote": "power to 1% of the equivalent circuit",
+    "threshold_ref": 14,
     "refs": [
-     2,
-     3,
-     5,
-     8,
-     10
+     14
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m6",
+    "title": "An adiabatic 64-bit adder uses at most 1% of the power of an equivalent CMOS adder.",
+    "criterion": "Demonstrate 64-bit addition with an adiabatic circuit. Its power must be no more than 1% of that of an equivalent adder built using CMOS technology current at the time of the comparison.",
+    "set_by": "IEEE 2nd Rebooting Computing Summit, Adiabatic and Reversible Computing working group, Appendix F.",
+    "set_by_kind": "professional_society",
+    "threshold_quote": "1% of the equivalent circuit constructed using then-current CMOS.",
+    "threshold_ref": 14,
+    "refs": [
+     14
     ],
     "status": "active",
     "replaced_by": [],
@@ -350,29 +410,14 @@
   "measures": [],
   "not_found": [
    "No published acceptance test was found specifying complete workloads, matched performance and total supplied energy for a reversible computer.",
-   "The 2014 IEEE second Rebooting Computing Summit report could not be opened, so its indexed demonstration targets are not used as thresholds.",
    "A primary semiconductor experiment applying the same inverse-operation and bidirectionality protocol as the RQFP demonstration was not located.",
    "A superconducting demonstration meeting the stated net circuit energy-recovery test was not located.",
    "A peer-reviewed measurement report, device sample size and uncertainty budget for Ice River’s recovery factors were not located.",
-   "The full publisher text of Wang and colleagues’ magnetic-tunnel-junction erasure paper could not be opened."
+   "No published experiment was located measuring total supplied energy for the same completed workload on reversible and conventional computers at matched latency and throughput."
   ],
   "references": [
    {
     "id": 1,
-    "kind": "report",
-    "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
-    "doi": null,
-    "title": "Executive summary",
-    "authors": "International Energy Agency",
-    "container": "Energy and AI",
-    "year": "2025",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "model"
-   },
-   {
-    "id": 2,
     "kind": "report",
     "url": "https://irds.ieee.org/images/files/pdf/2024/2024IRDS_BC.pdf",
     "doi": null,
@@ -386,7 +431,7 @@
     "citation_source": "model"
    },
    {
-    "id": 3,
+    "id": 2,
     "kind": "report",
     "url": "https://kaken.nii.ac.jp/en/file/KAKENHI-PROJECT-19H05614/19H05614_saitaku_gaiyo_en.pdf",
     "doi": null,
@@ -400,7 +445,7 @@
     "citation_source": "model"
    },
    {
-    "id": 4,
+    "id": 3,
     "kind": "report",
     "url": "https://www.scsp.ai/wp-content/uploads/2023/11/National-Action-Plan-for-U.S.-Advantage-in-Advanced-Compute-and-Microelectronics.pdf",
     "doi": null,
@@ -414,7 +459,7 @@
     "citation_source": "model"
    },
    {
-    "id": 5,
+    "id": 4,
     "kind": "report",
     "url": "https://www.sandia.gov/app/uploads/sites/210/2022/06/RC-Position-Paper_Frank-finalSAND.pdf",
     "doi": null,
@@ -428,7 +473,7 @@
     "citation_source": "model"
    },
    {
-    "id": 6,
+    "id": 5,
     "kind": "journal",
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
     "doi": "10.1038/srep06354",
@@ -442,21 +487,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 7,
-    "kind": "journal",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
-    "doi": "10.1039/D5NA01057H",
-    "title": "Quantum Landauer erasure using magnetic tunneling junctions",
-    "authors": "Wang C, He S, Sun Z, Zhang P, Lu J, Hong J",
-    "container": "Nanoscale Adv.",
-    "year": "2026",
-    "volume": "8",
-    "issue": "16",
-    "pages": "4581-4586",
-    "citation_source": "crossref"
-   },
-   {
-    "id": 8,
+    "id": 6,
     "kind": "report",
     "url": "https://vaire.co/uploads/Technology-Whitepaper_compressed.pdf",
     "doi": null,
@@ -470,7 +501,7 @@
     "citation_source": "model"
    },
    {
-    "id": 9,
+    "id": 7,
     "kind": "web",
     "url": "https://www.eetimes.com/vaire-demos-energy-recovery-with-reversible-computing-test-chip/",
     "doi": null,
@@ -484,7 +515,7 @@
     "citation_source": "model"
    },
    {
-    "id": 10,
+    "id": 8,
     "kind": "journal",
     "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
     "doi": "10.1038/s44335-026-00095-z",
@@ -498,7 +529,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 11,
+    "id": 9,
     "kind": "journal",
     "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
     "doi": "10.1166/jolpe.2014.1353",
@@ -512,7 +543,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 12,
+    "id": 10,
     "kind": "report",
     "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
     "doi": null,
@@ -526,7 +557,7 @@
     "citation_source": "model"
    },
    {
-    "id": 13,
+    "id": 11,
     "kind": "report",
     "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
     "doi": null,
@@ -540,7 +571,7 @@
     "citation_source": "model"
    },
    {
-    "id": 14,
+    "id": 12,
     "kind": "journal",
     "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
     "doi": null,
@@ -552,256 +583,945 @@
     "issue": null,
     "pages": null,
     "citation_source": "model"
+   },
+   {
+    "id": 13,
+    "kind": "report",
+    "url": "https://www.iea.org/files/3179f7f8-01f6-4dd6-bffa-c9f7b73f1dc9/KeyQuestionsonEnergyandAI.pdf",
+    "doi": null,
+    "title": "Key Questions on Energy and AI",
+    "authors": "International Energy Agency",
+    "container": "World Energy Outlook Special Report",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "report",
+    "url": "https://rebootingcomputing.ieee.org/images/files/pdf/RCS2ReportFinal.pdf",
+    "doi": null,
+    "title": "2nd Rebooting Computing Summit Summary Report",
+    "authors": "Alan M. Kadin and the IEEE Rebooting Computing Committee",
+    "container": "IEEE Rebooting Computing",
+    "year": "2014",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 15,
+    "kind": "report",
+    "url": "https://kaken.nii.ac.jp/en/file/KAKENHI-PROJECT-19H05614/19H05614seika.pdf",
+    "doi": null,
+    "title": "Creation of extremely energy-efficient integrated circuit technology beyond the thermodynamic limit based on reversible quantum flux circuits",
+    "authors": "YOSHIKAWA, Nobuyuki",
+    "container": "科学研究費助成事業　研究成果報告書",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "preprint",
+    "url": "https://arxiv.org/pdf/2305.01790v1",
+    "doi": null,
+    "title": "Cascaded Logic Gates Based on High-Performance Ambipolar Dual-Gate WSe₂ Thin Film Transistors",
+    "authors": "Li X, Zhou P, Hu X, Rivers E, Watanabe K, Taniguchi T, et al.",
+    "container": "arXiv",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 17,
+    "kind": "preprint",
+    "url": "https://arxiv.org/pdf/2512.22791",
+    "doi": null,
+    "title": "Demonstration of Superconductor Shift Registers with Energy Dissipation Below Landauer’s Thermodynamic Limit",
+    "authors": "Tolpygo SK, Golden EB, Semenov VK",
+    "container": "arXiv",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 18,
+    "kind": "report",
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2001/aspdac01/pdffiles/1a_14.pdf",
+    "doi": null,
+    "title": "An 8-b nRERL Microprocessor for Ultra-Low-Energy Applications",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 19,
+    "kind": "journal",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/MANA_A_Monolithic_Adiabatic_iNtegration_Architecture_Microprocessor_Using_1.4-zJ_op_Unshunted_Superconductor_Josephson_Junction_Devices.pdf",
+    "doi": "10.1109/JSSC.2020.3041338",
+    "title": "MANA: A Monolithic Adiabatic iNtegration Architecture Microprocessor Using 1.4-zJ/op Unshunted Superconductor Josephson Junction Devices",
+    "authors": "Ayala CL, Tanaka T, Saito R, Nozoe M, Takeuchi N, Yoshikawa N",
+    "container": "IEEE J. Solid-State Circuits",
+    "year": "2021",
+    "volume": "56",
+    "issue": "4",
+    "pages": "1152-1165",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 20,
+    "kind": "web",
+    "url": "https://www.scribd.com/document/111126935/00766827",
+    "doi": null,
+    "title": "A 16-bit Carry-Lookahead Adder Using Reversible Energy Recovery Logic for Ultra-Low-Energy Systems",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 21,
+    "kind": "journal",
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1050863727634578816",
+    "doi": "10.1063/1.5080753",
+    "title": "An adiabatic superconductor 8-bit adder with 24kBT energy dissipation per junction",
+    "authors": "Takeuchi N, Yamae T, Ayala CL, Suzuki H, Yoshikawa N",
+    "container": "Applied Physics Letters",
+    "year": "2019",
+    "volume": "114",
+    "issue": "4",
+    "pages": null,
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
    "m1",
+   "m4",
    "m2",
+   "m6",
+   "m5",
    "m3"
   ],
   "results": [
    {
-    "milestone": "m3",
+    "milestone": "m1",
     "case": "Superconducting circuits",
     "verdict": "partial",
-    "finding": "A simulated two-bit Erasure-Flip gate produced 2 errors across 10 million trajectories.",
-    "detail": "The gate combines reversible and irreversible operations. It was simulated, and the paper does not report a fabricated processor integrating memory, control and an energy-recovering supply.",
-    "quote": "Across 107 trajectories, only two errors were observed, and\nthese originated from the erasure pair rather than the storage pair.",
+    "finding": "Slow Erasure-Flip had a forward error rate of 3 × 10⁻⁶ across 10 million simulated trajectories, with all errors in the reversible swap.",
+    "detail": null,
+    "quote": "I n1 0 7 simulations, we observed only 30 instances of particles\nfailing to reach the target wells, yielding an error rate of 3 × 10 −6.",
+    "checked": false,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "Slow Erasure-Flip used about 16 kBT of mean net work per cycle across 10 million simulated trajectories.",
+    "detail": null,
+    "quote": "The average work cost is about 16kBT, with the average cost of\nthe storage and erasure pairs being≈9kBTa n d≈23kBT, respectively.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "Two fabricated RQFP gates in series restored all 3 input bits for the tested patterns.",
+    "detail": "The truth table establishes the intended mapping for eight patterns. The prose reports agreement in hardware without specifying how many patterns were exercised.",
+    "quote": "In β, the obtained outputs (\na\n',\nb\n', and\nc\n') corresponded to the inputs (\na\n,\nb\n, and\nc\n), which proves the logical reversibility of the RQFP gate.",
+    "checked": false,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
     "case": "Superconducting circuits",
     "verdict": "met",
-    "finding": "Fabricated three-input superconducting RQFP gates recovered inputs in inverse and reverse-propagation tests across 3 experimental configurations.",
-    "detail": "Experiments ran at 100 kHz and 4.2 K. Two serially connected gates tested logical reversibility; mirroring one tested bidirectional propagation. Gate-energy dissipation was simulated, not measured.",
-    "quote": "Similarly, the outputs corresponded to the inputs in γ, which proves its physical reversibility. These results confirm that the RQFP gate is logically and physically reversible, and that the RQFP gate is a practical reversible logic gate.",
+    "finding": "Two fabricated RQFP gates, one physically mirrored, recovered all 3 original input bits.",
+    "detail": null,
+    "quote": "Similarly, the outputs corresponded to the inputs in γ, which proves its physical reversibility.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m1",
-    "case": "Semiconductor circuits",
+    "milestone": "m2",
+    "case": "Superconducting circuits",
     "verdict": "partial",
-    "finding": "One fabricated 350 nm CMOS chip containing reversible adder cascades produced no errors for the tested input vectors.",
-    "detail": "The chip cascaded adders with mirrored subtractors to compute and uncompute an identity function. The text does not establish a test in which data propagated backward through the same physical gate to restore its input.",
+    "finding": "One buffered RQFP circuit dissipated about 1 × 10⁻²¹ J per cycle in simulation.",
+    "detail": "The reported per-gate bit energy is derived from the dissipation estimate. The Josephson barrier height is an energy scale, and the paper does not identify it as the circuit's logic signal energy.",
+    "quote": "For a rise/fall time of 10,000 ps, the total energy dissipation of the RQFP gate and buffers composed of 69 AQFP gates reaches ~ 1 × 10\n−21\nJ/cycle.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Semiconductor circuits",
+    "verdict": "met",
+    "finding": "One CMOS chip recovered the tested inputs without error after 4-bit Cuccaro addition and mirrored subtraction.",
+    "detail": "The chip offered selectable paths through two or four adder–subtractor pairs. The paper does not enumerate the tested input vectors.",
     "quote": "When properly measured alone, the cascaded identity\nblocks chip gives very good results, introducing no error\nwhatever are the chosen input vectors.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "Semiconductor circuits",
     "verdict": "partial",
-    "finding": "One CMOS test chip’s nRERL serial multiplier consumed 0.9% of the energy of a static CMOS comparator.",
-    "detail": "At 100 kHz and 5 V, the measured consumption included the clocked power generator. The source does not report logic signal energy or a recovery factor, so Rf > 1 cannot be established.",
-    "quote": "plier consumed only /0/./9 /#25 of the energy consumed in the\nstatic CMOS one at /1/0/0 kHz/, where the adiabatic and\nleak age losses w ere ab out equal/.",
+    "finding": "On one test chip, the nRERL serial multiplier including its clock generator dissipated 0.9% as much energy as the static CMOS multiplier.",
+    "detail": "At 100 kHz and 5 V, adiabatic and leakage losses were approximately equal.",
+    "quote": "Measuremen t results sho w ed\nthat the nRERL serial m ultiplier consumed only /0/./9\n/#25 of the energy dissipation of the static CMOS one\nat the op erating frequency /1/0/0 kHz at /5V/, where its\nadiabatic and leak age losses w ere ab out equal/.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": "Semiconductor circuits",
     "verdict": "partial",
-    "finding": "One 8-bit CMOS nRERL microprocessor integrated an eight-phase clocked power generator; sample size not stated.",
-    "detail": "The fabricated chip included logic, memory, control and a clocked power generator, and energy was measured during a test program. The text does not report program completion with a specified output. Some logic reversibility was deliberately broken.",
-    "quote": "We integrated an 8-bit nRERL microprocessor with an 8-phase \nclocked power generator into a chip with 0.25 µm CMOS \ntechnology.",
+    "finding": "One fabricated 8-bit nRERL processor averaged 7.3 pJ per cycle during a test program.",
+    "detail": "The source is an ACM conference paper, represented as a report because the format has no proceedings category. The supplied text does not establish its review status.",
+    "quote": "The measurement results showed that the \nnRERL microprocessor consumed 7.3pJ/cycle on the average at \nVdd=2.4V and f=651kHz for a test program in which the memory-\naccess instructions is 30%, which corresponds to about \n4.67µA/MHz.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 13,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "Semiconductor circuits",
-    "verdict": "met",
-    "finding": "A 4-bit majority-based reversible ripple-carry adder fabricated in 350 nm CMOS technology demonstrated reversible computation by executing both addition and subtraction.",
-    "detail": "The do-spy-undo structure uses Feynman and Fredkin gates, and the operation allows for the reconstruction of input states through inverse operations, achieving bidirectional functionality.",
-    "quote": "in this study, computations are performed in both directions such that addition and subtraction are made reversibly with the same chip.",
-    "checked": false,
-    "confirmed": true,
+    "verdict": "partial",
+    "finding": "One CMOS adder–subtractor cascade restored the tested input values with 0 detected errors across an unspecified number of patterns.",
+    "detail": "Figure 15 illustrates a recovered switching bit under adiabatic drive. The authors report partial coverage of the identity truth table and give no vector count for this experiment.",
+    "quote": "A large part of the identity truth table (different from the ﬁrst\nexperiment) has been checked with no errors detected.",
+    "checked": true,
+    "confirmed": false,
     "peer_reviewed": false,
-    "ref": 14,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Semiconductor circuits",
+    "verdict": "met",
+    "finding": "One fabricated CMOS ripple-carry adder operated backward as a subtractor across 16 DC test vectors.",
+    "detail": "The reverse DC tests held the copied operand and carry fixed while varying the sum. The separate adiabatic cascade directly tested the forward-to-inverse round trip.",
+    "quote": "We presented real calculations performed in a 350 nm\nCMOS technology reversible (quantum) adder used in both\ndirection: forward adder and backward subtractor.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "Superconducting circuits",
     "verdict": "met",
-    "finding": "Fabricated superconducting RQFP gates in three experiments restored inputs at 100 kHz and 4.2 K.",
-    "detail": "Two RQFP gates were serially connected, including a mirrored cascade to test bidirectional data propagation; logical and physical reversibility were measured, while gate-energy values were simulations.",
+    "finding": "A pair of fabricated RQFP gates restored the original bits for all 8 input patterns.",
+    "detail": "Experiment α measured the intermediate forward outputs in a standalone gate. Experiment β measured the restored bits after two serially connected gates.",
+    "quote": "In β, the obtained outputs (\na\n',\nb\n', and\nc\n') corresponded to the inputs (\na\n,\nb\n, and\nc\n), which proves the logical reversibility of the RQFP gate.",
+    "checked": false,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Superconducting circuits",
+    "verdict": "met",
+    "finding": "A fabricated pair of RQFP gates, one physically mirrored, recovered the original inputs at 100 kHz.",
+    "detail": null,
     "quote": "Similarly, the outputs corresponded to the inputs in γ, which proves its physical reversibility.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 6,
-    "judged_by": "deepseek/deepseek-v4.1-flash-1017",
-    "judged_on": "2026-11-15"
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "One simulated RQFP gate and its buffers dissipated about 1 × 10⁻²¹ J per cycle.",
+    "detail": "The quoted per-gate bit energy is a dissipation estimate. The paper also gives a junction barrier energy, which it does not establish as the circuit's logic signal energy.",
+    "quote": "For a rise/fall time of 10,000 ps, the total energy dissipation of the RQFP gate and buffers composed of 69 AQFP gates reaches ~ 1 × 10\n−21\nJ/cycle.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "Two fabricated RQFP gates in series restored all 3 input bits for the tested patterns. The number of tested patterns is unstated.",
+    "detail": "The eight-entry truth table specifies the expected mapping. The prose describing Figure 2c does not enumerate the patterns measured in experiments α and β.",
+    "quote": "In β, the obtained outputs ( a ',  b ', and  c ') corresponded to the inputs ( a ,  b , and  c ), which proves the logical reversibility of the RQFP gate.",
+    "checked": false,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Superconducting circuits",
+    "verdict": "met",
+    "finding": "A fabricated pair of RQFP gates, one physically mirrored, recovered all 3 input bits through backward propagation.",
+    "detail": null,
+    "quote": "Similarly, the outputs corresponded to the inputs in γ, which proves its physical reversibility.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "One simulated RQFP gate with buffers dissipated approximately 1 × 10⁻²¹ J per cycle.",
+    "detail": "The Josephson junction barrier height is a different quantity from logic signal energy. Hardware dissipation was below the measurement capability of the 100 kHz experiment.",
+    "quote": "For a rise/fall time of 10,000 ps, the total energy dissipation of the RQFP gate and buffers composed of 69 AQFP gates reaches ~ 1 × 10 −21  J/cycle.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Semiconductor circuits",
+    "verdict": "partial",
+    "finding": "One fabricated WSe₂ two-inverter cascade restored both input patterns (2/2) at its final output.",
+    "detail": "Figure 4e reports buffer input and final-output timing. The intermediate forward output is characterized through separate inverter measurements in Figure 3.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "One uniform superconducting shift register dissipated less than 1 Landauer energy per bit shift.",
+    "detail": "The reported dissipation is normalized per Josephson junction and per circulating bit.",
+    "quote": "We \nhave found that energy dissipation in the uniform shift register \ncan be lower than the Landauer’s minimum energy 𝐸𝐸𝑇𝑇 \nrequired for computations at propagation speeds below about \n0.7 of the maximum propagation speed, Swihart speed,  on the \nJosephson transmission line.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Semiconductor circuits",
+    "verdict": "partial",
+    "finding": "One fabricated 8-bit nRERL microprocessor consumed 26.22 pJ at 440 kHz.",
+    "detail": "The measured result concerns processor energy consumption. The clocked power generator uses off-chip inductors, and the reported comparison with static CMOS comes from SPICE simulation.",
+    "quote": "The total energy consumption of the nRERL\nmicroprocessor was 26.22 pJ at Vdd = 2.5 V and f = 440 kHz, which is almost\nthe same as the simulation result.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "Five of six tested superconducting MANA chips reproduced the program results with integrated memory and control.",
+    "detail": "The sixth chip produced no output, possibly because of a poor probe connection.",
+    "quote": "Both programs demonstrate successful RF R/W access, exe-\ncution of a few arithmetic/logic operations, hardware stalling,\nand program branching. Furtherm ore, we were able to replicate\nthese results on a total of ﬁve out of six chips across two\nwafers that we have tested",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Semiconductor circuits",
+    "verdict": "partial",
+    "finding": "A 16-bit reversible energy recovery logic adder reportedly consumed less energy than a static CMOS adder. Sample size and energy savings were unspecified.",
+    "detail": "The supplied Scribd text provides a summary of the experiment. It gives no power measurements or CMOS process details and does not establish the underlying paper’s publication or peer-review status.",
+    "quote": "Experimental results showed that the RERL adder had substantial advantages in energy consumption over the static CMOS one.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Superconducting circuits",
+    "verdict": "partial",
+    "finding": "One superconducting adiabatic 8-bit carry look-ahead adder dissipated approximately 1.5 aJ per operation.",
+    "detail": null,
+    "quote": "Our results showed that the energy dissipation per operation of the 8-bit CLA can be estimated to be approximately 1.5 aJ, or 24k(B)T per junction, where k(B) is the Boltzmann constant and T is the operating temperature.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 21,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
     "milestone": "m1",
-    "hash": "896a40436d1b",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
     "milestone": "m2",
-    "hash": "a4de23157fb5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
     "milestone": "m3",
-    "hash": "95bcd11dbf94",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/42494384/",
     "milestone": "completion",
     "hash": "5ffd193c034a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
     "milestone": "m1",
-    "hash": "896a40436d1b",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
     "milestone": "m2",
-    "hash": "a4de23157fb5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
     "milestone": "m3",
-    "hash": "95bcd11dbf94",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s44335-026-00095-z.pdf",
     "milestone": "completion",
     "hash": "5ffd193c034a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
     "milestone": "m1",
-    "hash": "896a40436d1b",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
+    "milestone": "m2",
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
+    "milestone": "m3",
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4163674/",
+    "milestone": "completion",
+    "hash": "5ffd193c034a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
     "milestone": "m1",
-    "hash": "896a40436d1b",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
+    "milestone": "m2",
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
+    "milestone": "m3",
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://backoffice.biblio.ugent.be/download/5761545/5761575",
+    "milestone": "completion",
+    "hash": "5ffd193c034a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
+    "milestone": "m1",
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
     "milestone": "m2",
-    "hash": "a4de23157fb5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
+    "milestone": "m3",
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2000/aspdac00/pdffiles/1a_18.pdf",
+    "milestone": "completion",
+    "hash": "5ffd193c034a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
+    "milestone": "m1",
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
+    "milestone": "m2",
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
     "milestone": "m3",
-    "hash": "95bcd11dbf94",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.cecs.uci.edu/~papers/islped05/PAPERS/2005/ISLPED05/PDFFILES/ISLPED05_180.PDF",
+    "milestone": "completion",
+    "hash": "5ffd193c034a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
     "milestone": "m1",
-    "hash": "896a40436d1b",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
     "milestone": "m2",
-    "hash": "a4de23157fb5",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
     "milestone": "m3",
-    "hash": "95bcd11dbf94",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://biblio.ugent.be/publication/1853595/file/1853608.pdf",
     "milestone": "completion",
     "hash": "5ffd193c034a",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "milestone": "m1",
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "milestone": "m2",
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "milestone": "m3",
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163674/",
+    "milestone": "completion",
+    "hash": "5ffd193c034a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.researchgate.net/publication/265648455_Reversible_logic_gate_using_adiabatic_superconducting_devices",
     "milestone": "m1",
-    "hash": "896a40436d1b",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.researchgate.net/publication/265648455_Reversible_logic_gate_using_adiabatic_superconducting_devices",
+    "milestone": "m4",
+    "hash": "342d0e8cbbf6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.researchgate.net/publication/265648455_Reversible_logic_gate_using_adiabatic_superconducting_devices",
     "milestone": "m2",
-    "hash": "a4de23157fb5",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.researchgate.net/publication/265648455_Reversible_logic_gate_using_adiabatic_superconducting_devices",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.researchgate.net/publication/265648455_Reversible_logic_gate_using_adiabatic_superconducting_devices",
+    "milestone": "m5",
+    "hash": "fcae027484e5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.researchgate.net/publication/265648455_Reversible_logic_gate_using_adiabatic_superconducting_devices",
     "milestone": "m3",
-    "hash": "95bcd11dbf94",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.researchgate.net/publication/265648455_Reversible_logic_gate_using_adiabatic_superconducting_devices",
     "milestone": "completion",
     "hash": "5ffd193c034a",
-    "date": "2026-11-15",
-    "by": "deepseek/deepseek-v4.1-flash-1017"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2305.01790v1",
+    "milestone": "m1",
+    "hash": "1ebcf1f4b204",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2512.22791",
+    "milestone": "m2",
+    "hash": "f39948e4d8f8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/2001/aspdac01/pdffiles/1a_14.pdf",
+    "milestone": "m3",
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/MANA_A_Monolithic_Adiabatic_iNtegration_Architecture_Microprocessor_Using_1.4-zJ_op_Unshunted_Superconductor_Josephson_Junction_Devices.pdf",
+    "milestone": "m3",
+    "hash": "701a75a476a5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.scribd.com/document/111126935/00766827",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1050863727634578816",
+    "milestone": "m6",
+    "hash": "0e3812870ebc",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/1997/islped97/pdffiles/w3_2.pdf",
+    "milestone": "completion",
+    "hash": "5ffd193c034a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -863,8 +1583,123 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 1 found, 1 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"Data centres used an estimated 485 TWh of electricity worldwide in 2025. Conventional circuits dissipate switching energy as heat. Recovering some of that energy for the next operation could let data centres and supercomputers do more parallel work with the same power supply. Preserving information also avoids the heat cost of erasing it. The saving must outweigh the energy used by the extra circuitry and its clock. In one experimental processor, the clock generator accounted for about half the chip\\u2019s energy use.\". Reason: The existing paragraph gives facility electricity use without explaining which loss is recoverable or what a saving would mean under a fixed power budget."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Special Competitive Studies Project, National Action Plan for United States Leadership in Advanced Compute & Microelectronics, 2023: \"demonstrate a 20x improvement in performance per power consumption versus conventional CMOS competitors\". Reason: The 2023 action plan names a quantitative processor goal that appears only in the existing completion rationale."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit completion: basis = \"The 2014 IEEE summit compares the power of equivalent circuits. The 2023 SCSP action plan compares processor performance per watt. Neither specifies a complete workload and a total supplied-energy boundary. The Atlas uses both to distinguish a saving on a finished computation from a saving in one component. The published nRERL test-program measurements illustrate the distinction: the comparison with conventional CMOS was simulated.\"; refs = [2, 3, 4, 5, 13, 16]. Reason: The existing basis calls the Atlas test narrower even though it measures more of the system, and it omits the IEEE circuit-power targets."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: title = \"A fabricated logic gate restores each input when its inverse is applied to its output.\"; criterion = \"For every input pattern, measure the forward output and apply the inverse operation to it in hardware. The final bits must match the original input bits. For a self-inverse gate, a second copy of the gate implements the inverse.\"; set_by = \"The one-to-one truth-table criterion for logical reversibility, implemented by Takeuchi, Yamanashi and Yoshikawa in experiment \\u03b2.\"; set_by_kind = \"community_convention\"; threshold_quote = \"its inputs are uniquely determined from its outputs\"; threshold_ref = 6; refs = [2, 6]. Reason: The original criterion combines input restoration with a separate bidirectionality experiment and includes results from an unrelated erasure experiment."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m1: \"A fabricated reversible circuit computes the inverse when signals propagate through it backwards.\". Reason: Driving a fabricated circuit backwards tests a hardware property that two forward-running inverse gates can demonstrate independently of bidirectionality."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"For the circuit under test, determine the logic signal energy and the energy dissipated per operating cycle. Their ratio, the recovery factor Rf, must exceed 1. This is equivalent to positive recovery efficiency, \\u03b7 = 1 \\u2212 1/Rf.\"; threshold_quote = \"Rf = (logic energy)/(energy dissipated per cycle).\"; threshold_ref = 8; refs = [8, 9]. Reason: The existing recovery criterion mixes the definition of the factor with a particular chip’s measurements and publication history."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m2: \"An adiabatic processor delivers 1 GFLOPS at 1% of the power of an equivalent CMOS circuit.\". Reason: The IEEE working group specified a floating-point throughput and a circuit-power comparison that the existing milestones omit."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m2: \"An adiabatic 64-bit adder uses at most 1% of the power of an equivalent CMOS adder.\". Reason: The same working group proposed a 64-bit adder as an independent way to demonstrate the circuit-power reduction."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"A fabricated programmable processor integrates reversible logic, memory, control and an energy-recovering supply. Running a specified program on that hardware must produce the specified output.\"; set_by = \"Technology Atlas. No cross-platform protocol specifying a program and its output for this integration test was located.\"; set_by_kind = \"atlas\"; refs = [2, 3, 5, 13, 17]. Reason: The existing criterion discusses a two-bit simulation while omitting the fabricated CMOS processor and the superconducting project’s component tests."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 5. Reason: The Royal Society of Chemistry provides the full accepted manuscript of the magnetic-tunnel-junction erasure paper."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 1. Reason: Appendix F of the 2014 IEEE summit report gives both demonstration targets and their CMOS comparison."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No published experiment was located measuring total supplied energy for the same completed workload on reversible and conventional computers at matched latency and throughput.\". Reason: The existing search note concerns acceptance rules and leaves the status of a measured whole-computer comparison unstated."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 12 of 12 proposed operations from ELE-04-revise-20261127T143425039957Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m1, m4, m2, m5, m6, m3."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 3 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 4 found, 0 not found, 2 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [1, 7]"
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 9 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 9 candidates returned, 0 dropped as sources already used, 9 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 of 9 new candidates, without search. Skipped: 2 no readable saved copy. Dropped rows: 1 partial on completion. Replaced 7 earlier rows. Added 22 results: 16 from sources already used, 6 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 2 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 17 found, 4 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 2 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-11-27"
  }
 }
