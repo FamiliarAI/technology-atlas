@@ -313,12 +313,14 @@
  "page": {
   "id": "BIF-11",
   "title": "Haplotype-resolved genome assembly with uncertainty quantification",
-  "definition": "Haplotype-resolved assembly reconstructs each chromosome copy separately from DNA reads and assigns probabilities to unresolved alternatives, with lower total workflow cost than a matched method. It covers diploids (two chromosome sets), autopolyploids (extra sets from one species) and allopolyploids (sets from different species).",
+  "definition": "The goal is to reconstruct the DNA sequence of each chromosome copy from reads. Where several sequences fit the reads, or variants could belong to different copies, the assembly would report the alternatives and their probabilities. Phase specifies which variants occur together on one copy. The target includes diploids, with two chromosome sets, autopolyploids, with additional sets from one species, and allopolyploids, with sets derived from different species. The workflow would cost less than a method meeting the same sequence and phasing criteria.",
   "goal": {
-   "need": "In the HG002 benchmark study, assembly-based analysis recovered 2–7% more sequence than reference-based variant calling. Nevertheless, 3,172 regions spanning 38.8 Mb of its 6.0 Gb diploid assembly remained low confidence. Sample requirements also affect access: the hifiasm study reports that human ultra-long nanopore sequencing needs about 40 times the DNA input of the standard protocol.",
+   "need": "More than half of families tested by short-read genome sequencing for a suspected rare single-gene disorder remain without a diagnosis. In one human benchmark, assembly resolved 2–7% more sequence than reference-based variant calling. Two damaging variants in one gene can explain a recessive disorder if they affect opposite copies. When the reads fit either arrangement, probabilities checked against known phase would show how much weight to give that explanation. In polyploid crops, knowing which variants travel together helps breeders trace inherited traits.",
    "need_refs": [
+    18,
     1,
-    2
+    19,
+    6
    ],
    "figures": {
     "caption": "Assembly wall time for three human trio comparisons, reported on 4 February 2026.",
@@ -357,34 +359,43 @@
      "checked": true
     },
     {
-     "body": "hifiasm developers",
-     "year": "2026",
-     "quote": "There is an urgent need to develop algorithms to improve the accessibility of T2T genome assembly.",
-     "context": "T2T means telomere-to-telomere: reconstruction between the ends of a chromosome.",
-     "ref": 2,
-     "checked": true
-    },
-    {
      "body": "Vertebrate Genomes Project",
      "year": "2021",
      "quote": "more accurate and complete haplotype phasing, base-call accuracy, and resolution of long repetitive regions",
      "context": "Items in the project's list of areas needing improvement.",
      "ref": 4,
      "checked": true
+    },
+    {
+     "body": "Human Pangenome Reference Consortium",
+     "year": "2022",
+     "quote": "high-quality, cost-effective, diploid genome assemblies",
+     "context": "Semi-automated assembly of high-quality diploid human reference genomes states the consortium's goal for building a pangenome reference that represents human genetic diversity.",
+     "ref": 12,
+     "checked": true
+    },
+    {
+     "body": "Earth BioGenome Project Sequencing and Assembly Standards committee",
+     "year": "2026",
+     "quote": "High quality phased assembly of high heterozygosity and polyploid genomes",
+     "context": "Version 7.0 of the Report on Assembly Standards identifies this problem among those that limit how many species reach the reference standard.",
+     "ref": 5,
+     "checked": true
     }
    ]
   },
   "completion": {
    "title": "Independent replication combines phased complete assemblies, calibrated alternatives and lower total cost.",
-   "criterion": "An independent laboratory reproduces, for a real genome in each listed class, a workflow meeting the chromosome-completeness, QV >60 and phasing tests below. Alternative structures and phase assignments meet calibration endpoints specified in a published validation protocol using independent truth data. Total cost is lower than for a comparator meeting the same sequence and phasing tests, counting DNA extraction, library preparation, all sequencing and auxiliary data, computation and human curation. The validation protocol must set calibration bounds; no community-wide numerical bound was found.",
+   "criterion": "An independent laboratory reproduces the workflow on a real genome in each listed class. Each haplotype has all applicable telomeres, no sequence gaps, QV >60 and phase-block NG50 equal to chromosome NG50. Reported probabilities for alternative structures and phase assignments must meet bounds specified in a published protocol using independent truth data. Total cost must be lower than for a comparator meeting the same sequence and phasing criteria, counting DNA extraction, library preparation, sequencing, auxiliary data, computation and human curation for both workflows.",
    "set_by": "Technology Atlas; proposed composite demonstration, pending an externally published calibration protocol.",
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "Searches of VGP and EBP assembly standards, NHGRI planning documents, GIAB benchmark papers and polyploid uncertainty protocols found no joint completion criterion. External documents supply sequence and phasing thresholds, but no acceptance bound combining calibrated alternatives and total cost. This proposal retains those assembly thresholds and requires independent validation and a measured cost reduction; its calibration component remains incompletely specified.",
+   "basis": "The Earth BioGenome Project defines telomere-to-telomere sequence quality. The Vertebrate Genomes Project defines the Finished phase-block metric for genomes of about 1 Gb or larger. In human diploids, inheritance data have been used to check how often pairs of variants fall on opposite copies at different predicted probabilities. That test covers variant pairs. The joint test across genome classes is an Atlas proposal, and its calibration component still requires published acceptance bounds for both structural and phase alternatives.",
    "refs": [
-    4,
     5,
+    4,
+    19,
     6
    ],
    "threshold_checked": null
@@ -399,15 +410,14 @@
   "milestones": [
    {
     "id": "m1",
-    "title": "A genome reaches 1 Mb contig N50, chromosome-scale scaffolding and QV >40.",
-    "criterion": "Meet EBP's sufficient-material reference standard: contig N50 at least 1 Mb, chromosome-scale scaffold N50, error rate <10^-4, false duplication <5%, and >90% each for k-mer completeness, chromosome assignment, conserved-gene completeness/single-copy status and transcript mapping. N50 is the length at which half the assembly lies in sequences that long or longer. Chromosome-scale contigs replace 1 Mb for smaller chromosomes; biological exceptions apply to duplicated polyploid genes. On 4 February 2026, hifiasm reported QV 47.5/47.1 for HG002's two trio-phased haplotypes (one donor); this alone does not establish every condition.",
+    "title": "A reference assembly meets the EBP 6.C.Q40 standard, or C.C.Q40 when chromosome N50 is below 1 Mb.",
+    "criterion": "For a species with sufficient DNA and tissue, require contig N50 ≥1 Mb, chromosome-scale scaffold N50 and a base error rate <10⁻⁴. If chromosome N50 is below 1 Mb, require chromosome-scale contig N50. False duplications must be <5%. Each of four measures must exceed 90%: k-mer completeness, sequence assigned to candidate chromosomes, conserved single-copy genes complete and single-copy, and transcripts from the organism that map. Apply the EBP's stated biological exceptions to the conserved-gene measure, including genuine duplication in polyploids. N50 is the length at which sequences of that length or longer contain half the assembled bases.",
     "set_by": "EBP Sequencing and Assembly Standards committee, Report on Assembly Standards version 7.0, agreed on 31 January 2026; sufficient-material category.",
     "set_by_kind": "standards_body",
     "threshold_quote": "minimum reference standard of 6.C.Q40",
     "threshold_ref": 5,
     "refs": [
-     5,
-     2
+     5
     ],
     "status": "active",
     "replaced_by": [],
@@ -415,8 +425,8 @@
    },
    {
     "id": "m2",
-    "title": "A haplotype assembler infers a probability distribution over chromosome-copy assignments.",
-    "criterion": "Infer and sample a distribution over assignments of variants to chromosome copies while propagating uncertainty about read origin; phase probabilities follow sampled configuration frequencies. The 11 March 2026 pHapCompass preprint benchmarks 3,120 simulated read datasets, including diploid, autopolyploid and allopolyploid configurations. Experimental tests use one octoploid strawberry biosample, aggregated over seven chromosomes at 8× and 16× coverage. These are reference-aligned variant-phasing results; they establish neither gapless genome reconstruction nor independent probability calibration. The cited results are not peer reviewed.",
+    "title": "A phasing method estimates probabilities for alternative assignments of variants to chromosome copies.",
+    "criterion": "Using reads aligned across known variant sites, infer alternative assignments of the alleles to chromosome copies while accounting for uncertainty about which copy produced each read. Sample phase configurations by forward filtering and backward sampling. Estimate the probability of a phasing from the fraction of samples consistent with it.",
     "set_by": "pHapCompass developers, computational protocol in Methods and section 4.5; the criterion concerns inferred distributions, without a published calibration acceptance threshold.",
     "set_by_kind": "protocol",
     "threshold_quote": "In both models, the probability of a phasing is proportional to the number of consistent FFBS samples.",
@@ -430,37 +440,64 @@
    },
    {
     "id": "m3",
-    "title": "A genome assembly exceeds QV50, contig NG50 10 Mb and phase-block NG50 1 Mb.",
-    "criterion": "Meet the VGP-2020 continuity, phasing and base-accuracy thresholds: contig NG50 >10 Mb, scaffold NG50 equal to chromosome NG50, phase-block NG50 >1 Mb and QV >50 (error rate <10^-5). NG50 uses estimated genome length rather than assembled length. A 10 September 2021 preprint reports HG002 Hi-C hifiasm contig N50s of 57.6/44.9 Mb and haplotype Hamming errors of 0.89/0.99% (one donor). These measurements do not establish all four thresholds or either polyploid case; the cited version is not peer reviewed.",
+    "title": "An assembly exceeds QV50, 10 Mb contig NG50 and 1 Mb phase-block NG50 with chromosome-scale scaffolds.",
+    "criterion": "Require contig NG50 >10 Mb, scaffold NG50 equal to chromosome NG50, phase-block NG50 >1 Mb and base QV >50, corresponding to an estimated error rate <10⁻⁵. For each NG50, order the relevant sequences or blocks by length and find the length at which their cumulative span reaches half the estimated genome size. These are four selected VGP-2020 metrics.",
     "set_by": "Vertebrate Genomes Project, Table 1, VGP-2020 continuity, base-accuracy and phasing rows. Thresholds occur in a table. Their original scope is vertebrate genomes about 1 Gb or larger; application to plant polyploids extends that scope.",
     "set_by_kind": "community_convention",
-    "threshold_quote": null,
-    "threshold_ref": null,
+    "threshold_quote": "7.c.P6.Q50.C95",
+    "threshold_ref": 4,
     "refs": [
-     4,
-     7
+     4
     ],
     "status": "active",
     "replaced_by": [],
-    "threshold_checked": null
+    "threshold_checked": true
    },
    {
     "id": "m4",
-    "title": "A genome assembly is gapless at QV >60 with chromosome-scale phase-block NG50.",
-    "criterion": "Meet EBP's T2T conditions in every haplotype: all telomeres where applicable, no sequence gaps and QV >60 (estimated base error rate <10^-6), plus VGP's Finished phase-block NG50 equal to chromosome NG50. In the 6 August 2026 HG002 paper (one donor), 99.35% of 6.0 Gb had no detected errors, but nine ribosomal-DNA gaps spanned 31.1 Mb. Its title therefore does not establish this milestone. The cited autopolyploid simulations and allopolyploid variant-phasing experiments do not establish it either.",
+    "title": "Every haplotype is gapless at QV >60 with all applicable telomeres and chromosome-scale phase-block NG50.",
+    "criterion": "For every haplotype, require all telomere sequences where applicable, no sequence gaps and base QV >60, corresponding to an estimated error rate <10⁻⁶. Also require phase-block NG50 equal to chromosome NG50, the VGP Finished threshold for this metric. Report the phase-block measurement for each haplotype.",
     "set_by": "EBP version 7.0 T2T definition, combined with the VGP Table 1 Finished phasing row. The VGP metric was proposed for vertebrate genomes about 1 Gb or larger; application to plant polyploids extends that scope.",
     "set_by_kind": "community_convention",
     "threshold_quote": "all telomere sequences (where applicable), the absence of sequence gaps and a QV greater than 60",
     "threshold_ref": 5,
     "refs": [
      5,
-     4,
-     1,
-     6
+     4
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": true
+   },
+   {
+    "id": "m5",
+    "title": "Both copies of a diploid locus assemble separately and can be checked against finished clone sequences.",
+    "criterion": "Assemble the two haplotypes of a heterozygous diploid sample separately. At loci with independently finished clone sequence from the same individual, identify the corresponding haplotype scaffold for each clone, check contig order and orientation, and record nucleotide differences. The test concerns local separation of the two copies.",
+    "set_by": "Vinson and colleagues, diploid assembly protocol and validation using finished sequence from the same individual.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "For each finished clone, we identified the haploid scaffold to which it primarily aligns",
+    "threshold_ref": 20,
+    "refs": [
+     20
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m6",
+    "title": "An assembly graph retains alternative DNA sequences at an unresolved site.",
+    "criterion": "At a site with competing sequence reconstructions, the assembler outputs a graph in which the alternative paths spell out the candidate DNA sequences. The paths must be recoverable from the assembly output so their differences can be inspected.",
+    "set_by": "ALLPATHS-LG developers, assembly-graph representation in the protocol for reporting uncertainty in assemblies.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "whose edges are sequences and whose branches represent alternate choices",
+    "threshold_ref": 17,
+    "refs": [
+     17
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
    }
   ],
   "measures": [],
@@ -558,20 +595,6 @@
    {
     "id": 7,
     "kind": "preprint",
-    "url": "https://arxiv.org/html/2109.04785v1",
-    "doi": "10.48550/arXiv.2109.04785",
-    "title": "Robust haplotype-resolved assembly of diploid individuals without parental data",
-    "authors": "Cheng H, Jarvis ED, Fedrigo O, Koepfli KP, Urban L, Gemmell NJ, et al.",
-    "container": "arXiv",
-    "year": "2021",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "arxiv"
-   },
-   {
-    "id": 8,
-    "kind": "preprint",
     "url": "https://arxiv.org/abs/2512.04393",
     "doi": null,
     "title": "pHapCompass: Probabilistic Assembly and Uncertainty Quantification of Polyploid Haplotype Phase",
@@ -584,7 +607,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 9,
+    "id": 8,
     "kind": "preprint",
     "url": "https://arxiv.org/abs/2109.04785",
     "doi": null,
@@ -598,7 +621,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 10,
+    "id": 9,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
     "doi": "10.1093/hr/uhag048",
@@ -612,7 +635,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 11,
+    "id": 10,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
     "doi": "10.1016/j.xplc.2024.100856",
@@ -626,7 +649,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 12,
+    "id": 11,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
     "doi": "10.1111/pbi.70634",
@@ -640,7 +663,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 13,
+    "id": 12,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
     "doi": "10.1038/s41586-022-05325-5",
@@ -654,7 +677,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 14,
+    "id": 13,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
     "doi": "10.1186/s13059-026-03980-9",
@@ -668,7 +691,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 15,
+    "id": 14,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
     "doi": "10.1111/pbi.70695",
@@ -682,7 +705,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 16,
+    "id": 15,
     "kind": "journal",
     "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
     "doi": "10.1093/hr/uhag210",
@@ -696,7 +719,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 17,
+    "id": 16,
     "kind": "journal",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
     "doi": "10.1186/s13059-025-03482-0",
@@ -708,495 +731,1680 @@
     "issue": "1",
     "pages": null,
     "citation_source": "crossref"
+   },
+   {
+    "id": 17,
+    "kind": "journal",
+    "url": "https://www.pnas.org/doi/10.1073/pnas.1017351108",
+    "doi": "10.1073/pnas.1017351108",
+    "title": "High-quality draft assemblies of mammalian genomes from massively parallel sequence data",
+    "authors": "Gnerre S, MacCallum I, Przybylski D, Ribeiro FJ, Burton JN, Walker BJ, et al.",
+    "container": "Proc. Natl. Acad. Sci. U.S.A.",
+    "year": "2011",
+    "volume": "108",
+    "issue": "4",
+    "pages": "1513-1518",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 18,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11866955/",
+    "doi": "10.1016/j.ajhg.2025.01.002",
+    "title": "Advancing long-read nanopore genome assembly and accurate variant calling for rare disease detection",
+    "authors": "Negi S, Stenton SL, Berger SI, Canigiula P, McNulty B, Violich I, et al.",
+    "container": "The American Journal of Human Genetics",
+    "year": "2025",
+    "volume": "112",
+    "issue": "2",
+    "pages": "428-449",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 19,
+    "kind": "journal",
+    "url": "https://pure.rug.nl/ws/files/1181101576/s41588-023-01608-3.pdf",
+    "doi": "10.1038/s41588-023-01608-3",
+    "title": "Inferring compound heterozygosity from large-scale exome sequencing data",
+    "authors": "Guo MH, Francioli LC, Stenton SL, Goodrich JK, Watts NA, Singer-Berk M, et al.",
+    "container": "Nat Genet",
+    "year": "2024",
+    "volume": "56",
+    "issue": "1",
+    "pages": "152-161",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 20,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1182225/",
+    "doi": "10.1101/gr.3722605",
+    "title": "Assembly of polymorphic genomes: Algorithms and application to Ciona savignyi",
+    "authors": "Vinson JP, Jaffe DB, O'Neill K, Karlsson EK, Stange-Thomann N, Anderson S, et al.",
+    "container": "Genome Res.",
+    "year": "2005",
+    "volume": "15",
+    "issue": "8",
+    "pages": "1127-1135",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 21,
+    "kind": "journal",
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/pbi.70259",
+    "doi": "10.1111/pbi.70259",
+    "title": "Chromosome-scale haplotype-resolved genome assembly of the autotetraploid alfalfa cultivar Bolivia",
+    "authors": "Zhang H, Zhou L, Zhao H, Liang J, Liu Y, Wang C, et al.",
+    "container": "Plant Biotechnology Journal",
+    "year": "2025",
+    "volume": "23",
+    "issue": "11",
+    "pages": "4773-4775",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 22,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13680841/",
+    "doi": "10.12688/wellcomeopenres.28084.1",
+    "title": "The genome sequence of Triticum turgidum subsp. durum (Desf.) Husnot accession Hoh-501 (Poales: Poaceae)",
+    "authors": "Cockram J, Connell J, Horsnell R, Howell PM, Leigh FJ, Percival-Alwyn L, et al.",
+    "container": "Wellcome Open Res",
+    "year": "2026",
+    "volume": "11",
+    "issue": null,
+    "pages": "840",
+    "citation_source": "pubmed"
+   },
+   {
+    "id": 23,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032017/",
+    "doi": "10.1038/s41437-025-00803-8",
+    "title": "Mitigating assembly and switch errors in phased genomes of polar fishes reveals haplotype diversity in copy number of antifreeze protein genes",
+    "authors": "Moosman OW, Kelley JL, Bogan SN",
+    "container": "Heredity",
+    "year": "2026",
+    "volume": "135",
+    "issue": "3",
+    "pages": "174-186",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 24,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797741/",
+    "doi": "10.1186/s13059-023-03160-z",
+    "title": "Haplotype-resolved assembly of a tetraploid potato genome using long reads and low-depth offspring data",
+    "authors": "Serra Mari R, Schrinner S, Finkers R, Ziegler FMR, Arens P, Schmidt MHW, et al.",
+    "container": "Genome Biol",
+    "year": "2024",
+    "volume": "25",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 25,
+    "kind": "journal",
+    "url": "https://escholarship.org/content/qt1mp045v3/qt1mp045v3_noSplash_1ea754c575989cdc66e42c3b28e9e6bc.pdf",
+    "doi": "10.1101/gr.213462.116",
+    "title": "HapCUT2: robust and accurate haplotype assembly for diverse sequencing technologies",
+    "authors": "Edge P, Bafna V, Bansal V",
+    "container": "Genome Res.",
+    "year": "2017",
+    "volume": "27",
+    "issue": "5",
+    "pages": "801-812",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 26,
+    "kind": "journal",
+    "url": "https://www.researchgate.net/publication/379602283_De_novo_diploid_genome_assembly_using_long_noisy_reads",
+    "doi": "10.1038/s41467-024-47349-7",
+    "title": "De novo diploid genome assembly using long noisy reads",
+    "authors": "Nie F, Ni P, Huang N, Zhang J, Wang Z, Xiao C, et al.",
+    "container": "Nat Commun",
+    "year": "2024",
+    "volume": "15",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 27,
+    "kind": "journal",
+    "url": "https://research-portal.uu.nl/ws/files/266750353/s41597-025-05372-3.pdf",
+    "doi": "10.1038/s41597-025-05372-3",
+    "title": "Haplotype-resolved genome assembly of the tetraploid potato cultivar Désirée",
+    "authors": "Godec T, Beier S, Rodriguez-Granados NY, Sasidharan R, Abdelhakim L, Teige M, et al.",
+    "container": "Sci Data",
+    "year": "2025",
+    "volume": "12",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 28,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11082261/",
+    "doi": "10.1016/j.gpb.2023.08.001",
+    "title": "T2T-YAO: A Telomere-to-telomere Assembled Diploid Reference Genome for Han Chinese",
+    "authors": "He Y, Chu Y, Guo S, Hu J, Li R, Zheng Y, et al.",
+    "container": "Genomics, Proteomics &amp; Bioinformatics",
+    "year": "2023",
+    "volume": "21",
+    "issue": "6",
+    "pages": "1085-1100",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 29,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13084066/",
+    "doi": "10.1016/j.xplc.2025.101691",
+    "title": "The haplotype-resolved and near-telomere-to-telomere genome assembly for the autotetraploid alfalfa",
+    "authors": "Sod B, Jiang X, He F, Zeng X, Wang Y, Zheng Y, et al.",
+    "container": "Plant Communications",
+    "year": "2026",
+    "volume": "7",
+    "issue": "4",
+    "pages": "101691",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m5",
    "m1",
+   "m6",
    "m2",
    "m3",
    "m4"
   ],
   "results": [
    {
-    "milestone": "m1",
+    "milestone": "m5",
     "case": "Diploid",
     "verdict": "partial",
-    "finding": "HG002 trio-phased ONT assembly, one donor: haplotype QVs were 47.5 and 47.1.",
-    "detail": "Both haplotypes also exceeded 1 Mb contig N50, but the excerpt does not establish every required completeness, duplication, chromosome-assignment and transcript-mapping condition.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 2,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m3",
-    "case": "Diploid",
-    "verdict": "partial",
-    "finding": "HG002 trio-phased HiFi assembly, one donor: haplotype QVs were 53.8 and 53.0.",
-    "detail": "Both haplotypes had contig N50 above 10 Mb, but N50 does not establish NG50. The excerpt does not establish chromosome-scale scaffold NG50 or phase-block NG50 above 1 Mb.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 2,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m4",
-    "case": "Diploid",
-    "verdict": "partial",
-    "finding": "HG002 ultra-long-read assembly, one donor: 33 chromosomes were T2T at contig level.",
-    "detail": "The assembly was not shown to be gapless in every haplotype, and QV above 60 and chromosome-scale phase-block NG50 were not established.",
-    "quote": "For the trio-binning assembly of HG002, hifiasm (ONT) produced 33 T2T \nchromosomes at the contig level and 44 at the scaffold level, whereas \nVerkko produced 22 T2T contigs and 32 T2T scaffolds combining both \nONT ultra-long and PacBio HiFi reads.",
+    "finding": "In one human sample, HG002, hifiasm (ONT) reconstructed 2 haplotypes at the SMN1/SMN2 locus.",
+    "detail": null,
+    "quote": "hifiasm (ONT) successfully reconstructs both \nSMN1 and SMN2 using either ONT standard or ONT ultra-long simplex \nreads.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 2,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "Diploid",
     "verdict": "partial",
-    "finding": "HG002 assembly from one donor reached an estimated QV of 68.9.",
-    "detail": "The assembly has chromosome-scale continuity, but the supplied text does not establish every required completeness, duplication, gene and transcript-mapping threshold.",
-    "quote": "After polishing, QV increased from Q63.1 for the v0.7 assembly to Q68.9 for the v1.1 assembly (Q76.2 using 21-mers for comparison to other studies; note that smaller\nk\n-mers are less likely to be unique and therefore undercount assembly errors within repeats, so we prefer to report 31-mer statistics)",
-    "checked": true,
+    "finding": "In one HG002 trio assembly from standard ONT reads, the smaller haplotype contig N50 was 131.5 Mb.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 2,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": "Diploid",
     "verdict": "partial",
-    "finding": "HG002 assembly from one donor reached an estimated QV of 68.9.",
-    "detail": "The QV exceeds 50, but the supplied text does not establish all required contig, scaffold and phase-block NG50 thresholds.",
-    "quote": "After polishing, QV increased from Q63.1 for the v0.7 assembly to Q68.9 for the v1.1 assembly (Q76.2 using 21-mers for comparison to other studies; note that smaller\nk\n-mers are less likely to be unique and therefore undercount assembly errors within repeats, so we prefer to report 31-mer statistics)",
-    "checked": true,
+    "finding": "In one HG002 PacBio HiFi trio assembly, the lower haplotype base QV was 53.0.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 2,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Diploid",
     "verdict": "partial",
-    "finding": "HG002 assembly from one donor retained nine rDNA gaps.",
-    "detail": "The estimated assembly QV was 68.9, but the gaps prevent meeting the gapless requirement; chromosome-scale phase-block NG50 is not established in the supplied text.",
+    "finding": "In one HG002 ultra-long ONT trio assembly, hifiasm produced 33 gapless telomere-to-telomere contigs.",
+    "detail": "A telomere-to-telomere scaffold can contain gaps filled with Ns, so the scaffold count measures a different level of completeness.",
+    "quote": "For \nthe trio-binning assembly of HG002, hifiasm (ONT) produced 33 T2T \nchromosomes at the contig level and 44 at the scaffold level",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 2,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "In one diploid human sample, HG002, the separately assembled paternal CHRFAM7A copy carried a 2 bp deletion.",
+    "detail": "The orientation comparison used GRCh38 and CHM13.",
+    "quote": "HG002 PAT contains a common 2 bp frame-shifting deletion in exon 6 that is associated with increased risk of various neuropsychiatric disorders, but the recently duplicated, polymorphic nature of this locus complicates analysis.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "The reference assembly for one diploid human sample, HG002, reached consensus QV 68.9.",
+    "detail": "The authors used Merqury with 31-mers and report that this estimate misses some errors in repetitive and heterozygous sequence.",
+    "quote": "After polishing, QV increased from Q63.1 for the v0.7 assembly to Q68.9 for the v1.1 assembly",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Diploid",
+    "verdict": "met",
+    "finding": "In one diploid human sample, HG002, two candidate sequence paths were recovered from a tangled assembly graph.",
+    "detail": "The authors caution that the phasing between bubbles is likely inaccurate.",
+    "quote": "For these two (Chr 13 and Chr 22), two paths were generated, each using the shared paths and alternating in the bubble, but the phasing between bubbles is likely inaccurate.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "The assembly of one diploid human sample, HG002, reached consensus QV 68.9.",
+    "detail": null,
+    "quote": "After polishing, QV increased from Q63.1 for the v0.7 assembly to Q68.9 for the v1.1 assembly",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "The assembly of one diploid human sample, HG002, retained nine internal rDNA gaps.",
+    "detail": "The authors excluded the rDNA arrays from the high-confidence benchmark.",
     "quote": "These arrays include nine gaps (Ns) spanning 31.1 Mb, a resolved rDNA array on the paternal copy of Chr13 spanning 275.9 kb, and 2.4 Mb of rDNA sequence flanking the gaps",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "Diploid",
     "verdict": "met",
-    "finding": "pHapCompass sampled phase distributions in simulated diploid data; diploid samples were a subset of 2,160 same-origin samples.",
-    "detail": "The 2,160 samples include ploidies 2, 3, 4 and 6; the text does not give a separate diploid count. Results concern reference-aligned variant phasing.",
+    "finding": "pHapCompass estimated diploid SNP-pair phase uncertainty in a benchmark with 20 simulated replicates per configuration.",
+    "detail": "The diploid simulations are the ploidy-two subset of the same-species benchmark. The uncertainty section does not give a separate diploid draw count.",
     "quote": "In both\nmodels, the probability of a phasing is proportional to the number of consistent FFBS samples.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "Autopolyploid",
     "verdict": "met",
-    "finding": "pHapCompass sampled phase distributions across 2,160 simulated same-origin datasets, including autopolyploids.",
-    "detail": "The sample count includes diploid configurations. The models propagate read-assignment ambiguity; results concern reference-aligned variant phasing.",
-    "quote": "In both\nmodels, the probability of a phasing is proportional to the number of consistent FFBS samples.",
+    "finding": "pHapCompass evaluated autopolyploid SNP-pair uncertainty on the first five simulated samples using 10 FFBS runs.",
+    "detail": "The focused analysis used tetraploid and hexaploid simulations at mutation rate 0.01. The short-read analysis included only SNP pairs jointly covered by a read.",
+    "quote": "For each genotype pair, we reported the mean pairwise phasing uncertainty measured as the\naverage Hamming distance between posterior phasing samples (FFBS; 10 runs) for SNP pairs at lociℓ, ℓ′\nand the true phasing.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "Allopolyploid",
     "verdict": "met",
-    "finding": "pHapCompass sampled phase distributions on 960 simulated allopolyploid datasets and tested phasing on one strawberry biosample.",
-    "detail": "The strawberry results aggregate seven chromosomes at 8× and 16× coverage. These are reference-aligned variant-phasing results, without independent probability calibration.",
+    "finding": "pHapCompass benchmarked probabilistic allopolyploid SNP phasing with 10 simulated replicates per configuration.",
+    "detail": "The strawberry benchmark reports phasing blocks and read consistency. The paper gives no strawberry-specific posterior probability evaluation.",
     "quote": "In both\nmodels, the probability of a phasing is proportional to the number of consistent FFBS samples.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m1",
-    "case": "Diploid",
-    "verdict": "partial",
-    "finding": "HG002 Hi-C assembly, one donor: haplotype contig N50s were 57.6 and 44.9 Mb.",
-    "detail": "Haplotype QVs were 52.28 and 51.86. The source does not establish chromosome-scale scaffold N50 or all other EBP criteria.",
-    "quote": null,
-    "checked": null,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": "Diploid",
     "verdict": "partial",
-    "finding": "HG002 Hi-C assembly, one donor: haplotype QVs were 52.28 and 51.86.",
-    "detail": "Contig N50s were 57.6 and 44.9 Mb, but N50 is not NG50. The source does not establish the required contig NG50, scaffold NG50 or phase-block NG50.",
+    "finding": "Diploid pHapCompass-long simulations, with 20 replicates per configuration, averaged a block N50 of 1,923.322 SNPs at 40×.",
+    "detail": "Table G.4 averages across mutation rates and samples. The replicate count describes the simulation design.",
     "quote": null,
     "checked": null,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m4",
-    "case": "Diploid",
+    "milestone": "m3",
+    "case": "Autopolyploid",
     "verdict": "partial",
-    "finding": "HG002 Hi-C assembly, one donor: haplotype QVs were 52.28 and 51.86.",
-    "detail": "Both QVs fall below 60. Gapless chromosome assemblies, telomere completeness and chromosome-scale phase-block NG50 are not established.",
+    "finding": "Autotetraploid pHapCompass-long simulations, with 20 replicates per configuration, averaged a block N50 of 2,006.900 SNPs at 5×.",
+    "detail": "Table G.6 averages across mutation rates and samples. The replicate count describes the simulation design.",
     "quote": null,
     "checked": null,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Allopolyploid",
+    "verdict": "partial",
+    "finding": "In one allo-octoploid strawberry sample, pHapCompass-short reached a per-chromosome block N50 of 27 SNPs at 16×.",
+    "detail": "Table H.10 reports the maximum across the seven analyzed chromosome regions. Reads were aligned to a previously assembled reference subgenome.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "In one human sample (HG002), hifiasm assemblies span the GTF2IRD2 region on both haplotypes.",
+    "detail": null,
+    "quote": "Only haplotype-resolved and dual assemblies of hiﬁasm can go through this\nregion on both haplotypes and reveal the variations on this gene.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "Diploid",
     "verdict": "partial",
-    "finding": "Diploid pummelo GBY, one accession: haplotype 1 assembly achieved QV 62.",
-    "detail": "Both haplotypes have chromosome-scale scaffolds, high contig N50 and chromosome anchoring. The supplied text does not establish false duplication, k-mer completeness, single-copy status or transcript mapping against all required thresholds.",
-    "quote": "Second, base-level accuracy evaluation using Merqury [\n25\n] revealed quality values (QV) of 62 (GBY-hap1) and 64 (GBY-hap2) (\nTable S1\n), corresponding to nucleotide-level assembly accuracy of 99.99994% and 99.99997%.",
+    "finding": "Across two human samples, the smallest hifiasm Hi-C haplotype contig N50 was 41.7 Mb.",
+    "detail": "The human asmgene scores use GRCh38 as the reference. The reported gene duplication percentages do not establish a genome-wide false-duplication rate.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "Hifiasm illustrates alternative unitig routes in one schematic diploid graph with six overlaps.",
+    "detail": "The schematic labels unitigs and links without giving the candidate nucleotide sequences or identifying a sample locus.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one human sample (HG002), the larger haplotype Hamming error from hifiasm Hi-C phasing was 0.99%.",
+    "detail": "The fitted probabilities describe whether Hi-C pairs cross haplotypes. The paper reports Hamming error against parental markers for the resulting assembly.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one human sample (HG002), the lower of the two hifiasm Hi-C haplotype QVs was 51.86.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "Across two human samples, the highest hifiasm Hi-C haplotype QV was 52.28.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "One GBY pummelo accession yielded 2 separately assembled haplotypes.",
+    "detail": null,
+    "quote": "An initial assembly was constructed using hifiasm [\n23\n], which produced two haplotypes (GBY-hap1 and GBY-hap2) with total lengths of 348.96 and 347.20 Mb, contig N50 values of 38.58 and 32.57 Mb, and contig counts of 80 and 34, respectively.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one GBY pummelo accession, the lower of the two reported contig N50 values was 32.57 Mb.",
+    "detail": "Overall BUSCO completeness does not establish the complete-and-single-copy fraction. The reported HiFi and ONT remapping rates concern genomic reads.",
+    "quote": "The two haplotype assemblies presented contig N50 values of 38.58 and 32.57 Mb, completeness scores of 99.36% and 99.66%, and nucleotide accuracies of 99.99994% and 99.99997%, respectively.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one GBY pummelo accession, the lower haplotype base QV was 62.",
+    "detail": null,
+    "quote": "revealed quality values (QV) of 62 (GBY-hap1) and 64 (GBY-hap2)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one GBY pummelo accession, the haplotype with fewer complete telomeric regions had 15.",
+    "detail": null,
+    "quote": "Telomere characterization identified 15 complete telomeric regions in GBY-hap1 and 17 in GBY-hap2",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "For one autotetraploid Actinidia arguta accession, 94.21% of the assembly was anchored to pseudo-chromosomes.",
+    "detail": null,
+    "quote": "Using the interaction signals, we anchored 2.61 Gb (94.21%) of the contig sequences onto 116 pseudo-chromosomes",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "The assembly of one autotetraploid Actinidia arguta accession had a consensus QV of 62.31.",
+    "detail": null,
+    "quote": "The consensus quality value was estimated to be 62.31, indicating excellent consistency between the short reads and the final assembly.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "The assembly of one autotetraploid Actinidia arguta accession had an estimated base error rate of 5.87 × 10⁻⁷.",
+    "detail": null,
+    "quote": "The error rate of the assembly was evaluated as 5.87E−07.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
-    "case": "Autopolyploid",
+    "case": "Allopolyploid",
     "verdict": "partial",
-    "finding": "One autotetraploid Actinidia arguta accession had a haplotype-resolved assembly with contig N50 of 9.97 Mb.",
-    "detail": "The assembly was chromosome-scale, with QV 62.31 and 94.21% of contig sequence anchored. The supplied text does not establish all required measures, including false duplication, k-mer completeness, conserved-gene single-copy status and transcript mapping.",
-    "quote": "Using the Hifiasm program, we assembled a 2.77-Gb genome consisting of 3962 contigs with an N50 of 9.97 Mb.",
+    "finding": "One allotetraploid Zoysia japonica ‘Palisades’ assembly had 99% Merqury completeness.",
+    "detail": null,
+    "quote": "assembly evaluation by Merqury estimated 99% completeness with a consensus quality of 76.5",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m1",
+    "milestone": "m3",
     "case": "Allopolyploid",
     "verdict": "partial",
-    "finding": "Allotetraploid Zoysia japonica ‘Palisades’ (1 cultivar) had an assembly consensus QV of 76.5.",
-    "detail": "The assembly was scaffolded to chromosome scale and had 99% estimated completeness. The supplied text does not establish contig or scaffold N50, false duplication, chromosome-assignment percentage, conserved-gene single-copy status, or transcript-mapping percentage.",
-    "quote": "Gene space assessment by BUSCO identified 98.3% of conserved Poales orthologs genes, and assembly evaluation by Merqury estimated 99% completeness with a consensus quality of 76.5 (Table\nS3\n), confirming the high accuracy of the assembly.",
+    "finding": "One allotetraploid Zoysia japonica ‘Palisades’ assembly had consensus QV 76.5.",
+    "detail": null,
+    "quote": "assembly evaluation by Merqury estimated 99% completeness with a consensus quality of 76.5",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Allopolyploid",
+    "verdict": "partial",
+    "finding": "One allotetraploid Zoysia japonica ‘Palisades’ assembly retained gaps on 6 chromosomes.",
+    "detail": null,
+    "quote": "All chromosomes were gapless, except for five chromosomes in hap‐1 and one in hap‐2",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one diploid human, HG002, MHC variants in the separately assembled haplotypes were >99.99% concordant with the GIAB benchmark.",
+    "detail": null,
+    "quote": "in which variants were more than 99.99% concordant with the GIAB v4.2.1 benchmark.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one diploid human, HG002, approximately 98% of the curated assembly sequence was assignable to chromosomes.",
+    "detail": "The RefSeq analysis counts genes with transcript alignments. The criterion uses the percentage of individual transcripts that map.",
+    "quote": "Approximately 98% of the remaining sequence was assignable to the 22 autosomes and the X and Y sex chromosomes",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": "Diploid",
     "verdict": "partial",
-    "finding": "HG002 diploid assemblies from one donor had haplotype phase-block NG50s of approximately 10–30 Mb using trio HiFi or CLR data.",
-    "detail": "The reported phase-block NG50 exceeds 1 Mb, but the supplied text does not establish all four required thresholds together for one assembly. The Trio hifiasm assemblies were contig-only, and their QV is reported as 50 or higher, which does not establish QV strictly greater than 50.",
-    "quote": "Trios that used HiFi or CLR data had the largest NG50 haplotype phase blocks (approximately 10–30 Mb versus less than roughly 0.2–5.0 Mb; Fig.",
+    "finding": "The maternal assembly of one diploid human, HG002, reached 154.4 Mb scaffold NG50.",
+    "detail": null,
+    "quote": "the largest contig (62.9 and 81.6 Mb) and comparable scaffold (154.4 and 146.7 Mb) NG50s, close to the theoretical scaffold maximum",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "Across both haplotypes of one diploid human, HG002, zero chromosomes were telomere-to-telomere.",
+    "detail": null,
+    "quote": "Overall, although there was no chromosome that was T2T, most were near complete, with few errors in centromeres or missing telomeres.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "PHap assembly of one autotetraploid potato cultivar, HuaShu4, reached a contig N50 of 32.68 Mb.",
+    "detail": "Overall BUSCO completeness includes complete genes regardless of copy status. The reported genomic read mapping rates do not establish the fraction of transcripts that map.",
+    "quote": "This final assembly featured a contig N50 of 32.68 Mb",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 13,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": "Autopolyploid",
     "verdict": "partial",
-    "finding": "One autotetraploid potato cultivar, HuaShu4, yielded a haplotype-resolved assembly with contig N50 of 32.68 Mb.",
-    "detail": "The reported contig N50 uses assembled length and does not establish contig NG50. The text also does not establish scaffold NG50 equal to chromosome NG50, phase-block NG50 >1 Mb, or QV >50.",
-    "quote": "This final assembly featured a contig N50 of 32.68 Mb, which was approximately 7.69-fold, 1.74-fold, 5.31-fold, and 11.88-fold that of Otava [",
+    "finding": "PHap assembled one autotetraploid potato cultivar, HuaShu4, with a contig N50 of 32.68 Mb.",
+    "detail": "Contig N50 uses assembled span as its denominator. The parental k-mer result measures haplotype assignment accuracy.",
+    "quote": "This final assembly featured a contig N50 of 32.68 Mb",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "The assembly of one autotetraploid potato cultivar, HuaShu4, retained 174 sequence gaps.",
+    "detail": null,
+    "quote": "Moreover, the HuaShu4 assembly reached the T2T level with six gap-free chromosomes and a total of 174 gaps across the entire genome.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Allopolyploid",
+    "verdict": "partial",
+    "finding": "One allohexaploid kiwifruit assembly (ZK2) had a minimum haplotype contig N50 of 17.05 Mb.",
+    "detail": "The reported BUSCO completeness scores do not break down complete single-copy and duplicated hits. The reported collapse rates measure a different error from false duplication.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
     "ref": 14,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": "Allopolyploid",
     "verdict": "partial",
-    "finding": "One allohexaploid Actinidia valvata assembly had QV 64–65 across six haplotypes.",
-    "detail": "QV exceeds 50, but the text reports contig N50 rather than NG50 and does not establish phase-block NG50 or equality of scaffold and chromosome NG50.",
+    "finding": "One allohexaploid kiwifruit assembly (ZK2) reached a minimum haplotype QV of 64.",
+    "detail": null,
     "quote": "Merqury evaluation revealed that the six haplotypes achieved QV values ranging from 64 to 65, demonstrating high base‐level accuracy across the hexaploid assembly (Table\nS5\n).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 15,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m4",
-    "case": "Diploid",
-    "verdict": "partial",
-    "finding": "Rosa beggeriana haplotype-resolved assembly, sample size not stated: lower haplotype consensus QV was 66.52.",
-    "detail": "The paper reports gap-free chromosomes and 14 telomeres, but does not report phase-block NG50 or establish that all telomeres are present in each haplotype.",
-    "quote": "consensus\n quality\n value\n of\n 66.92\n (Hap1)\n and\n 66.52\n (Hap2).",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 16,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m4",
     "case": "Allopolyploid",
     "verdict": "partial",
-    "finding": "One allo-octoploid strawberry assembly had telomeric repeats at 106 of 112 chromosome ends.",
-    "detail": "The authors report a gapless assembly and k-mer-based QV of 65.1, but telomeric repeats were not found at six ends. The text does not establish phase-block NG50 equal to chromosome NG50 or QV above 60 for every haplotype.",
-    "quote": "Telomeric repeat motifs (“CCCTAAA”) were found in 106 out of 112 chromosome ends (Additional file 2: Fig. S6D).",
+    "finding": "One allohexaploid kiwifruit assembly (ZK2) reached a minimum haplotype QV of 64.",
+    "detail": "The reported 100% telomeric representation for three haplotypes refers to chromosomes capped at one or both ends.",
+    "quote": "Merqury evaluation revealed that the six haplotypes achieved QV values ranging from 64 to 65, demonstrating high base‐level accuracy across the hexaploid assembly (Table\nS5\n).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 17,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "One heterozygous Rosa beggeriana sample yielded 2 separately assembled haplotypes.",
+    "detail": null,
+    "quote": "yielding\n two\n distinct\n haplotypes\n consist\n of\n RbHap1\n (417.13\n Mb)\n and\n RbHap2\n (421.87\n Mb)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one Rosa beggeriana sample, the lower of the two haplotype consensus QVs was 66.52.",
+    "detail": null,
+    "quote": "consensus\n quality\n value\n of\n 66.92\n (Hap1)\n and\n 66.52\n (Hap2)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "For one Rosa beggeriana sample, the lower of the two haplotype consensus QVs was 66.52.",
+    "detail": null,
+    "quote": "consensus\n quality\n value\n of\n 66.92\n (Hap1)\n and\n 66.52\n (Hap2)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "The assembly report for one Rosa beggeriana sample identifies 14 telomeres.",
+    "detail": "The prose does not tabulate gap or telomere counts separately for Hap1 and Hap2.",
+    "quote": "All\n seven\n chromosomes\n are\n gap\n -free,\n with\n seven\n centromeres\n and\n 14\n telomeres\n determined",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Allopolyploid",
+    "verdict": "partial",
+    "finding": "The allo-octoploid strawberry EA78 assembly (n = 1 individual) reached 98.6% k-mer completeness.",
+    "detail": null,
+    "quote": "65.1 K-mer-based QV, 98.6% K-mer-based completeness",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Allopolyploid",
+    "verdict": "partial",
+    "finding": "The phased allo-octoploid strawberry EA78 assembly (n = 1 individual) reached k-mer QV 65.1.",
+    "detail": "Hamming error measures parental assignment accuracy and does not establish phase-block length.",
+    "quote": "65.1 K-mer-based QV",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Allopolyploid",
+    "verdict": "partial",
+    "finding": "Telomeric repeats were detected at 106 of 112 chromosome ends in allo-octoploid strawberry EA78 (n = 1 individual).",
+    "detail": null,
+    "quote": "Telomeric repeat motifs (“CCCTAAA”) were found in 106 out of 112 chromosome ends",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "Diploid",
+    "verdict": "met",
+    "finding": "In one diploid Ciona savignyi individual, contig order and orientation agreed with the matching clone sequence at all seven tested loci.",
+    "detail": "The validation set contained nine finished and five nearly finished Fosmids, with one clone per haplotype at each locus.",
+    "quote": "When compared with the sequence of each haplotype, the sequence of the Fosmid agrees with the order and orientation of contigs in the scaffold in every case, and in nine cases adjacent contigs overlap at their ends by a median of 25 base pairs.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "One haplotype-resolved assembly of autotetraploid alfalfa cultivar Bolivia had a contig N50 of 3.25 Mb.",
+    "detail": "QV 51.5 corresponds to an estimated base error rate of about 7.1 × 10⁻⁶. The reported Illumina read mapping rates measure genomic read alignment and cannot establish transcript mapping.",
+    "quote": "The genome assembly contained 11 803 contigs spanning 3.23 Gb, with a contig N50 of 3.25 Mb.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 21,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Allopolyploid",
+    "verdict": "partial",
+    "finding": "Allotetraploid durum wheat Hoh-501 (one specimen): 99.23% of the haplotype 1 reference assembly was assigned to chromosomes.",
+    "detail": "The reported 7.C.Q68 rating covers contiguity and consensus quality. RNA-seq data were generated, but the paper gives no transcript mapping percentage.",
+    "quote": "Most of the haplotype 1 assembly sequence (99.23%) was assigned to 14 chromosome-level scaffolds.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Diploid",
+    "verdict": "met",
+    "finding": "Across 13 antifreeze protein arrays studied, recoverable hifiasm graph paths at one unresolved Leptoclinus maculatus array differed by 64 gene copies.",
+    "detail": "The raw GFA retained the alternatives before bubble popping and duplicate purging. Links between the two sides of the bubble prevented reliable assignment of the paths to distinct haplotypes.",
+    "quote": "L. maculatus\nshowed both the highest copy number at a single translocated array and the greatest uncertainty in copy number, with a 64 copy difference between the assembly pathways of minimum and maximum AFP copy number (57% uncertainty).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 23,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m6",
+    "case": "Autopolyploid",
+    "verdict": "met",
+    "finding": "For one autotetraploid Altus potato plant, hifiasm retained alternative sequence paths in bubbles with at least 2 branches.",
+    "detail": "The qualifying output is the initial assembly graph. The final linear haplotigs used placeholder characters when neither branch could be phased.",
+    "quote": "Variation is represented by bubble structures in the graph, where a unitig branches into two or more other unitigs.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 24,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "HapCUT2 confidence-based pruning reduced mismatch error by 55.1% on chromosome 1 of one diploid human (NA12878).",
+    "detail": "The 11× PacBio test pruned 3.1% of covered variants. The reported reduction measures the effect of pruning on phasing accuracy.",
+    "quote": "By pruning 3.1% of covered variants, HapCUT2 achieved a 55.1% reduction in mismatch error rate.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 25,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "PECAT's Nanopore R10 dual assembly of HG002 (n = 1 diploid human) achieved phase-block NG50 of 63.8 Mb in the first contig set.",
+    "detail": "The HG002 primary/alternate PECAT assembly reached k-mer QV 50.1 only in the alternate set. The previously published HiFi-plus-Hi-C Hifiasm comparator exceeded both contiguity thresholds and QV50 by the k-mer estimate, and the paper gives no scaffold NG50 for it.",
+    "quote": "with 63.8/59.2 Mb in dual format only using Nanopore R10 (ultra-long) reads.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 26,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "The haplotype-resolved whole-genome assembly of one autotetraploid Désirée potato plant had an estimated base QV of 54.30.",
+    "detail": "Merqury estimated base QV using an Illumina read k-mer database.",
+    "quote": "The estimated QV values were 54.30 and 58.53 for the whole genome and chromosomes, \nrespectively.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 27,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Diploid",
+    "verdict": "partial",
+    "finding": "T2T-YAO, one Han Chinese male: both haplotypes were gapless, with a minimum consensus QV of 70.49.",
+    "detail": "Table 1 gives contig N50 and haplotype switch-error rates. The criterion requires a separate phase-block NG50 measurement for each haplotype.",
+    "quote": "as Q70.49 for Mat haplotype and Q72.28 for Pat haplotype",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 28,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Autopolyploid",
+    "verdict": "partial",
+    "finding": "The assembly of one autotetraploid alfalfa cultivar, Zhongmu-4, achieved an overall QV of 58.4.",
+    "detail": null,
+    "quote": "The assembly achieved an overall quality value score of 58.4",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 29,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf",
     "milestone": "m1",
-    "hash": "f6f6759913d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf",
     "milestone": "m2",
-    "hash": "ba2f1b583a64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf",
     "milestone": "m3",
-    "hash": "057c8bf91436",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf",
     "milestone": "m4",
-    "hash": "4f4094b3c867",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://compbio.hms.harvard.edu/publications/pdf/s41586-026-10105-6.pdf",
     "milestone": "completion",
-    "hash": "3f4b0f8475ad",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456413/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456413/",
     "milestone": "m1",
-    "hash": "f6f6759913d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456413/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456413/",
     "milestone": "m2",
-    "hash": "ba2f1b583a64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456413/",
     "milestone": "m3",
-    "hash": "057c8bf91436",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456413/",
     "milestone": "m4",
-    "hash": "4f4094b3c867",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13456413/",
     "milestone": "completion",
-    "hash": "3f4b0f8475ad",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2512.04393",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.04393",
     "milestone": "m1",
-    "hash": "f6f6759913d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2512.04393",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.04393",
     "milestone": "m2",
-    "hash": "ba2f1b583a64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.04393",
     "milestone": "m3",
-    "hash": "057c8bf91436",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.04393",
     "milestone": "m4",
-    "hash": "4f4094b3c867",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.04393",
     "milestone": "completion",
-    "hash": "3f4b0f8475ad",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2109.04785",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2109.04785",
     "milestone": "m1",
-    "hash": "f6f6759913d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2109.04785",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2109.04785",
     "milestone": "m2",
-    "hash": "ba2f1b583a64",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2109.04785",
     "milestone": "m3",
-    "hash": "057c8bf91436",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2109.04785",
     "milestone": "m4",
-    "hash": "4f4094b3c867",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2109.04785",
     "milestone": "completion",
-    "hash": "3f4b0f8475ad",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
     "milestone": "m1",
-    "hash": "f6f6759913d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
+    "milestone": "m3",
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13222484/",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
     "milestone": "m1",
-    "hash": "f6f6759913d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
+    "milestone": "m3",
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11211551/",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
     "milestone": "m1",
-    "hash": "f6f6759913d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
+    "milestone": "m3",
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13205874/",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
+    "milestone": "m1",
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
     "milestone": "m3",
-    "hash": "057c8bf91436",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668749/",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
+    "milestone": "m1",
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
     "milestone": "m3",
-    "hash": "057c8bf91436",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12955163/",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
+    "milestone": "m1",
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
     "milestone": "m3",
-    "hash": "057c8bf91436",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13398721/",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
+    "milestone": "m1",
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
+    "milestone": "m3",
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
     "milestone": "m4",
-    "hash": "4f4094b3c867",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://jf2.hep.com.cn/7daa1396126249b0a672962276c8b248.pdf?response-content-disposition=attachment%3B+filename%3D%22The+haplotype-resolved+T2T+genome+assembly+reveals+the+evolution+and+adaptation+mechanisms+of+cold+resistance+in+Rosa+beggeriana.pdf%22",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
+    "milestone": "m1",
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
+    "milestone": "m3",
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
     "milestone": "m4",
-    "hash": "4f4094b3c867",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11789339/",
+    "milestone": "completion",
+    "hash": "54373bb9c506",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1182225/",
+    "milestone": "m5",
+    "hash": "8098438dd979",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/pbi.70259",
+    "milestone": "m1",
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13680841/",
+    "milestone": "m1",
+    "hash": "9f4c79f71c44",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13032017/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10797741/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7961889/",
+    "milestone": "m6",
+    "hash": "297b5bfaff09",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://escholarship.org/content/qt1mp045v3/qt1mp045v3_noSplash_1ea754c575989cdc66e42c3b28e9e6bc.pdf",
+    "milestone": "m2",
+    "hash": "2c11f75b011f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.researchgate.net/publication/379602283_De_novo_diploid_genome_assembly_using_long_noisy_reads",
+    "milestone": "m3",
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://research-portal.uu.nl/ws/files/266750353/s41597-025-05372-3.pdf",
+    "milestone": "m3",
+    "hash": "8fde7c5499c9",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11082261/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13084066/",
+    "milestone": "m4",
+    "hash": "84c3111da1e3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -1258,8 +2466,128 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 0 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "definition = \"The goal is to reconstruct the DNA sequence of each chromosome copy from reads. Where several sequences fit the reads, or variants could belong to different copies, the assembly would report the alternatives and their probabilities. Phase specifies which variants occur together on one copy. The target includes diploids, with two chromosome sets, autopolyploids, with additional sets from one species, and allopolyploids, with sets derived from different species. The workflow would cost less than a method meeting the same sequence and phasing criteria.\". Reason: The current definition makes probability reporting and lower cost sound like properties of every haplotype-resolved assembly and leaves the meaning of an alternative unclear."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"More than half of families tested by short-read genome sequencing for a suspected rare single-gene disorder remain without a diagnosis. In one human benchmark, assembly resolved 2\\u20137% more sequence than reference-based variant calling. Two damaging variants in one gene can explain a recessive disorder if they affect opposite copies. When the reads fit either arrangement, probabilities checked against known phase would show how much weight to give that explanation. In polyploid crops, knowing which variants travel together helps breeders trace inherited traits.\". Reason: The current text quantifies missing sequence and DNA input but leaves out the clinical decision that depends on phase and the use of phased variants in crop breeding."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Human Pangenome Reference Consortium, 2022: \"high-quality, cost-effective, diploid genome assemblies\". Reason: The Human Pangenome Reference Consortium explicitly connects assembly quality and cost to the goal of representing human genetic diversity."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by Earth BioGenome Project Sequencing and Assembly Standards committee, 2026: \"High quality phased assembly of high heterozygosity and polyploid genomes\". Reason: The Earth BioGenome Project explicitly names polyploid phasing as a goal, filling a gap in the entry's institutional statements."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit completion: criterion = \"An independent laboratory reproduces the workflow on a real genome in each listed class. Each haplotype has all applicable telomeres, no sequence gaps, QV >60 and phase-block NG50 equal to chromosome NG50. Reported probabilities for alternative structures and phase assignments must meet bounds specified in a published protocol using independent truth data. Total cost must be lower than for a comparator meeting the same sequence and phasing criteria, counting DNA extraction, library preparation, sequencing, auxiliary data, computation and human curation for both workflows.\"; basis = \"The Earth BioGenome Project defines telomere-to-telomere sequence quality. The Vertebrate Genomes Project defines the Finished phase-block metric for genomes of about 1 Gb or larger. In human diploids, inheritance data have been used to check how often pairs of variants fall on opposite copies at different predicted probabilities. That test covers variant pairs. The joint test across genome classes is an Atlas proposal, and its calibration component still requires published acceptance bounds for both structural and phase alternatives.\"; refs = [5, 4, 20, 6]. Reason: The cross-reference to tests “below” obscures the exact assembly endpoints, and the basis omits an existing diploid phase-validation method that explains the remaining calibration gap."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"Both copies of a diploid locus assemble separately and can be checked against finished clone sequences.\". Reason: The existing milestones begin at chromosome-scale scaffolding and omit the earlier experimental test of whether the two copies of a locus assemble separately."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: title = \"A reference assembly meets the EBP 6.C.Q40 standard, or C.C.Q40 when chromosome N50 is below 1 Mb.\"; criterion = \"For a species with sufficient DNA and tissue, require contig N50 \\u22651 Mb, chromosome-scale scaffold N50 and a base error rate <10\\u207b\\u2074. If chromosome N50 is below 1 Mb, require chromosome-scale contig N50. False duplications must be <5%. Each of four measures must exceed 90%: k-mer completeness, sequence assigned to candidate chromosomes, conserved single-copy genes complete and single-copy, and transcripts from the organism that map. Apply the EBP's stated biological exceptions to the conserved-gene measure, including genuine duplication in polyploids. N50 is the length at which sequences of that length or longer contain half the assembled bases.\"; threshold_quote = \"minimum reference standard of 6.C.Q40\"; threshold_ref = 5; refs = [5]. Reason: The HG002 quality values are results, and the small-genome exception depends specifically on chromosome N50 being below 1 Mb."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after m1: \"An assembly graph retains alternative DNA sequences at an unresolved site.\". Reason: The entry jumps to probabilities for variant phase without a milestone for preserving competing DNA sequences in the assembly itself."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: title = \"A phasing method estimates probabilities for alternative assignments of variants to chromosome copies.\"; criterion = \"Using reads aligned across known variant sites, infer alternative assignments of the alleles to chromosome copies while accounting for uncertainty about which copy produced each read. Sample phase configurations by forward filtering and backward sampling. Estimate the probability of a phasing from the fraction of samples consistent with it.\"; threshold_quote = \"In both models, the probability of a phasing is proportional to the number of consistent FFBS samples.\"; threshold_ref = 6; refs = [6]. Reason: The existing criterion mixes the inference test with simulation counts and strawberry results and leaves unclear that the inferred assignments concern variants at known sites."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: title = \"An assembly exceeds QV50, 10 Mb contig NG50 and 1 Mb phase-block NG50 with chromosome-scale scaffolds.\"; criterion = \"Require contig NG50 >10 Mb, scaffold NG50 equal to chromosome NG50, phase-block NG50 >1 Mb and base QV >50, corresponding to an estimated error rate <10\\u207b\\u2075. For each NG50, order the relevant sequences or blocks by length and find the length at which their cumulative span reaches half the estimated genome size. These are four selected VGP-2020 metrics.\"; threshold_quote = \"7.c.P6.Q50.C95\"; threshold_ref = 4; refs = [4]. Reason: The existing criterion includes results measured with N50 even though the VGP threshold uses NG50, and it lacks the table's exact threshold notation."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: title = \"Every haplotype is gapless at QV >60 with all applicable telomeres and chromosome-scale phase-block NG50.\"; criterion = \"For every haplotype, require all telomere sequences where applicable, no sequence gaps and base QV >60, corresponding to an estimated error rate <10\\u207b\\u2076. Also require phase-block NG50 equal to chromosome NG50, the VGP Finished threshold for this metric. Report the phase-block measurement for each haplotype.\"; threshold_quote = \"all telomere sequences (where applicable), the absence of sequence gaps and a QV greater than 60\"; threshold_ref = 5; refs = [5, 4]. Reason: The current criterion embeds verdicts about HG002 and polyploid studies that belong with the results and obscure the two standards being applied."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove statement 1. Reason: The hifiasm statement expresses the software developers' priority for their own algorithm, while this section records goals set by bodies with standing."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 12 of 12 proposed operations from BIF-11-revise-20261127T134057136187Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: completion, m5, m1, m6, m2, m3, m4."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 4 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 7 found, 0 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [7]"
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "definition is 555 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 12 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 14 candidates returned, 0 dropped as sources already used, 14 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 11 of 14 new candidates, without search. Skipped: 3 no readable saved copy. Dropped rows: 1 not relevant. Replaced 20 earlier rows. Added 58 results: 48 from sources already used, 10 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 8 from Crossref, 1 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 47 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 1 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-14"
+  "results_run": "2026-11-27"
  }
 }
