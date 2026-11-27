@@ -307,10 +307,11 @@
   "title": "Transferable probabilistic eruption forecasting",
   "definition": "A fixed method estimates the probability that an instrumented volcano will erupt within 48 hours and outperforms a constant eruption-rate forecast on future observations at volcanoes excluded from development. The capability covers magmatic eruptions, which emit new magma, and phreatic eruptions, driven by steam.",
   "goal": {
-   "need": "Local forecasting models need recorded eruptions from which to learn; the seismic archive below illustrates their scarcity. At Whakaari, the eruption on 9 December 2019 killed 22 tourists and guides and severely injured 26 others. Quantified eruption likelihood informs volcano-access decisions and disaster response.",
+   "need": "The 2019 Whakaari eruption killed 22 tourists and guides and severely injured 26 others. At many volcanoes, local records offer little basis for learning warning signs. In one seismic archive, 11 of 24 volcanoes had just one recorded eruption. Observatories can draw on experience elsewhere, but experts may choose different volcanoes for comparison. Probabilities learned from other sites could help authorities weigh the disruption of closing access against the danger of leaving it open. Protecting visitors depends on communicating the warning and acting in time.",
    "need_refs": [
     1,
-    2
+    2,
+    7
    ],
    "figures": {
     "caption": "Seismic eruption records in Ardid and colleagues’ 2025 study",
@@ -351,6 +352,14 @@
      "context": "Passage from the programme’s mission statement.",
      "ref": 4,
      "checked": true
+    },
+    {
+     "body": "U.S. Geological Survey Volcano Hazards Program",
+     "year": "2022",
+     "quote": "Probabilistic forecasting through refining construction of Bayesian event trees and expert elicitation supported by worldwide databases on volcano unrest and eruptive activity.",
+     "context": "Scientific Target 2 of the 2022–2026 strategic science plan calls for using worldwide records to assign probabilities to possible outcomes of volcanic unrest. It leaves the forecast horizon and the test of performance at a new volcano open.",
+     "ref": 8,
+     "checked": true
     }
    ]
   },
@@ -379,7 +388,7 @@
    {
     "id": "m1",
     "title": "Local eruption probabilities achieve logarithmic skill above 0 on a withheld eruption.",
-    "criterion": "For an eruption excluded from forecast-model and probability-calibration training, a local forecast attains scaled logarithmic skill >0 against a constant eruption-rate probability. At Whakaari, a phreatic volcano, Dempsey and colleagues reported 0.33 over 2 December 2019 to 18 December 2019; six earlier eruptions supplied training and the eruption on 9 December 2019 was withheld. This is retrospective evidence.",
+    "criterion": "Withhold an eruption from both local model training and probability calibration. On the test interval containing that eruption, score each issued probability against whether an eruption occurred in the following 48 hours. Scaled logarithmic skill must exceed 0 relative to a constant probability based on the local eruption rate, with both forecasts scored at the same issue times.",
     "set_by": "Community forecast-verification convention, implemented by Dempsey and colleagues in equations (5)–(6). Their published application concerns Whakaari’s phreatic eruptions.",
     "set_by_kind": "community_convention",
     "threshold_quote": "a reference of 0 for models that perform as well as one uninformed by data",
@@ -394,7 +403,7 @@
    {
     "id": "m2",
     "title": "Transferred forecasts discriminate pre-eruptive periods at withheld volcanoes with AUC above 0.5.",
-    "criterion": "Without training on the target volcano’s eruptions, a model distinguishes the 48 hours before eruption from non-eruptive intervals with area under the receiver operating characteristic curve (AUC) >0.5. Ardid and colleagues reported AUC 0.81 for the magmatic pool (9 volcanoes, 16 eruptions) and 0.80 for the phreatic pool (6 volcanoes, 15 eruptions). Their tests used full-record normalization, excluded effusive episodes and produced scores rather than probabilities. Rey-Devesa and colleagues evaluated six eruptive datasets from five volcanoes, including effusive activity; this does not establish the same whole-volcano AUC test.",
+    "criterion": "Withhold each target volcano in turn from feature selection and model training. Apply its transferred model to its archived record. Across the held-out forecasts in the eruption-mechanism pool, vary the score threshold and compare windows followed by an eruption within 48 hours with windows followed by no eruption within 48 hours. The area under the receiver operating characteristic curve must exceed 0.5.",
     "set_by": "Community discrimination reference of AUC=0.5, explicitly applied to leave-one-volcano-out forecasting by Ardid and colleagues. This is a discrimination test, without an operational acceptance threshold.",
     "set_by_kind": "community_convention",
     "threshold_quote": "a reference AUC of 0.5, which denotes no discrimination of eruptions.",
@@ -410,7 +419,7 @@
    {
     "id": "m3",
     "title": "A frozen transferred model discriminates future pre-eruptive periods with AUC above 0.5.",
-    "criterion": "A model frozen before deployment, with target-volcano eruptions excluded from training, achieves AUC >0.5 on future eruptive and non-eruptive observations using a 48-hour eruption window. Inputs and preprocessing use only information available at issue time. This tests prospective discrimination before probability skill. The local Whakaari deployment from February 2020 to August 2021 recorded three false positives and no eruptions. The follow-up published on 26 August 2026 evaluated transferred forecasts at five volcanoes using past observations.",
+    "criterion": "Freeze the model before deployment, with target-volcano eruptions excluded from training. Issue scores on future observations using only inputs and preprocessing information available at each issue time. Evaluate windows followed by an eruption within 48 hours and windows followed by no eruption within 48 hours. The area under the receiver operating characteristic curve must exceed 0.5.",
     "set_by": "Atlas minimum combining the published frozen-model prospective test and AUC=0.5 reference. Searches found no externally specified acceptance criterion combining prospective testing with cross-volcano transfer.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
@@ -424,13 +433,29 @@
     "status": "active",
     "replaced_by": [],
     "threshold_checked": null
+   },
+   {
+    "id": "m4",
+    "title": "A monitoring signal recurs before multiple eruptions and is rarer during non-eruptive periods.",
+    "criterion": "Compare the same signal in archived monitoring records before multiple eruptions and during periods of non-eruptive unrest or repose. The pattern must recur before eruptions and be distinguishable from the background by its lower frequency during non-eruptive periods.",
+    "set_by": "The recurrence and background comparison used by Ardid and colleagues and specified for forecasting precursors by Dempsey and colleagues.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "a pre-eruptive feature that correlates across multiple eruptions is also differentiable from non-eruptive repose periods.",
+    "threshold_ref": 9,
+    "refs": [
+     9,
+     2
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
    }
   ],
   "measures": [],
   "not_found": [
    "No prospective evaluation establishing transferred discrimination or probability skill on both eruptive and non-eruptive future observations was located for either tracked mechanism.",
    "No magmatic result matching the local 48-hour logarithmic-skill test was located in the checked studies.",
-   "The USGS Volcano Hazards Program strategic science plan for 2022–2026 and its PDF could not be opened."
+   "No National Academies, USGS or IAVCEI statement disputing the value or feasibility of transferable 48-hour eruption probabilities was located."
   ],
   "references": [
    {
@@ -530,242 +555,460 @@
     "issue": "1",
     "pages": null,
     "citation_source": "crossref"
+   },
+   {
+    "id": 8,
+    "kind": "report",
+    "url": "https://pubs.usgs.gov/circ/1492/cir1492.pdf",
+    "doi": "10.3133/cir1492",
+    "title": "The Volcano Hazards Program: Strategic Science Plan for 2022–2026",
+    "authors": "Mandeville CW, Cervelli PF, Avery VF, Wilkins AM",
+    "container": "Circular",
+    "year": "2022",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 9,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/s41467-022-29681-y",
+    "doi": "10.1038/s41467-022-29681-y",
+    "title": "Seismic precursors to the Whakaari 2019 phreatic eruption are transferable to other eruptions and volcanoes",
+    "authors": "Ardid A, Dempsey D, Caudron C, Cronin S",
+    "container": "Nat Commun",
+    "year": "2022",
+    "volume": "13",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 10,
+    "kind": "journal",
+    "url": "https://iris.unipa.it/retrieve/e3ad8923-4cc0-da0e-e053-3705fe0a2b96/De%20Moor.pdf",
+    "doi": "10.1016/j.epsl.2016.02.056",
+    "title": "Short-period volcanic gas precursors to phreatic eruptions: Insights from Poás Volcano, Costa Rica",
+    "authors": "de Moor JM, Aiuppa A, Pacheco J, Avard G, Kern C, Liuzzo M, et al.",
+    "container": "Earth and Planetary Science Letters",
+    "year": "2016",
+    "volume": "442",
+    "issue": null,
+    "pages": "218-227",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 11,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/s41467-025-66256-z",
+    "doi": "10.1038/s41467-025-66256-z",
+    "title": "Jerk, a promising tool for early warning of volcanic eruptions",
+    "authors": "Beauducel F, Roult G, Ferrazzini V, Peltier A, Jousset P, Boissier P, et al.",
+    "container": "Nat Commun",
+    "year": "2025",
+    "volume": "16",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m4",
    "m1",
    "m2",
    "m3"
   ],
   "results": [
    {
+    "milestone": "m4",
+    "case": "Magmatic eruptions",
+    "verdict": "partial",
+    "finding": "Across five magmatic eruptive periods, the seismic classifier’s pre-eruptive score rose before onset. It labeled <5% of windows pre-eruptive in a separate Bezymianny unrest month.",
+    "detail": "The <5% figure describes classifier outputs during unrest. The paper does not report how often an identically defined precursor occurred across the pre-eruptive records.",
+    "quote": "The performance was >95% of data interpreted as unrest and the remaining <5% as a pre-eruptive state, which might be due to VT swarms recorded during that period",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Phreatic eruptions",
+    "verdict": "partial",
+    "finding": "For one Mount St. Helens phreatic eruption, the seismic classifier identified the pre-eruptive state several days before onset.",
+    "detail": null,
+    "quote": "and several days in the best case, like Volcán de Colima or Mount St. Helens;",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
     "milestone": "m2",
     "case": "Magmatic eruptions",
     "verdict": "partial",
-    "finding": "At Mt. Etna, one magmatic dataset, the model identified the pre-eruptive state at least 10–15 hours before eruption.",
-    "detail": "The retrospective evaluation reports lead time, not 48-hour AUC. It left one dataset out at a time; two datasets came from Bezymianny, so leaving out a dataset did not always exclude the target volcano from training.",
-    "quote": "Upon observing our case studies, we notice that the model determines the beginning of the pre-eruptive state between at least 10–15 h before the beginning of the eruption in the worst case, which is the lava fountains at Mt. Etna, and several days in the best case, like Volcán de Colima or Mount St. Helens;",
+    "finding": "Held-out classification covered five magmatic datasets. At Etna, the classifier identified the pre-eruptive state 10–15 h before the lava fountains.",
+    "detail": "The study used dataset-specific z-score normalization and reported state probabilities and confusion matrices. The Etna lead time describes detection of a labeled state.",
+    "quote": "between at least 10–15 h before the beginning of the eruption in the worst case, which is the lava fountains at Mt. Etna",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "Phreatic eruptions",
     "verdict": "partial",
-    "finding": "At Mount St. Helens, one phreatic dataset, the model identified the pre-eruptive state several days before eruption.",
-    "detail": "The retrospective evaluation left the target dataset out of training but reports lead time rather than AUC for the 48 hours before eruption.",
-    "quote": "Upon observing our case studies, we notice that the model determines the beginning of the pre-eruptive state between at least 10–15 h before the beginning of the eruption in the worst case, which is the lava fountains at Mt. Etna, and several days in the best case, like Volcán de Colima or Mount St. Helens;",
+    "finding": "On one held-out Mount St. Helens phreatic eruption record, the transferred classifier identified the pre-eruptive state several days before onset.",
+    "detail": null,
+    "quote": "and several days in the best case, like Volcán de Colima or Mount St. Helens;",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m1",
+    "milestone": "m4",
     "case": "Phreatic eruptions",
     "verdict": "partial",
-    "finding": "At Whakaari, one withheld phreatic eruption had a 48-hour forecast probability up to 400 times the background.",
-    "detail": "The forecast was evaluated retrospectively under pseudo-prospective conditions, with the December 2019 eruption withheld from training. The supplied text does not report its scaled logarithmic skill against the constant eruption-rate forecast.",
-    "quote": "When applied pseudo-prospectively in the 48 h prior to the December 2019 eruption, it indicated an eruption probability up to 400 times higher than the background.",
+    "finding": "Whakaari’s seismic warning system anticipated six of seven archived eruptions.",
+    "detail": "The paper cites earlier results on recurring seismic bursts and displacement seismic amplitude ratio. Its own frequency comparison concerns the model-derived warning state.",
+    "quote": "The first model, an optimized warning system, could anticipate six out of seven eruptions at the cost of 14 warning days each year.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 2,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m2",
-    "case": "Magmatic eruptions",
-    "verdict": "met",
-    "finding": "Transferred forecasts for 9 magmatic volcanoes and 16 eruptions achieved AUC 0.81.",
-    "detail": "Whole-volcano cross-validation used a 48-hour eruption window. Full-record normalization could leak future information; effusive episodes were excluded, and outputs were scores rather than probabilities.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
+    "milestone": "m1",
     "case": "Phreatic eruptions",
     "verdict": "met",
-    "finding": "Transferred forecasts for 6 phreatic volcanoes and 15 eruptions achieved AUC 0.80.",
-    "detail": "Whole-volcano cross-validation used a 48-hour eruption window. Full-record normalization could leak future information; outputs were scores rather than probabilities.",
-    "quote": null,
-    "checked": null,
+    "finding": "Whakaari’s calibrated 48-hour forecasts achieved scaled logarithmic skill of 0.33 on a test interval containing one withheld eruption.",
+    "detail": "The paper treats the catalog as phreatic for forecasting, while stating that the December 2019 eruption’s origin remains unclear.",
+    "quote": "If restricted to the period around the December 2019 eruption (2 to 18 December, to coincide with elicitation), then\n\\(F{S}_{0}\\)\n= − 0.70, and scaled forecast skills for conditional and calibrated probabilities are − 0.02 and 0.33, respectively.",
+    "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Magmatic eruptions",
-    "verdict": "partial",
-    "finding": "Retrospective transferred forecasts for 9 magmatic volcanoes and 16 eruptions achieved AUC 0.81.",
-    "detail": "The evaluation was pseudo-prospective, not a frozen model tested on future observations. Full-record normalization also incorporated future data.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 2,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m3",
     "case": "Phreatic eruptions",
     "verdict": "partial",
-    "finding": "Retrospective transferred forecasts for 6 phreatic volcanoes and 15 eruptions achieved AUC 0.80.",
-    "detail": "The evaluation was pseudo-prospective, not a frozen model tested on future observations. Full-record normalization also incorporated future data.",
-    "quote": null,
-    "checked": null,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Phreatic eruptions",
-    "verdict": "partial",
-    "finding": "At Whakaari, prospective testing recorded 3 false positives and no eruptions.",
-    "detail": "The model was trained on Whakaari eruptions, so it was not transferred to a withheld volcano. With no eruptions during testing, prospective discrimination and AUC could not be assessed.",
+    "finding": "Whakaari’s live forecast generated three false-positive warnings over 18 months with no eruptions.",
+    "detail": "Regional earthquakes triggered all three warnings. The authors evaluated the subsequent filtering changes retrospectively.",
     "quote": "There were no eruptions in this period, and therefore, the discussion is limited to the three false positives that occurred.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 2,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Magmatic eruptions",
+    "verdict": "met",
+    "finding": "The same high-frequency seismic features strengthened before 3 magmatic eruptions and were less prominent in non-eruptive windows.",
+    "detail": "The study does not report feature-specific occurrence rates.",
+    "quote": "Later, these same features are seen to strengthen prior to an eruption at the unobserved target volcano (Augustine).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Phreatic eruptions",
+    "verdict": "partial",
+    "finding": "The seismic-amplitude trigger achieved AUC 0.74 in the phreatic pool of 15 eruptions at 6 volcanoes.",
+    "detail": "The benchmark was tuned using the archived record, and the pooled AUC does not establish event-by-event recurrence.",
+    "quote": "Seismic amplitude models are most sensitive to phreatic eruptions (AUC = 0.74, Fig.\n2b\n)",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Magmatic eruptions",
+    "verdict": "partial",
+    "finding": "At Bezymianny, the local 48-hour classifier achieved AUC 0.77 in leave-one-eruption-out tests. The local eruption count is unstated.",
+    "detail": null,
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Phreatic eruptions",
+    "verdict": "partial",
+    "finding": "Across 2 phreatic-pool sites with local 48-hour classifiers, Whakaari achieved leave-one-eruption-out AUC 0.89.",
+    "detail": "The text does not give the eruption count for either local test series.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Magmatic eruptions",
+    "verdict": "met",
+    "finding": "Transferred 48-hour forecasts achieved AUC 0.81 across the magmatic pool of 16 eruptions at 9 withheld volcanoes.",
+    "detail": "Preprocessing used full-record normalization. The criterion specifies exclusion from feature selection and training for this archived test.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Phreatic eruptions",
+    "verdict": "met",
+    "finding": "Transferred 48-hour forecasts achieved AUC 0.80 across the phreatic pool of 15 eruptions at 6 withheld volcanoes.",
+    "detail": "Preprocessing used full-record normalization. The criterion specifies exclusion from feature selection and training for this archived test.",
+    "quote": "Seismic amplitude models are most sensitive to phreatic eruptions (AUC = 0.74, Fig.\n2b\n), though less sensitive than the corresponding ML model (AUC = 0.8).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Phreatic eruptions",
+    "verdict": "met",
+    "finding": "Across five Whakaari phreatic eruptions, pre-eruption nDSAR median matches to the 2019 pattern exceeded the 90th percentile of non-eruptive matches.",
+    "detail": "The authors also rotated the reference pattern among all five Whakaari eruptions and found that the signal remained distinguishable from repose. Separation was weaker when phreatic eruptions at Ruapehu and Tongariro were included.",
+    "quote": "Figure\n3a\nshows that the nDSAR median archetype has very high correlation values for the other four Whakaari eruptions, all exceeding the distribution 90th percentile when compared to correlation over more than 40 years of non-eruptive data.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Phreatic eruptions",
+    "verdict": "met",
+    "finding": "At Poás (14 phreatic eruptions, 80 gas measurements), elevated lake-gas SO2/CO2 was about 3.1 times as frequent within 36 hours before an eruption as in non-eruptive windows.",
+    "detail": "The frequency ratio is calculated from Table 1. The counts are gas measurements, so multiple readings can precede the same eruption. Campaign measurements during subsequent repose consistently found SO2/CO2 below 0.5.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Magmatic eruptions",
+    "verdict": "met",
+    "finding": "At Piton de la Fournaise, Jerk alarms had a 14% false-positive rate across 14 non-eruptive unrest episodes, compared with 24 events classified as eruptions.",
+    "detail": "The 24-event eruption sample includes one gas-emitting fissure opening. The paper does not give a separate lava-emitting-only rate.",
+    "quote": "After 10 years of operational experience, our Jerk tool performance is evaluated as 22 successful alarms before 24 eruptions, 2 false negatives (alarm too late), 2 false positives (intrusions without eruption), and 12 true negatives (seismic swarm not followed by an alarm, an eruption, or an intrusion),",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://ddempsey.github.io/papers/2025-ardid-ergodic-seismic-precursors-transfer-learning/",
+    "milestone": "m4",
+    "hash": "e99f61cd19d3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://ddempsey.github.io/papers/2025-ardid-ergodic-seismic-precursors-transfer-learning/",
     "milestone": "m1",
-    "hash": "18d57a8aa5c2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "905ff1693e3d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ddempsey.github.io/papers/2025-ardid-ergodic-seismic-precursors-transfer-learning/",
     "milestone": "m2",
-    "hash": "338db3cb55f1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "827369bbb0db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ddempsey.github.io/papers/2025-ardid-ergodic-seismic-precursors-transfer-learning/",
     "milestone": "m3",
-    "hash": "4a39ef5b8db6",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "7fcd31ddc648",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ddempsey.github.io/papers/2025-ardid-ergodic-seismic-precursors-transfer-learning/",
     "milestone": "completion",
     "hash": "895454daff5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1342468/full",
+    "milestone": "m4",
+    "hash": "e99f61cd19d3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1342468/full",
     "milestone": "m1",
-    "hash": "18d57a8aa5c2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "905ff1693e3d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1342468/full",
     "milestone": "m2",
-    "hash": "338db3cb55f1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "827369bbb0db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1342468/full",
     "milestone": "m3",
-    "hash": "4a39ef5b8db6",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "7fcd31ddc648",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1342468/full",
     "milestone": "completion",
     "hash": "895454daff5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://link.springer.com/article/10.1007/s00445-022-01600-5",
+    "milestone": "m4",
+    "hash": "e99f61cd19d3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1007/s00445-022-01600-5",
     "milestone": "m1",
-    "hash": "18d57a8aa5c2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
-    "milestone": "m1",
-    "hash": "18d57a8aa5c2",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
-    "milestone": "m2",
-    "hash": "338db3cb55f1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
-    "milestone": "m3",
-    "hash": "4a39ef5b8db6",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
-    "milestone": "completion",
-    "hash": "895454daff5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "905ff1693e3d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1007/s00445-022-01600-5",
     "milestone": "m2",
-    "hash": "338db3cb55f1",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "827369bbb0db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1007/s00445-022-01600-5",
     "milestone": "m3",
-    "hash": "4a39ef5b8db6",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "7fcd31ddc648",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://link.springer.com/article/10.1007/s00445-022-01600-5",
     "milestone": "completion",
     "hash": "895454daff5a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
+    "milestone": "m4",
+    "hash": "e99f61cd19d3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
+    "milestone": "m1",
+    "hash": "905ff1693e3d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
+    "milestone": "m2",
+    "hash": "827369bbb0db",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
+    "milestone": "m3",
+    "hash": "7fcd31ddc648",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11861682/",
+    "milestone": "completion",
+    "hash": "895454daff5a",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-022-29681-y",
+    "milestone": "m4",
+    "hash": "e99f61cd19d3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://iris.unipa.it/retrieve/e3ad8923-4cc0-da0e-e053-3705fe0a2b96/De%20Moor.pdf",
+    "milestone": "m4",
+    "hash": "e99f61cd19d3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-025-66256-z",
+    "milestone": "m4",
+    "hash": "e99f61cd19d3",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -832,8 +1075,93 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 1 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"The 2019 Whakaari eruption killed 22 tourists and guides and severely injured 26 others. At many volcanoes, local records offer little basis for learning warning signs. In one seismic archive, 11 of 24 volcanoes had just one recorded eruption. Observatories can draw on experience elsewhere, but experts may choose different volcanoes for comparison. Probabilities learned from other sites could help authorities weigh the disruption of closing access against the danger of leaving it open. Protecting visitors depends on communicating the warning and acting in time.\". Reason: The reference to an archive does not quantify the local data shortage or explain how transfer could change an access decision."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by U.S. Geological Survey Volcano Hazards Program, 2022: \"Probabilistic forecasting through refining construction of Bayesian event trees and expert elicitation supported by worldwide databases on volcano unrest and eruptive activity.\". Reason: Scientific Target 2 connects probabilistic forecasts to evidence from other volcanoes more directly than the program’s general mission statement."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 2. Reason: USGS Circular 1492 is available in full, including the text of Scientific Target 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No National Academies, USGS or IAVCEI statement disputing the value or feasibility of transferable 48-hour eruption probabilities was located.\". Reason: The agency and society materials reviewed address forecast limitations without taking a position against the transfer goal."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"A monitoring signal recurs before multiple eruptions and is rarer during non-eruptive periods.\". Reason: The existing milestones start with probability forecasts and skip the earlier demonstration that a candidate warning signal recurs preferentially before eruptions."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: criterion = \"Withhold an eruption from both local model training and probability calibration. On the test interval containing that eruption, score each issued probability against whether an eruption occurred in the following 48 hours. Scaled logarithmic skill must exceed 0 relative to a constant probability based on the local eruption rate, with both forecasts scored at the same issue times.\". Reason: The current criterion includes a Whakaari result and leaves the forecast horizon implicit."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"Withhold each target volcano in turn from feature selection and model training. Apply its transferred model to its archived record. Across the held-out forecasts in the eruption-mechanism pool, vary the score threshold and compare windows followed by an eruption within 48 hours with windows followed by no eruption within 48 hours. The area under the receiver operating characteristic curve must exceed 0.5.\". Reason: The published test withholds whole volcanoes during feature selection and training and reports discrimination across a pool, details obscured by the two study summaries."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"Freeze the model before deployment, with target-volcano eruptions excluded from training. Issue scores on future observations using only inputs and preprocessing information available at each issue time. Evaluate windows followed by an eruption within 48 hours and windows followed by no eruption within 48 hours. The area under the receiver operating characteristic curve must exceed 0.5.\". Reason: The local deployment history and retrospective follow-up obscure which observations qualify for the prospective test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 8 of 8 proposed operations from GEO-10-revise-20261127T124708222075Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m4, m1, m2, m3."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 2 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 4 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 3 candidates returned, 0 dropped as sources already used, 3 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 3 of 3 new candidates, without search. Skipped: none. Dropped rows: none. Replaced 14 earlier rows. Added 22 results: 19 from sources already used, 3 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 15 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-11-27"
  }
 }
