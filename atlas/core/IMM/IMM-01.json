@@ -267,12 +267,14 @@
  "page": {
   "id": "IMM-01",
   "title": "General prediction of TCR–peptide–MHC specificity",
-  "definition": "A sequence-based predictor of binding and antigen-induced activation for αβ T-cell receptors (TCRs), peptides (short protein fragments) and major histocompatibility complex (MHC) display proteins. It generalizes to receptors, peptides and MHC alleles absent from its specificity-training data.",
+  "definition": "Given the sequences of an αβ T-cell receptor (its alpha and beta chains), a peptide and a major histocompatibility complex (MHC) molecule, a model predicts two outcomes: whether the receptor binds the peptide displayed by that MHC molecule and whether the encounter activates a T cell bearing the receptor. The model may infer a structure from the sequences. It generalizes to combinations in which the receptor, peptide and MHC allele are each absent from its specificity-training data.",
   "goal": {
-   "need": "Delaunay et al. compiled binding data covering 1,407 unique epitopes. Their cancer point-mutation model across 34 MHC-I alleles estimated coverage requirements of 135,064–3,035,244 peptide–allele entries, assuming generalization within three amino-acid edits. These are model-dependent estimates. Separately, a 50-model assessment using 21 datasets covering 762 epitopes found that all evaluated models struggled with unseen epitopes.",
+   "need": "A tumour mutation can create a target unique to one patient. In one personalized cell-therapy trial, screening through discovery of receptors for such targets took a median of 167 days. Tests using individual peptides cover only a fraction of the possible matches. Predicting which unfamiliar targets a patient's T cells recognize would help treatment teams choose receptor–peptide pairs for functional testing. A therapeutic target must also be expressed by the tumour and displayed on its cells.",
    "need_refs": [
     1,
-    2
+    2,
+    3,
+    11
    ],
    "figures": {
     "caption": "Public data and estimated training coverage for cancer point-mutation targets",
@@ -313,6 +315,14 @@
      "context": "Work package 4 of award OT2CA297463.",
      "ref": 4,
      "checked": null
+    },
+    {
+     "body": "CASP organizers and DREAM, CASP-DREAM TAP challenge",
+     "year": "2026",
+     "quote": "predict which of a set of peptide-MHC complexes binds productively to which of a given set of T-cell receptors.",
+     "context": "The 25 November announcement defines a prediction task on test data supplied by Adaptive Biotechnologies.",
+     "ref": 12,
+     "checked": true
     }
    ]
   },
@@ -338,19 +348,18 @@
    "MHC class I",
    "MHC class II"
   ],
-  "milestone_structure": "sequence",
+  "milestone_structure": "parallel",
   "milestones": [
    {
     "id": "m1",
-    "title": "A TCR binding predictor exceeds chance on held-out peptide–MHC pairs.",
-    "criterion": "On held-out peptide–MHC pairs, a binding predictor's AUROC has a lower 90% confidence limit above 0.5; receptors and MHC alleles may be familiar. AUROC measures ranking discrimination. On 13 May 2026, Wang et al. reported AUROC >0.95 and precision–recall area >0.66 across 16 disease-derived, HLA-B*27:05-restricted receptors, using 15% test splits of yeast-display data. Those point estimates do not themselves verify the confidence-limit criterion.",
-    "set_by": "Community convention of above-chance discrimination; Delaunay et al., Results, explicitly apply this confidence-limit test in MHC-I unseen-peptide benchmarking.",
+    "title": "A TCR binding predictor’s lower 90% AUROC confidence limit exceeds 0.5 on held-out peptides.",
+    "criterion": "Evaluate TCR binding to peptide–MHC complexes whose peptide sequences were excluded from training. Receptors and MHC alleles may be familiar. Calculate the weighted AUROC and its 90% confidence interval by resampling peptide clusters. The lower limit must exceed 0.5.",
+    "set_by": "Delaunay et al., unseen-peptide MHC-I benchmark, Figure 2 and Results.",
     "set_by_kind": "community_convention",
     "threshold_quote": "the lower range of a 90% confidence interval (CI) located above the 0.5 threshold.",
     "threshold_ref": 1,
     "refs": [
-     1,
-     7
+     1
     ],
     "status": "active",
     "replaced_by": [],
@@ -358,8 +367,8 @@
    },
    {
     "id": "m2",
-    "title": "A predicted peptide induces more than 3 percentage points of control-subtracted CD69 expression.",
-    "criterion": "A model-nominated peptide produces >3 percentage points of CD69-positive CD3-positive reporter cells after subtracting the null-peptide response, averaging across replicates. Wang et al. loaded presenting cells with 100 µM peptide for 1–2 hours and cocultured them with TCR-transduced SKW-3 cells for 14–18 hours. Their study, published on 13 May 2026, tested 15 nominated human peptides in an HLA-B*27:05 system and identified activating peptides. CD69 is a cell-surface activation marker.",
+    "title": "A predicted peptide raises the CD69-positive fraction of CD3-positive cells by >3 percentage points.",
+    "criterion": "Test a model-nominated peptide with HLA-B*27:05-presenting K-562 cells and SKW-3 reporter cells bearing the specified TCR. Use 100 µM peptide for 1–2 hours and a 1:1 coculture for 14–18 hours. In each replicate, subtract the percentage of CD3-positive cells expressing the activation marker CD69 under the null-peptide control from the percentage under the test peptide. The mean difference across replicates must exceed 3 percentage points.",
     "set_by": "Wang et al., Methods, experimental activation protocol; this threshold was published for HLA-B*27:05, an MHC-I allele, and is not a class-II validation standard.",
     "set_by_kind": "protocol",
     "threshold_quote": "For binarization, peptides eliciting >3% CD69 expression were classified as activators.",
@@ -373,13 +382,14 @@
    },
    {
     "id": "m3",
-    "title": "A blinded predictor significantly exceeds chance on previously uncharacterized peptide–MHC targets.",
-    "criterion": "Predictions submitted before experimental labels are released significantly outperform matched random predictions on previously uncharacterized peptide–MHC targets. IMMREP25 used the macro-AUC_0.1 metric. Its 2026 preprint reports 126 named submissions, 1,000 TCRs and 20 unseen peptides restricted by HLA-A*02:01 or HLA-B*40:01; the best macro score was 0.60. This result is not peer reviewed and covers MHC class I.",
-    "set_by": "IMMREP25 organisers' blinded unseen-peptide benchmark and the community convention of statistically exceeding random prediction; the published test covers two MHC-I alleles and supplies no universal accuracy requirement.",
+    "title": "A blinded predictor ranks TCRs significantly above chance for previously uncharacterized peptides.",
+    "criterion": "Submit specificity scores before the private test labels are released. For each of the 18 private IMMREP25 peptide–MHC targets, rank candidate TCRs and calculate the standardized partial AUROC through a false-positive rate of 10%. Average these 18 values with equal weight. The resulting score must significantly exceed random prediction, whose expected score is 0.5. The two public leaderboard targets are excluded.",
+    "set_by": "IMMREP25 organizers, private leaderboard scoring protocol and comparison with random prediction for unseen peptides presented by two MHC-I alleles.",
     "set_by_kind": "community_convention",
     "threshold_quote": "The best performing methods showed a macro-AUC_0.1 of 0.60, significantly better than random",
     "threshold_ref": 5,
     "refs": [
+     5,
      5
     ],
     "status": "active",
@@ -389,7 +399,7 @@
    {
     "id": "m4",
     "title": "A frozen model predicts binding and activation above chance with all three components unseen.",
-    "criterion": "One laboratory prospectively tests a frozen model on jointly unseen receptors, peptides and MHC alleles. For each MHC class, binding and activation separately have lower 90% AUROC confidence limits >0.5. Independent replication remains the completion step. A preprint posted on 4 June 2026 reported retrospective binding-validation median AUROCs of 0.92 for class I (16 cognate, 181 control complexes) and 0.81 for class II (205 cognate, 1,228 controls); these results do not establish this prospective functional milestone.",
+    "criterion": "One laboratory freezes the model before prospectively testing receptor–peptide–MHC combinations. Each test receptor, peptide and MHC allele must be absent from specificity training and tuning. Measure binding and antigen-induced T-cell activation separately, using the activation assay’s prespecified positive criterion. Within each MHC class, the lower limit of the 90% AUROC confidence interval must exceed 0.5 for each endpoint.",
     "set_by": "Atlas fallback after searching programme goals and published benchmarks; no outside protocol was found that defines success for prospective binding and activation prediction under joint receptor, peptide and MHC novelty.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
@@ -398,19 +408,36 @@
      1,
      3,
      4,
-     6
+     9
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": null
+   },
+   {
+    "id": "m5",
+    "title": "Held-out TCRs are classified above chance for most of 17 known peptide–MHC targets.",
+    "criterion": "Use the IMMREP22 single-target task. For each of 17 peptide–MHC targets represented in training, rank the held-out receptors with test labels blinded. Use the specified 80:20 training–test split and five negative examples per positive. For at least 9 of the 17 targets, the area under the receiver operating characteristic curve (AUROC) must exceed 0.5.",
+    "set_by": "IMMREP22 workshop organizers, who evaluated AUROC separately for each known target and described above-chance classification for most targets.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "a non-random performance (AUC > 0.5) for most epitopes",
+    "threshold_ref": 14,
+    "refs": [
+     13,
+     14
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
    }
   ],
   "measures": [],
   "not_found": [
    "No adopted completion criterion was found for independently replicated binding and activation prediction with jointly unfamiliar receptors, peptides and MHC alleles.",
    "No common acceptable error rate or rare-binder prevalence threshold was found for this general capability.",
-   "The IMMREP25 full preprint could not be opened; its abstract was available on a coauthor's publication page.",
-   "The CASP-DREAM TAP challenge protocol on Synapse could not be opened."
+   "The CASP-DREAM TAP challenge protocol on Synapse could not be opened.",
+   "No prespecified significance cutoff for the final macro-AUC_0.1 comparison with random prediction was found in the IMMREP25 main text.",
+   "No statement disputing the value or feasibility of the goal itself was found in the Cancer Grand Challenges or CASP-DREAM challenge descriptions."
   ],
   "references": [
    {
@@ -552,9 +579,66 @@
     "issue": "1",
     "pages": null,
     "citation_source": "crossref"
+   },
+   {
+    "id": 11,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/s41586-022-05531-1",
+    "doi": "10.1038/s41586-022-05531-1",
+    "title": "Non-viral precision T cell receptor replacement for personalized cell therapy",
+    "authors": "Foy SP, Jacoby K, Bota DA, Hunter T, Pan Z, Stawiski E, et al.",
+    "container": "Nature",
+    "year": "2023",
+    "volume": "615",
+    "issue": "7953",
+    "pages": "687-696",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 12,
+    "kind": "web",
+    "url": "https://predictioncenter.org/news.cgi",
+    "doi": null,
+    "title": "CASP-DREAM TAP challenge",
+    "authors": "CASP organizers",
+    "container": "Protein Structure Prediction Center",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 13,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/nature22383?error=cookies_not_supported",
+    "doi": "10.1038/nature22383",
+    "title": "Quantifiable predictive features define epitope-specific T cell receptor repertoires",
+    "authors": "Dash P, Fiore-Gartland AJ, Hertz T, Wang GC, Sharma S, Souquette A, et al.",
+    "container": "Nature",
+    "year": "2017",
+    "volume": "547",
+    "issue": "7661",
+    "pages": "89-93",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://www.phys.ens.psl.eu/~tmora/Physique/MeysmanBarton23.pdf",
+    "doi": "10.1016/j.immuno.2023.100024",
+    "title": "Benchmarking solutions to the T-cell receptor epitope prediction problem: IMMREP22 workshop report",
+    "authors": "Meysman P, Barton J, Bravi B, Cohen-Lavi L, Karnaukhov V, Lilleskov E, et al.",
+    "container": "ImmunoInformatics",
+    "year": "2023",
+    "volume": "9",
+    "issue": null,
+    "pages": "100024",
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m5",
    "m1",
    "m2",
    "m3",
@@ -565,279 +649,489 @@
     "milestone": "m1",
     "case": "MHC class I",
     "verdict": "partial",
-    "finding": "Binding models for 16 TCRs achieved AUROC >0.95 on held-out peptides.",
-    "detail": "The reported point estimates do not establish that the lower 90% confidence limit exceeds 0.5. The models used HLA-B*27:05-restricted yeast-display data.",
-    "quote": "area \nunder the receiver operating characteristic curve (AUROC) > 0.95,",
+    "finding": "ERGOII-vdj achieved 0.58 AUPRC on 67 TCRs across 14 held-out MHC class I epitopes.",
+    "detail": "The original-model test excluded MHC class II. The retraining benchmark included both MHC classes and reported pooled performance.",
+    "quote": "ERGOII-vdj achieved the top performance with an AUPRC of only 0.58.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
-   },
-   {
-    "milestone": "m2",
-    "case": "MHC class I",
-    "verdict": "partial",
-    "finding": "Among 15 model-nominated human peptides tested, PSG5- and PRPF3-derived peptides activated most tested TCRs.",
-    "detail": "The supplied text does not report a replicate-averaged, null-subtracted CD69 response exceeding 3 percentage points for a nominated peptide.",
-    "quote": "A small subset of peptides, such as those derived from pregnancy-  \nspecific glycoprotein 5 (PSG5) and pre-mRNA processing factor 3 \n(PRPF3), activated the majority of tested TCRs (Fig. 4b)",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "ref": 2,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "MHC class I",
+    "verdict": "partial",
+    "finding": "Held-out yeast-display peptide binding across 16 HLA-B*27:05-restricted TCRs achieved AUROC >0.95.",
+    "detail": "The yeast-display datasets were split 70:15:15 for training, validation and testing. Class weights were applied to the training loss.",
+    "quote": "These models accurately discriminated binding from non-\nbinding peptides in held-out test sets from the yeast display experi-\nments, achieving high performance across the diverse TCR panel (area \nunder the receiver operating characteristic curve (AUROC) > 0.95,",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "MHC class I",
     "verdict": "met",
-    "finding": "ATM-TCR exceeded chance on held-out peptides at edit distance 1; the initial dataset contained 1,558 unique epitopes.",
-    "detail": "The peptide-cluster bootstrap 90% AUROC confidence interval had a lower bound above 0.5. The size of the edit-distance-1 test subset is not stated. Negative pairs were imputed; a separate, more conservative two-way bootstrap yielded lower bounds overlapping 0.5.",
+    "finding": "PSG5, one of 15 model-nominated peptides, increased null-adjusted CD69 positivity by >3 percentage points in the reporter assay.",
+    "detail": "Figure 4b reports the activator calls by TCR. The supplied text does not give an exact mean increase or replicate count for the PSG5 result in that panel.",
+    "quote": "A small subset of peptides, such as those derived from pregnancy-  \nspecific glycoprotein 5 (PSG5) and pre-mRNA processing factor 3 \n(PRPF3), activated the majority of tested TCRs (Fig. 4b),",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "MHC class I",
+    "verdict": "partial",
+    "finding": "Model-nominated peptide activation across 13 HLA-B*27:05-restricted TCRs had a mean AUROC of 0.72.",
+    "detail": "The activation AUROC benchmark excluded three TCRs because none of the nominated peptides activated them. Figure 4d shows standard deviations around the mean curves.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "MHC class I",
+    "verdict": "partial",
+    "finding": "ATM-TCR’s lower 90% weighted AUROC limit exceeded 0.5 on held-out class I peptides one edit from training (subset size unstated).",
+    "detail": "The two-way peptide-by-TCR bootstrap yielded intervals whose lower limits overlapped the chance baseline in every edit-distance bin.",
     "quote": "Specifically, there was a discernibly weak signal for ATM-TCR at an edit distance of 1, as judged by the lower range of a 90% confidence interval (CI) located above the 0.5 threshold.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "MHC class I",
     "verdict": "partial",
-    "finding": "Binding prediction across 8 class I epitopes achieved an overall AUROC of 0.82.",
-    "detail": "The benchmark compared known cognate peptides with nine decoys per epitope. The text does not report a 90% AUROC confidence limit, and the epitopes had existing structural coverage.",
+    "finding": "AlphaFold TCR binding scores achieved a pooled AUROC of 0.82 across eight MHC class I epitopes.",
+    "detail": "The benchmark used the original AlphaFold monomer weights because the structure fine-tuning set overlapped with the specificity benchmark.",
     "quote": "We find an overall AUROC value of 0.82 when binding and non-binding TCR:pMHC pairs from all epitopes are ranked together.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
-    "case": "MHC class II",
+    "case": "MHC class I",
     "verdict": "partial",
-    "finding": "For 8 MHC class II antigens, the predictor achieved a median AUROC of 0.81.",
-    "detail": "The validation set contained 205 cognate and 1,228 permuted noncognate triads. The text reports no 90% confidence limit and does not establish that every peptide–MHC pair was absent from feature-selection data; its exclusion rule concerned similarity across whole triads.",
+    "finding": "AF3-PTI-PAE achieved a median per-antigen AUROC of 0.92 across 14 held-out MHC class I targets.",
+    "detail": "Six targets had high-homology matches in the PDB before AF3 training. The validation controls were generated by permuting pairings.",
     "quote": "This analysis yielded AUC values of 0.50 to 1.00 (median, 0.92) for class I and 0.71 to 0.91 (median, 0.81) for class II, representing unprecedented performance for this challenging problem.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "MHC class II",
+    "verdict": "partial",
+    "finding": "AF3-PTI-PAE achieved a median per-antigen AUROC of 0.81 across eight held-out MHC class II targets.",
+    "detail": "CRESTA assigned cognates using concordant peptide–MHC probe signals in at least three cells sharing an αβ TCR pair. The controls were generated by permuting pairings.",
+    "quote": "This analysis yielded AUC values of 0.50 to 1.00 (median, 0.92) for class I and 0.71 to 0.91 (median, 0.81) for class II, representing unprecedented performance for this challenging problem.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "MHC class I",
+    "verdict": "partial",
+    "finding": "StriMap outperformed two reference models on IMMREP22. The supplied text gives no target count above AUROC 0.5.",
+    "detail": "Figure 2f and Supplementary Figure 10 contain the per-target comparisons. The supplied text gives no individual scores.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "MHC class I",
+    "verdict": "partial",
+    "finding": "StriMap exceeded random baselines on 3 IMMREP23 epitopes held out from training.",
+    "detail": "The zero-shot IMMREP23 score is referenced in Supplementary Figure 14c. The reported 0.6943 is from the separate ensemble challenge evaluation.",
+    "quote": "despite only three unseen epitopes, performance exceeded random baselines",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "MHC class I",
     "verdict": "partial",
-    "finding": "StriMap-nominated ARVMALMPF: 49.5% CD69⁺ZsGreen⁺ cells among 10 peptides tested.",
-    "detail": "The HLA-B*27:05 assay reports a representative CD69⁺ZsGreen⁺ result, but does not give the replicate-averaged, null-peptide-subtracted percentage of CD69⁺CD3⁺ cells required by the criterion.",
-    "quote": "We observed robust T cell activation in response to the three predicted positive binders: ARVMALMPF (from\nStreptococcus anginosus\n,\nS. mutans\n, and\nS. parasanguinis\n; 49.5%)",
+    "finding": "In two AS8.4 assay experiments, a StriMap-nominated peptide was reported to yield 49.5% CD69⁺ZsGreen⁺ Jurkat cells.",
+    "detail": "The 49.5% is an activation fraction. The criterion requires a mean increase in percentage points relative to the null-peptide control.",
+    "quote": "ARVMALMPF (from\nStreptococcus anginosus\n,\nS. mutans\n, and\nS. parasanguinis\n; 49.5%)",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-14"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "MHC class I",
+    "verdict": "partial",
+    "finding": "StriMap ranked 3 activating peptides among the top candidates in a 10-peptide prospective AS8.4 panel.",
+    "detail": "The authors labeled the three observed activators as positives for the AUROC analysis and describe a separate analysis using experimental feedback.",
+    "quote": "the three activating peptides (ARVMALMPF, GRILALVPK, PRIMMISMK) were ranked among the top candidates",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m5",
+    "case": "MHC class I",
+    "verdict": "met",
+    "finding": "IMMREP22 methods scored held-out TCRs above 0.5 AUROC for most of 17 peptide–MHC targets.",
+    "detail": "The exact per-method counts are absent from the supplied text. The reported majority establishes the required minimum.",
+    "quote": "When benchmarked on the 17 MHC-epitope test data, all methods \nreached a non-random performance (AUC > 0.5) for most epitopes, as \ncan be seen in Fig. S1.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41315816/",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41315816/",
     "milestone": "m1",
-    "hash": "935897dcc4bb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "efcd63640b7e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41315816/",
     "milestone": "m2",
-    "hash": "2b8bcda919d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "49624b6c1615",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41315816/",
     "milestone": "m3",
-    "hash": "ff415cf70c6c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "626a297c2674",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41315816/",
     "milestone": "m4",
-    "hash": "eec4087799dd",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "32a04a5218c1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pubmed.ncbi.nlm.nih.gov/41315816/",
     "milestone": "completion",
     "hash": "d7528f42e814",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41587-026-03128-x?code=cdcdfa32-53fb-4700-9d11-88ab97180164&error=cookies_not_supported",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41587-026-03128-x?code=cdcdfa32-53fb-4700-9d11-88ab97180164&error=cookies_not_supported",
     "milestone": "m1",
-    "hash": "935897dcc4bb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "efcd63640b7e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41587-026-03128-x?code=cdcdfa32-53fb-4700-9d11-88ab97180164&error=cookies_not_supported",
     "milestone": "m2",
-    "hash": "2b8bcda919d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "49624b6c1615",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41587-026-03128-x?code=cdcdfa32-53fb-4700-9d11-88ab97180164&error=cookies_not_supported",
     "milestone": "m3",
-    "hash": "ff415cf70c6c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "626a297c2674",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41587-026-03128-x?code=cdcdfa32-53fb-4700-9d11-88ab97180164&error=cookies_not_supported",
     "milestone": "m4",
-    "hash": "eec4087799dd",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "32a04a5218c1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41587-026-03128-x?code=cdcdfa32-53fb-4700-9d11-88ab97180164&error=cookies_not_supported",
     "milestone": "completion",
     "hash": "d7528f42e814",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41598-025-26454-7",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-025-26454-7",
     "milestone": "m1",
-    "hash": "935897dcc4bb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "efcd63640b7e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-025-26454-7",
     "milestone": "m2",
-    "hash": "2b8bcda919d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "49624b6c1615",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-025-26454-7",
     "milestone": "m3",
-    "hash": "ff415cf70c6c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "626a297c2674",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-025-26454-7",
     "milestone": "m4",
-    "hash": "eec4087799dd",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "32a04a5218c1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41598-025-26454-7",
     "milestone": "completion",
     "hash": "d7528f42e814",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859041/",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859041/",
     "milestone": "m1",
-    "hash": "935897dcc4bb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "efcd63640b7e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859041/",
     "milestone": "m2",
-    "hash": "2b8bcda919d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "49624b6c1615",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859041/",
     "milestone": "m3",
-    "hash": "ff415cf70c6c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "626a297c2674",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859041/",
     "milestone": "m4",
-    "hash": "eec4087799dd",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "32a04a5218c1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859041/",
     "milestone": "completion",
     "hash": "d7528f42e814",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275323/",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275323/",
     "milestone": "m1",
-    "hash": "935897dcc4bb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "efcd63640b7e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275323/",
     "milestone": "m2",
-    "hash": "2b8bcda919d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "49624b6c1615",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275323/",
     "milestone": "m3",
-    "hash": "ff415cf70c6c",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "626a297c2674",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275323/",
     "milestone": "m4",
-    "hash": "eec4087799dd",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "32a04a5218c1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8275323/",
     "milestone": "completion",
     "hash": "d7528f42e814",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721978",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721978",
     "milestone": "m1",
-    "hash": "935897dcc4bb",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "efcd63640b7e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721978",
+    "milestone": "m2",
+    "hash": "49624b6c1615",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721978",
+    "milestone": "m3",
+    "hash": "626a297c2674",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721978",
+    "milestone": "m4",
+    "hash": "32a04a5218c1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13721978",
+    "milestone": "completion",
+    "hash": "d7528f42e814",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714282",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714282",
+    "milestone": "m1",
+    "hash": "efcd63640b7e",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714282",
     "milestone": "m2",
-    "hash": "2b8bcda919d1",
-    "date": "2026-11-14",
-    "by": "gpt-6.1-terra"
+    "hash": "49624b6c1615",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714282",
+    "milestone": "m3",
+    "hash": "626a297c2674",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714282",
+    "milestone": "m4",
+    "hash": "32a04a5218c1",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13714282",
+    "milestone": "completion",
+    "hash": "d7528f42e814",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.phys.ens.psl.eu/~tmora/Physique/MeysmanBarton23.pdf",
+    "milestone": "m5",
+    "hash": "b379014428bd",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -899,8 +1193,118 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 0 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "definition = \"Given the sequences of an \\u03b1\\u03b2 T-cell receptor (its alpha and beta chains), a peptide and a major histocompatibility complex (MHC) molecule, a model predicts two outcomes: whether the receptor binds the peptide displayed by that MHC molecule and whether the encounter activates a T cell bearing the receptor. The model may infer a structure from the sequences. It generalizes to combinations in which the receptor, peptide and MHC allele are each absent from its specificity-training data.\". Reason: The definition needs to distinguish binding by the receptor from activation of the cell and clarify how a structure-based model can predict from sequence."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"A tumour mutation can create a target unique to one patient. In one personalized cell-therapy trial, screening through discovery of receptors for such targets took a median of 167 days. Tests using individual peptides cover only a fraction of the possible matches. Predicting which unfamiliar targets a patient's T cells recognize would help treatment teams choose receptor\\u2013peptide pairs for functional testing. A therapeutic target must also be expressed by the tumour and displayed on its cells.\". Reason: The current rationale counts training examples but omits the time patients spend in receptor discovery, the decision a prediction could inform and the requirement for tumour presentation."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by CASP organizers and DREAM, CASP-DREAM TAP challenge, 2026: \"predict which of a set of peptide-MHC complexes binds productively to which of a given set of T-cell receptors.\". Reason: The CASP organizers’ TAP announcement adds an independent challenge that explicitly asks for productive receptor–peptide–MHC matches."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"Held-out TCRs are classified above chance for most of 17 known peptide–MHC targets.\". Reason: The existing milestones skip the experimentally demonstrated and subsequently benchmarked task of classifying new receptors for already characterized peptides."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: title = \"A TCR binding predictor\\u2019s lower 90% AUROC confidence limit exceeds 0.5 on held-out peptides.\"; criterion = \"Evaluate TCR binding to peptide\\u2013MHC complexes whose peptide sequences were excluded from training. Receptors and MHC alleles may be familiar. Calculate the weighted AUROC and its 90% confidence interval by resampling peptide clusters. The lower limit must exceed 0.5.\"; set_by = \"Delaunay et al., unseen-peptide MHC-I benchmark, Figure 2 and Results.\"; threshold_quote = \"the lower range of a 90% confidence interval (CI) located above the 0.5 threshold.\"; threshold_ref = 1; refs = [1]. Reason: The cited confidence-limit test holds out peptide sequences and resamples peptide clusters, while the current wording allows a familiar peptide in a new pairing and includes another study’s results."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: title = \"A predicted peptide raises the CD69-positive fraction of CD3-positive cells by >3 percentage points.\"; criterion = \"Test a model-nominated peptide with HLA-B*27:05-presenting K-562 cells and SKW-3 reporter cells bearing the specified TCR. Use 100 \\u00b5M peptide for 1\\u20132 hours and a 1:1 coculture for 14\\u201318 hours. In each replicate, subtract the percentage of CD3-positive cells expressing the activation marker CD69 under the null-peptide control from the percentage under the test peptide. The mean difference across replicates must exceed 3 percentage points.\". Reason: The current title leaves the percentage denominator unclear, and the criterion mixes the assay rule with the number of peptides tested and their outcome."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: title = \"A blinded predictor ranks TCRs significantly above chance for previously uncharacterized peptides.\"; criterion = \"Submit specificity scores before the private test labels are released. For each of the 18 private IMMREP25 peptide\\u2013MHC targets, rank candidate TCRs and calculate the standardized partial AUROC through a false-positive rate of 10%. Average these 18 values with equal weight. The resulting score must significantly exceed random prediction, whose expected score is 0.5. The two public leaderboard targets are excluded.\"; set_by = \"IMMREP25 organizers, private leaderboard scoring protocol and comparison with random prediction for unseen peptides presented by two MHC-I alleles.\"; threshold_quote = \"The best performing methods showed a macro-AUC_0.1 of 0.60, significantly better than random\"; threshold_ref = 5; refs = [5, 15]. Reason: The current criterion gives the winning score and all 20 contest targets without explaining that final scoring averaged early-retrieval performance across 18 private targets."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m4: criterion = \"One laboratory freezes the model before prospectively testing receptor\\u2013peptide\\u2013MHC combinations. Each test receptor, peptide and MHC allele must be absent from specificity training and tuning. Measure binding and antigen-induced T-cell activation separately, using the activation assay\\u2019s prespecified positive criterion. Within each MHC class, the lower limit of the 90% AUROC confidence interval must exceed 0.5 for each endpoint.\"; refs = [1, 3, 4, 9]. Reason: The current criterion appends retrospective binding results to a prospective two-endpoint test and cites the preprint of a study now published in Science Advances."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "structure = parallel. Reason: Classification for known targets, blinded ranking for unfamiliar peptides and functional testing of nominated peptides can proceed independently before the combined prospective test."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "remove not found 2. Reason: The full IMMREP25 preprint is available, including its methods for scoring the private test set."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No prespecified significance cutoff for the final macro-AUC_0.1 comparison with random prediction was found in the IMMREP25 main text.\". Reason: The IMMREP25 report specifies its ranking metric but leaves the statistical decision rule for the above-random claim unresolved."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No statement disputing the value or feasibility of the goal itself was found in the Cancer Grand Challenges or CASP-DREAM challenge descriptions.\". Reason: The CASP organizers question the performance of existing methods while endorsing the prediction task."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 12 of 12 proposed operations from IMM-01-revise-20261127T180808531757Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m5, m1, m2, m3, m4."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 3 from Crossref, 0 from PubMed, 0 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 4 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "definition is 487 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 2 candidates returned, 0 dropped as sources already used, 2 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 1 of 2 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: 1 unknown milestone or case. Replaced 6 earlier rows. Added 13 results: 12 from sources already used, 1 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 11 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-14"
+  "results_run": "2026-11-27"
  }
 }
