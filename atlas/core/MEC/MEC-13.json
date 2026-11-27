@@ -257,9 +257,11 @@
   "title": "Automated mechanism synthesis",
   "definition": "A design system chooses a mechanism family, connected parts and dimensions from motion, force, space, manufacturing and lifetime requirements. Fabricated designs meet those requirements across rigid linkages (jointed bars), compliant mechanisms (parts that move by elastic bending), and cam or gear mechanisms.",
   "goal": {
-   "need": "The Chebyshev comparison below shows that reproducing a motion does not establish that a printed mechanism survives operation. Automated synthesis must connect motion generation with material limits; these prototype observations do not establish service life.",
+   "need": "A designer can specify how a table should fold and still have to work out where its joints belong. In a manual four-bar linkage task with three prescribed poses, three of eight novices gave up and the other five averaged 14.6 minutes. Adjusting link lengths can only improve the chosen arrangement. Searching other arrangements would let designers turn a desired motion into a working mock-up. In hardware, friction, part tolerances and assembly alignment can determine whether the parts move freely or jam.",
    "need_refs": [
-    1
+    14,
+    4,
+    5
    ],
    "figures": {
     "caption": "Printed compliant Chebyshev mechanisms reported in 2017",
@@ -299,6 +301,14 @@
      "context": "CPS denotes cyber-physical systems. The programme addresses design across engineering domains.",
      "ref": 3,
      "checked": true
+    },
+    {
+     "body": "US National Science Foundation, award 1563413, A Computational Framework for Data-Driven Mechanism Design Innovation",
+     "year": "2016",
+     "quote": "design tools that unify the type and dimensional synthesis for mechanism design innovation.",
+     "context": "The award covers motion generation for planar, spherical and spatial mechanisms.",
+     "ref": 15,
+     "checked": true
     }
    ]
   },
@@ -322,21 +332,21 @@
   "cases": [
    "Rigid linkages",
    "Compliant mechanisms",
-   "Cam and gear mechanisms"
+   "Gear mechanisms",
+   "Cam mechanisms"
   ],
   "milestone_structure": "sequence",
   "milestones": [
    {
     "id": "m1",
-    "title": "A synthesized mechanism passes every required functional and geometry check in simulation.",
-    "criterion": "Pass all functional and source-geometry checks under the task's declared operating conditions. FunCADBench fixes prompts and test templates for 46 rigid-body tasks. Its preprint, submitted on 19 October 2026 and not peer reviewed, reports Fable 5.1 passing 32/46 tasks with one attempt and a three-hour active-time budget per task. Related linkage evidence comes from LinkD: its preprint submitted on 7 January 2026 reports synthesis with up to 20 joints and validity checks at 200 motor angles, without a trajectory-error acceptance threshold.",
+    "title": "A synthesized rigid-body assembly passes every required function and geometry check in simulation.",
+    "criterion": "Run the task's fixed test templates on the assembly under its declared operating conditions. It must pass every required functional check and every applicable check on the original CAD geometry, including collision checks where specified.",
     "set_by": "Zhang et al., FunCADBench, section 3.3; the published implementation evaluates rigid-body assemblies, with no demonstrated compliant-mechanism coverage.",
     "set_by_kind": "protocol",
     "threshold_quote": "if it passes all required functional checks and all applicable source-geometry checks (e.g., collision checks) under its declared operating conditions.",
     "threshold_ref": 5,
     "refs": [
-     5,
-     6
+     5
     ],
     "status": "active",
     "replaced_by": [],
@@ -345,23 +355,26 @@
    {
     "id": "m2",
     "title": "A fabricated synthesized mechanism performs its intended motion.",
-    "criterion": "Fabricate synthesized designs and demonstrate their intended motion. Megaro et al. list six compliant design examples in Table 2; Xu et al. report printed non-circular gears, with no specimen count in the abstract. Both studies start from family-specific inputs. Neither establishes automated selection across the tracked families.",
-    "set_by": "Physical prototype validation used by Megaro et al. for compliant mechanisms and Xu et al. for non-circular gears; no common numerical motion tolerance is specified.",
+    "criterion": "Fabricate the synthesized mechanism, apply its intended input and demonstrate that the moving part performs the target motion. A family-specific synthesis method qualifies at this stage.",
+    "set_by": "Prototype motion demonstrations for rigid linkages, compliant mechanisms, cams and gears. The cited demonstrations use application-specific motions.",
     "set_by_kind": "community_convention",
-    "threshold_quote": "verify the feasibility of our designs by manufacturing physical prototypes.",
-    "threshold_ref": 1,
+    "threshold_quote": "validating their functionality with a 3D printed prototype",
+    "threshold_ref": 11,
     "refs": [
-     1,
-     7
+     11,
+     7,
+     17,
+     6,
+     13
     ],
     "status": "active",
     "replaced_by": [],
-    "threshold_checked": null
+    "threshold_checked": true
    },
    {
     "id": "m3",
     "title": "One synthesis system produces mechanisms meeting the full physical brief across the tracked families.",
-    "criterion": "The developer uses one system to select the family, connections and dimensions from functional briefs covering every tracked family. Fabricated outputs meet each brief's motion, load, space, tolerance, manufacturing and lifetime limits under its specified operating conditions, without manual redesign. Numerical limits and cycle counts are supplied by the application briefs. The cited family-specific prototypes and simulation benchmark do not establish this integrated result.",
+    "criterion": "The developer uses one system to select the family, connections and dimensions from functional briefs covering every tracked family. Fabricated outputs meet each brief's motion, load, space, tolerance, manufacturing and lifetime limits under its specified operating conditions, without manual redesign. The application briefs supply the numerical limits and cycle counts.",
     "set_by": "Atlas fallback; searches of mechanism benchmarks, ISO criteria and DARPA design programmes found no published test combining family selection with physical acceptance across these families.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
@@ -371,18 +384,35 @@
      3,
      4,
      5,
-     7
+     6
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": null
+   },
+   {
+    "id": "m4",
+    "title": "A synthesized linkage passes through every prescribed point on a target path.",
+    "criterion": "Given a linkage type and a finite set of target positions, compute dimensions for which the designated tracing point reaches every position in the kinematic model. For a problem with prescribed timing, each position must correspond to its specified input crank angle.",
+    "set_by": "Precision-point path synthesis as defined by Uicker, Pennock and Shigley, chapter 9. Freudenstein and Sandor applied the timed form.",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "If the synthesis is successful, the tracing point will pass through each precision position.",
+    "threshold_ref": 16,
+    "refs": [
+     16,
+     18
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
    }
   ],
   "measures": [],
   "not_found": [
    "No common numerical tolerance, endurance duration or permitted-human-intervention limit was found for cross-family mechanism synthesis.",
    "The TRADES challenge-problem website returned HTTP 502 and could not be inspected.",
-   "The supplied gear-paper PDF and its SUTD mirror exceeded the browser's document-size limit; the publisher abstract was accessible."
+   "The supplied gear-paper PDF and its SUTD mirror exceeded the browser's document-size limit; the publisher abstract was accessible.",
+   "No ASME or IFToMM position questioning the value or feasibility of automated cross-family mechanism synthesis was found."
   ],
   "references": [
    {
@@ -457,20 +487,6 @@
    },
    {
     "id": 6,
-    "kind": "preprint",
-    "url": "https://arxiv.org/html/2601.04054v1",
-    "doi": "10.48550/arXiv.2601.04054",
-    "title": "LinkD: AutoRegressive Diffusion Model for Mechanical Linkage Synthesis",
-    "authors": "Jadhav Y, Farimani AB",
-    "container": "arXiv",
-    "year": "2026",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "arxiv"
-   },
-   {
-    "id": 7,
     "kind": "journal",
     "url": "https://onlinelibrary.wiley.com/doi/10.1111/cgf.13939",
     "doi": "10.1111/cgf.13939",
@@ -484,7 +500,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 8,
+    "id": 7,
     "kind": "journal",
     "url": "https://cgl.ethz.ch/publications/papers/paperMeg17b.php",
     "doi": null,
@@ -498,7 +514,7 @@
     "citation_source": "model"
    },
    {
-    "id": 9,
+    "id": 8,
     "kind": "journal",
     "url": "https://xuhaocuhk.github.io/projects/compute_gear/paper.pdf",
     "doi": null,
@@ -512,7 +528,7 @@
     "citation_source": "model"
    },
    {
-    "id": 10,
+    "id": 9,
     "kind": "preprint",
     "url": "https://arxiv.org/abs/2601.04054",
     "doi": null,
@@ -526,7 +542,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 11,
+    "id": 10,
     "kind": "report",
     "url": "https://la.disneyresearch.com/wp-content/uploads/Project_Linkages_Siggraph2014_paper.pdf",
     "doi": null,
@@ -540,7 +556,7 @@
     "citation_source": "model"
    },
    {
-    "id": 12,
+    "id": 11,
     "kind": "preprint",
     "url": "https://sutd-cgl.github.io/supp/Publication/projects/2025-SMI-ConformableMechanism/index.html",
     "doi": null,
@@ -554,7 +570,7 @@
     "citation_source": "model"
    },
    {
-    "id": 13,
+    "id": 12,
     "kind": "journal",
     "url": "https://arxiv.org/html/2008.08902v2",
     "doi": "10.1007/s00158-020-02764-4",
@@ -568,7 +584,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 14,
+    "id": 13,
     "kind": "report",
     "url": "https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-mpcGear/index.html",
     "doi": "10.1145/3799902.3811089",
@@ -580,9 +596,150 @@
     "issue": null,
     "pages": "1-11",
     "citation_source": "crossref"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://www-sop.inria.fr/reves/Basilic/2019/NBG19/mechanical_design.pdf",
+    "doi": "10.1111/cgf.13637",
+    "title": "Multi-Pose Interactive Linkage Design",
+    "authors": "Nishida G, Bousseau A, Aliaga DG",
+    "container": "Computer Graphics Forum",
+    "year": "2019",
+    "volume": "38",
+    "issue": "2",
+    "pages": "277-289",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 15,
+    "kind": "registry",
+    "url": "https://researchconnect.stonybrook.edu/en/projects/a-computational-framework-for-data-driven-mechanism-design-innova/",
+    "doi": null,
+    "title": "A Computational Framework for Data-Driven Mechanism Design Innovation",
+    "authors": "Anurag Purwar, Jeff Ge",
+    "container": "Stony Brook University",
+    "year": "2016",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "book",
+    "url": "https://csva.s3.amazonaws.com/schools/839/Civil/738/Theory%20of%20Machines%20and%20Mechanisms%205th%20Edition.pdf",
+    "doi": null,
+    "title": "Theory of Machines and Mechanisms, Fifth Edition",
+    "authors": "John J. Uicker, Jr., Gordon R. Pennock, Joseph E. Shigley",
+    "container": "Oxford University Press",
+    "year": "2017",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "journal",
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2021-SIGAsia-3DCamMech/index.html",
+    "doi": "10.1145/3478513.3480477",
+    "title": "Spatial-Temporal Motion Control via Composite Cam-follower Mechanisms",
+    "authors": "Cheng Y, Sun Y, Song P, Liu L",
+    "container": "ACM Trans. Graph.",
+    "year": "2021",
+    "volume": "40",
+    "issue": "6",
+    "pages": "1-15",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 18,
+    "kind": "journal",
+    "url": "https://asmedigitalcollection.asme.org/biomechanical/article-pdf/140/2/021006/5989633/bio_140_02_021006.pdf",
+    "doi": "10.1115/1.4038764",
+    "title": "Lessons Learned From Kinematics Research Applied to Medical Device Design",
+    "authors": "Guy Erdman A",
+    "container": "Journal of Biomechanical Engineering",
+    "year": "2018",
+    "volume": "140",
+    "issue": "2",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 19,
+    "kind": "journal",
+    "url": "https://academicweb.nd.edu/~cwample1/Preprints/Ninepoint_JMD1992.pdf",
+    "doi": null,
+    "title": "Complete Solution of the Nine-Point Path Synthesis Problem for Four-Bar Linkages",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 20,
+    "kind": "report",
+    "url": "https://behost.lib.iastate.edu/DR/Starns_ISU-1990-St28.pdf",
+    "doi": null,
+    "title": "Synthesis of geared five-bar linkages through continuation methods",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 21,
+    "kind": "journal",
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2022-SIGAsia-3DCamLinkage/download/2022-SIGAsia-3DCamLinkage.pdf",
+    "doi": "10.1145/3550454.3555431",
+    "title": "Exact 3D Path Generation via 3D Cam-Linkage Mechanisms",
+    "authors": "Cheng Y, Song P, Lu Y, Chew WJJ, Liu L",
+    "container": "ACM Trans. Graph.",
+    "year": "2022",
+    "volume": "41",
+    "issue": "6",
+    "pages": "1-13",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 22,
+    "kind": "journal",
+    "url": "https://ms.copernicus.org/articles/15/269/2024/",
+    "doi": "10.5194/ms-15-269-2024",
+    "title": "Optimal design and experiments of a novel bobbin thread-hooking mechanism with RRSC (revolute–revolute–spherical–cylindrical) spatial four-bar linkage",
+    "authors": "Ye B, Wang X, Zheng M, Ye P, Hong W",
+    "container": "Mech. Sci.",
+    "year": "2024",
+    "volume": "15",
+    "issue": "1",
+    "pages": "269-279",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 23,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11802908/",
+    "doi": "10.1038/s41467-025-56025-3",
+    "title": "A framework for soft mechanism driven robots",
+    "authors": "Aygül C, Güven C, Frunzi SA, Katz BJ, Nemitz MP",
+    "container": "Nat Commun",
+    "year": "2025",
+    "volume": "16",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
+   "m4",
    "m1",
    "m2",
    "m3"
@@ -592,335 +749,685 @@
     "milestone": "m2",
     "case": "Compliant mechanisms",
     "verdict": "partial",
-    "finding": "Synthesized compliant mechanisms: physical prototypes manufactured; specimen count not stated.",
-    "detail": "The authors report verifying design feasibility with physical prototypes, but the supplied source text does not explicitly state that the prototypes demonstrated their intended motion.",
+    "finding": "Synthesized compliant mechanisms were fabricated as physical prototypes. The sample size and motion measurements are unreported.",
+    "detail": null,
     "quote": "We demonstrate our method on a set of examples that range from simple four-bar linkages to full-fledged animatronics, and verify the feasibility of our designs by manufacturing physical prototypes.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Gear mechanisms",
+    "verdict": "partial",
+    "finding": "The paper presents simulated rotation for 14 synthesized non-circular gear pairs.",
+    "detail": "The paper selected examples by optimization objective value and gives no pass count for a complete simulation test suite.",
+    "quote": "Figure 15 shows 14 pairs\nof non-circular gears of various shapes generated by our method;\nsee also the supplementary video for animated results.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
     "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
-    "case": "Cam and gear mechanisms",
+    "case": "Gear mechanisms",
     "verdict": "met",
-    "finding": "Six pairs of synthesized, 3D-printed non-circular gears were shown in motion.",
-    "detail": "The method takes two user-specified 2D shapes as inputs and designs gears within that family.",
+    "finding": "All six 3D-printed synthesized gear pairs demonstrated motion transfer on a motor-driven test bed.",
+    "detail": "The authors scaled the pairs to fit the test bed and added cross-shaped axle holes.",
     "quote": "Figure 18 (top) shows six pairs of gears that are in motion.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Rigid linkages",
+    "verdict": "partial",
+    "finding": "LinkD node-level retry produced a mean Chamfer distance of 0.188 over three runs, with roughly 84,000–86,000 valid mechanisms per retry condition.",
+    "detail": "Chamfer distance averages nearest-point distances in both directions and does not enforce position-to-angle correspondence.",
+    "quote": "Node-level retry achieves a mean distance of 0.188 while successfully\ngenerating valid mechanisms for 99.6% of test cases.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
     "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "Rigid linkages",
     "verdict": "partial",
-    "finding": "LinkD generated valid linkages with node-level retry at 99.6% success; retry methods evaluated approximately 84,000–86,000 valid mechanisms.",
-    "detail": "Success covers topological and kinematic validation, including 200 sampled motor angles. The paper reports trajectory error but gives no acceptance threshold establishing that the generated motion meets the target.",
+    "finding": "LinkD node-level retry passed topology and kinematic checks in 99.6% of test cases across three runs, with roughly 84,000–86,000 valid mechanisms per retry condition.",
+    "detail": "The reported pass criterion uses dyadic connectivity and triangle feasibility at sampled angles. Target-path agreement was measured separately.",
     "quote": "Node-level retry further refines performance, reaching 99.6% (±0.01%) success rate.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Rigid linkages",
+    "verdict": "met",
+    "finding": "One synthesized four-bar wiper passed all 5 required functional checks and its CAD geometry audit.",
+    "detail": "The task permitted a lower speed-control gain and a longer observation window. The functional targets and CAD geometry were preserved.",
+    "quote": "All five functional checks and the source-geometry audit passed, and the\nharness marked the candidate as complete under the tested conditions.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Gear mechanisms",
+    "verdict": "met",
+    "finding": "The rack-and-pinion gate passed full simulation evaluation in all 4 constructor attempts.",
+    "detail": "The four-attempt count comes from Table 8. The harness audited original CAD geometry at sampled poses.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Rigid linkages",
+    "verdict": "partial",
+    "finding": "One synthesized crank-driven piston linkage was 3D-printed and assembled.",
+    "detail": "The supplied text includes the prototype listing and the general statement about operation videos. It ends before the piston prototype's description in Appendix G.",
+    "quote": "We 3D-printed and assembled prototypes to complement the simulation-based evaluation with qualitative examples of fabrication and assembly.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Rigid linkages",
+    "verdict": "partial",
+    "finding": "Eight synthesized rigid linkages were designed, with perceptual motion agreement reported across the experiments.",
+    "detail": "The optimization penalized squared marker-position error alongside other objectives. The paper gives no per-point errors or count of exact target hits.",
+    "quote": "However, we were able to ﬁnd assemblies that\nperceptually match the input motion for all the experiments we have\nperformed.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
     "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Cam and gear mechanisms",
-    "verdict": "met",
-    "finding": "Astra and Grok each passed the rack-and-pinion gate task: 2/2 models.",
-    "detail": "Each model had one attempt within a three-hour active-time budget. Final evaluation checked the required functions and applicable source geometry under declared operating conditions.",
-    "quote": "Both models additionally solve the rack-and-pinion gate, four-bar wiper, and hand-cranked whisk (Tasks 2–4), as well as the self-locking knife and spring-latch lock (Tasks 5 and 33).",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
-    "case": "Rigid linkages",
-    "verdict": "partial",
-    "finding": "One synthesized rigid-linkage design was validated by fabricating a physical prototype.",
-    "detail": "The text reports fabrication but does not explicitly demonstrate that the physical prototype performed its intended motion. Topology design was user-guided.",
-    "quote": "We further validated one design by fabricating a physi-\ncal prototype.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Rigid linkages",
-    "verdict": "partial",
-    "finding": "Two models synthesized a four-bar wiper that passed the simulation evaluation.",
-    "detail": "The result is simulation-based; it does not establish fabrication or verification of the full physical brief, including lifetime limits.",
-    "quote": "Both models additionally solve the rack-and-pinion gate, four-bar wiper, and hand-cranked whisk (Tasks 2–4), as well as the self-locking knife and spring-latch lock (Tasks 5 and 33).",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Cam and gear mechanisms",
-    "verdict": "partial",
-    "finding": "Two models synthesized a rack-and-pinion gate that passed the simulation evaluation.",
-    "detail": "The result is simulation-based; it does not establish fabrication or verification of the full physical brief, including lifetime limits.",
-    "quote": "Both models additionally solve the rack-and-pinion gate, four-bar wiper, and hand-cranked whisk (Tasks 2–4), as well as the self-locking knife and spring-latch lock (Tasks 5 and 33).",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m1",
     "case": "Rigid linkages",
     "verdict": "partial",
-    "finding": "Eight linkage designs were produced for four characters.",
-    "detail": "The authors report perceptual motion matches, but do not establish that every required functional and geometry check passed. Collision checking was left to post-processing.",
-    "quote": "We used our system to design eight linkages, forming four different\ncharacters.",
+    "finding": "In one simulated hoof linkage, the singular-value penalty prevented a configuration flip under the same perturbation.",
+    "detail": "The solver modeled kinematics. It did not model friction or stress or measure the required driving torque and force.",
+    "quote": "By contrast, our SVD-based criterion safeguards against such ill-\nconditioned designs, leading to an assembly that is robust to the\nsame perturbation while still achieving high motion quality (right).",
     "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
-    "milestone": "m3",
+    "milestone": "m2",
     "case": "Rigid linkages",
     "verdict": "partial",
-    "finding": "One linkage design was validated by fabricating a physical prototype.",
-    "detail": "The system requires user-guided topology choices and does not verify the full physical brief. The result covers rigid linkages rather than all tracked families.",
+    "finding": "The results text reports physical prototype fabrication for one synthesized design.",
+    "detail": "The results text counts one design validated by fabrication, while Figure 10 depicts hardware from both Taurus and Dragon. Neither passage describes an observed motion cycle.",
     "quote": "We further validated one design by fabricating a physi-\ncal prototype.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Rigid linkages",
+    "verdict": "met",
+    "finding": "Of six conformable-linkage path trials, two are reported to pass precisely through every target point.",
+    "detail": "The exact-passage claim is limited to the smallest target sets. The solver also searches joint-type permutations within the conformable linkage class.",
+    "quote": "2 or 3 target points; see Figure 10(a&b), As the number of tar-\nget points increases, the 3D path generated by our conformable\nmechanism with four joints can approximate 4 or 5 target points\nwith small error; see Figure 10(c&d).",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Rigid linkages",
+    "verdict": "partial",
+    "finding": "Six synthesized rigid-linkage path designs were evaluated using kinematic and geometric constraints.",
+    "detail": "The optimization checks surface collisions at sampled times on a triangulated surface using bounding volumes. The final surface is cut using swept volumes.",
+    "quote": "geometry and computed Θ, we evaluate the two objec-\ntive functions (Equations 11 and 12) and verify the above\nconstraints (Equations 13- 18).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "Rigid linkages",
     "verdict": "met",
-    "finding": "One synthesized rigid-linkage prototype traced a path reported to be very close to its generated curve.",
-    "detail": "The manually actuated, 3D-printed mechanism was designed to generate an eight-like path. The comparison is qualitative, with no numerical path error reported.",
+    "finding": "One 3D-printed igloo-conforming linkage traced the intended figure-eight-like path under manual actuation.",
+    "detail": "The comparison between the tracked and simulated curves is qualitative.",
     "quote": "We can see that the 3D\nprint matches the virtual design well in the two conﬁgurations,\nand the tracked curve is very close to the generated curve.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
     "case": "Compliant mechanisms",
     "verdict": "met",
-    "finding": "Four synthesized compliant mechanism designs moved their flexible poles apart when the base plate was stretched by 8%.",
-    "detail": "Tests were performed without biological tissue. Measured pole displacements differed from simulations; the study does not demonstrate selection across mechanism families.",
+    "finding": "Four 3D-printed compliant mechanism designs opened their flexible pole pairs by up to 0.32 mm.",
+    "detail": "The supplied arXiv text identifies itself as the authors’ version of the published journal article.",
     "quote": "The printed mechanisms perform as they are expected, i.e, they could move apart their respective flexible poles and thus, can induce strains in the respective tissue constructs when base plate is actuated.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Gear mechanisms",
+    "verdict": "partial",
+    "finding": "Four mpcGear classes were modeled using a dynamic form-closure check at 360 sampled times per cycle.",
+    "detail": "The sample count comes from 10 tooth-pair subintervals with 36 time samples each. The optimization constrains sub-gear collisions before hubs, spokes, joints and the support are added.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": false,
     "ref": 13,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    },
    {
     "milestone": "m2",
-    "case": "Cam and gear mechanisms",
+    "case": "Gear mechanisms",
     "verdict": "met",
-    "finding": "One synthesized gear-driven manipulator performed a pick-and-place task while lifting an 800 g load.",
-    "detail": "The design starts with a specified motion and a gear mechanism family; it does not demonstrate selection across mechanism families.",
+    "finding": "One mpcGear_3R prototype demonstrated the prescribed trefoil motion after SLA printing at 0.1 mm resolution.",
+    "detail": "The tracked path and orientation closely matched the virtual result. The paper gives the printing resolution but does not quantify the motion error.",
+    "quote": "Moreover, both the tracked trajectory and arrow\ndirections closely match their virtual counterparts throughout the\nmotion.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m3",
+    "case": "Gear mechanisms",
+    "verdict": "partial",
+    "finding": "One synthesized mpcGear_3R manipulator performed pick-and-place with an 800 g payload.",
+    "detail": "The application demonstration reports the payload and motion. It gives no brief-defined acceptance results for space, tolerance, manufacturing or lifetime.",
     "quote": "Using our approach, we model and fabricate a low-cost manipulator driven by a single actuator to perform a\npick-and-place task while lifting a tray loaded with four200g weights (totaling800g).",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Rigid linkages",
+    "verdict": "met",
+    "finding": "Across four nine-point examples, the rigid four-bar solver found one cognate triple in Problem 3 whose coupler curve passed through every target on a simple path.",
+    "detail": "The three Roberts cognates are distinct four-bar linkages that trace the same coupler curve.",
+    "quote": "Only the mechanism shown in Fig. 5 (and its \ncognates) give a simple curve through the points.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Gear mechanisms",
+    "verdict": "met",
+    "finding": "Geared five-bar linkages synthesized by numerical continuation reached all 7 prescribed coupler positions per example across three examples.",
+    "detail": "Tables 5.3 and 5.6 give computed link-vector components for the first two examples. Figures 5.4 and 5.8 show their modeled coupler paths.",
+    "quote": "The gear ratio can be varied resulting in a \nsolution set of geared five-bars passing through seven prescribed positions.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 20,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m4",
+    "case": "Cam mechanisms",
+    "verdict": "met",
+    "finding": "A synthesized 3D cam-linkage traced all 1,000 sampled target positions with modeled distance below 10⁻⁸.",
+    "detail": null,
+    "quote": "The exactness of 3D path generation\nmeans that the distance between each sample point (1000 sample\npoints in our experiments) on the generated path and the target\npath represented as a parametric curve is less than a floating point\nepsilon (equals 10−8 in our experiments).",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 21,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m1",
+    "case": "Rigid linkages",
+    "verdict": "partial",
+    "finding": "Two-moving-body car linkage synthesis (1,781 candidates entering collision screening) retained 35 candidates after the check.",
+    "detail": "A candidate surviving collision screening still had to admit a valid depth ordering. The reported count is from before final 3D geometry generation.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
     "ref": 14,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Rigid linkages",
+    "verdict": "met",
+    "finding": "One synthesized RRSC four-bar prototype reproduced the target looper path with 4.93 mm of back-and-forth displacement.",
+    "detail": "The displacement target was about 4.5 mm. The measured displacement exceeded the optimized prediction by 0.4 mm, which the authors attributed primarily to prototype assembly error.",
+    "quote": "By comparing the results of the bench test and theoretical analysis of the thread-hooking mechanism, it can be seen that the test trajectory and the theoretical trajectory of the mechanism looper tip are basically the same.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 22,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Cam mechanisms",
+    "verdict": "met",
+    "finding": "Two synthesized cam-follower prototypes traced their target paths. The T-Rex prototype had a 2.2% normalized Hausdorff distance from its projected target.",
+    "detail": "The T-Rex error was measured in the camera image over one full motion cycle. The Dove comparison was qualitative.",
+    "quote": "the\nnormalized Hausdorff distance is 18.6/847 = 2.2%.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
+   },
+   {
+    "milestone": "m2",
+    "case": "Compliant mechanisms",
+    "verdict": "met",
+    "finding": "Across five tested compliant quadruped leg configurations, the wide-trajectory design achieved 46.66 mm of horizontal foot travel.",
+    "detail": "The authors tracked foot paths during mid-air actuation and during trotting. In mid-air tests, the stiffer 95A joints shifted the motor and tilted the body, causing substantial deviation from the expected path.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 23,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-11-27"
    }
   ],
   "judged": [
    {
     "url": "https://cgl.ethz.ch/publications/papers/paperMeg17b.php",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cgl.ethz.ch/publications/papers/paperMeg17b.php",
     "milestone": "m1",
-    "hash": "f709acb889f9",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cgl.ethz.ch/publications/papers/paperMeg17b.php",
     "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cgl.ethz.ch/publications/papers/paperMeg17b.php",
     "milestone": "m3",
-    "hash": "27982a41593a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://cgl.ethz.ch/publications/papers/paperMeg17b.php",
     "milestone": "completion",
     "hash": "6f2cc0cf372d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://xuhaocuhk.github.io/projects/compute_gear/paper.pdf",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://xuhaocuhk.github.io/projects/compute_gear/paper.pdf",
     "milestone": "m1",
-    "hash": "f709acb889f9",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://xuhaocuhk.github.io/projects/compute_gear/paper.pdf",
     "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://xuhaocuhk.github.io/projects/compute_gear/paper.pdf",
     "milestone": "m3",
-    "hash": "27982a41593a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://xuhaocuhk.github.io/projects/compute_gear/paper.pdf",
     "milestone": "completion",
     "hash": "6f2cc0cf372d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2601.04054",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2601.04054",
     "milestone": "m1",
-    "hash": "f709acb889f9",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2601.04054",
     "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2601.04054",
     "milestone": "m3",
-    "hash": "27982a41593a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2601.04054",
     "milestone": "completion",
     "hash": "6f2cc0cf372d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2610.26861v1",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2610.26861v1",
     "milestone": "m1",
-    "hash": "f709acb889f9",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2610.26861v1",
     "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://la.disneyresearch.com/wp-content/uploads/Project_Linkages_Siggraph2014_paper.pdf",
-    "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2610.26861v1",
     "milestone": "m3",
-    "hash": "27982a41593a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2610.26861v1",
     "milestone": "completion",
     "hash": "6f2cc0cf372d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://la.disneyresearch.com/wp-content/uploads/Project_Linkages_Siggraph2014_paper.pdf",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://la.disneyresearch.com/wp-content/uploads/Project_Linkages_Siggraph2014_paper.pdf",
     "milestone": "m1",
-    "hash": "f709acb889f9",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://la.disneyresearch.com/wp-content/uploads/Project_Linkages_Siggraph2014_paper.pdf",
+    "milestone": "m2",
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://la.disneyresearch.com/wp-content/uploads/Project_Linkages_Siggraph2014_paper.pdf",
     "milestone": "m3",
-    "hash": "27982a41593a",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://la.disneyresearch.com/wp-content/uploads/Project_Linkages_Siggraph2014_paper.pdf",
     "milestone": "completion",
     "hash": "6f2cc0cf372d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2025-SMI-ConformableMechanism/index.html",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2025-SMI-ConformableMechanism/index.html",
+    "milestone": "m1",
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://sutd-cgl.github.io/supp/Publication/projects/2025-SMI-ConformableMechanism/index.html",
     "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2025-SMI-ConformableMechanism/index.html",
+    "milestone": "m3",
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2025-SMI-ConformableMechanism/index.html",
+    "milestone": "completion",
+    "hash": "6f2cc0cf372d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2008.08902v2",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2008.08902v2",
+    "milestone": "m1",
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2008.08902v2",
     "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2008.08902v2",
+    "milestone": "m3",
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2008.08902v2",
+    "milestone": "completion",
+    "hash": "6f2cc0cf372d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-mpcGear/index.html",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-mpcGear/index.html",
+    "milestone": "m1",
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-mpcGear/index.html",
     "milestone": "m2",
-    "hash": "f567bbc7d23d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-mpcGear/index.html",
+    "milestone": "m3",
+    "hash": "d255c8cc00d6",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2026-SIGGRAPH-mpcGear/index.html",
+    "milestone": "completion",
+    "hash": "6f2cc0cf372d",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://academicweb.nd.edu/~cwample1/Preprints/Ninepoint_JMD1992.pdf",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://behost.lib.iastate.edu/DR/Starns_ISU-1990-St28.pdf",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/projects/2022-SIGAsia-3DCamLinkage/download/2022-SIGAsia-3DCamLinkage.pdf",
+    "milestone": "m4",
+    "hash": "8d47b53469c8",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www-sop.inria.fr/reves/Basilic/2019/NBG19/mechanical_design.pdf",
+    "milestone": "m1",
+    "hash": "4bb10887a5f5",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://ms.copernicus.org/articles/15/269/2024/",
+    "milestone": "m2",
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://sutd-cgl.github.io/supp/Publication/papers/2021-SIGAsia-3DCamMech.pdf",
+    "milestone": "m2",
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11802908/",
+    "milestone": "m2",
+    "hash": "909a96db126f",
+    "date": "2026-11-27",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -1007,8 +1514,108 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 0 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "goal.need = \"A designer can specify how a table should fold and still have to work out where its joints belong. In a manual four-bar linkage task with three prescribed poses, three of eight novices gave up and the other five averaged 14.6 minutes. Adjusting link lengths can only improve the chosen arrangement. Searching other arrangements would let designers turn a desired motion into a working mock-up. In hardware, friction, part tolerances and assembly alignment can determine whether the parts move freely or jam.\". Reason: The current rationale refers to a prototype comparison without explaining the design task, its measured difficulty or the benefit to someone building a machine."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add statement by US National Science Foundation, award 1563413, A Computational Framework for Data-Driven Mechanism Design Innovation, 2016: \"design tools that unify the type and dimensional synthesis for mechanism design innovation.\". Reason: This award explicitly names joint selection of mechanism type and dimensions, a more specific goal than either existing programme statement."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add not found: \"No ASME or IFToMM position questioning the value or feasibility of automated cross-family mechanism synthesis was found.\". Reason: The published programme goals leave the question of institutional dissent unanswered."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "rename case \"Cam and gear mechanisms\" to \"Gear mechanisms\". Reason: The existing non-circular and multi-point conjugation gear prototypes support a gear-specific case."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add case \"Cam mechanisms\". Reason: A separate cam case allows profile synthesis and the resulting follower motion to be judged on cam-specific evidence."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "add milestone after None: \"A synthesized linkage passes through every prescribed point on a target path.\". Reason: The sequence omits the demonstrated ability to compute a linkage from discrete target positions before testing its behavior over the rest of its travel."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m1: title = \"A synthesized rigid-body assembly passes every required function and geometry check in simulation.\"; criterion = \"Run the task's fixed test templates on the assembly under its declared operating conditions. It must pass every required functional check and every applicable check on the original CAD geometry, including collision checks where specified.\"; refs = [5]. Reason: The criterion mixes the per-task simulation test with model scores, run budgets and results from a different linkage study."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m2: criterion = \"Fabricate the synthesized mechanism, apply its intended input and demonstrate that the moving part performs the target motion. A family-specific synthesis method qualifies at this stage.\"; set_by = \"Prototype motion demonstrations for rigid linkages, compliant mechanisms, cams and gears. The cited demonstrations use application-specific motions.\"; set_by_kind = \"community_convention\"; threshold_quote = \"validating their functionality with a 3D printed prototype\"; threshold_ref = 12; refs = [12, 8, 18, 7, 14]. Reason: The current criterion lists examples and specimen counts without saying what must be observed when the prototype operates."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-astra",
+    "action": "edit m3: criterion = \"The developer uses one system to select the family, connections and dimensions from functional briefs covering every tracked family. Fabricated outputs meet each brief's motion, load, space, tolerance, manufacturing and lifetime limits under its specified operating conditions, without manual redesign. The application briefs supply the numerical limits and cycle counts.\". Reason: The final sentence judges existing results inside the criterion for the developer's cross-family demonstration."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Applied 9 of 9 proposed operations from MEC-13-revise-20261127T223834375503Z; now version 2."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: m4, m1, m2, m3."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 3 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 2 found, 1 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [6]"
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 8 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 9 candidates returned, 0 dropped as sources already used, 9 to judge."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 7 of 9 new candidates, without search. Skipped: 3 no readable saved copy. Dropped rows: none. Replaced 12 earlier rows. Added 25 results: 18 from sources already used, 7 from newly found sources."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 3 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 21 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-11-27",
+    "actor": "atlas.page",
+    "action": "Removed 1 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-11-27"
  }
 }
