@@ -454,3 +454,32 @@ class CoreTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class OwnerLockTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.core = Path(self.tmp.name)
+        page = {'id': 'MAT-10', 'version': 3, 'completed': {'date': '2026-11-20', 'by': 'owner'}}
+        self.item = {'id': 'MAT-10', 'field': 'MAT', 'page': page}
+        core.write_breakthrough(self.item, self.core)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_page_set_complete_by_owner_is_not_changed(self):
+        changed = copy.deepcopy(self.item)
+        changed['page'].pop('completed')
+        with self.assertRaisesRegex(ValueError, 'set complete by the owner'):
+            core.write_breakthrough(changed, self.core)
+        stored = json.loads((self.core / 'MAT' / 'MAT-10.json').read_text())
+        self.assertEqual(stored['page']['completed']['by'], 'owner')
+
+    def test_other_keys_and_unlocked_pages_still_write(self):
+        other = copy.deepcopy(self.item)
+        other['review'] = {'state': 'published'}
+        core.write_breakthrough(other, self.core)
+        free = {'id': 'MAT-11', 'field': 'MAT', 'page': {'completed': {'by': 'gpt-6.2-sol'}}}
+        core.write_breakthrough(free, self.core)
+        free['page'].pop('completed')
+        core.write_breakthrough(free, self.core)

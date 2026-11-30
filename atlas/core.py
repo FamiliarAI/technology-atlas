@@ -38,6 +38,17 @@ def _rows(path):
     )
 
 
+def owner_locked(page):
+    """True when the owner has set the page complete as an editorial decision
+    (page.completed.by == 'owner'): no tool may change that page again."""
+    return bool(page) and (page.get('completed') or {}).get('by') == 'owner'
+
+
+def refuse_locked(identifier, old_page, new_page):
+    if owner_locked(old_page) and new_page != old_page:
+        raise ValueError(f'{identifier}: set complete by the owner; the page is not changed')
+
+
 def write_breakthrough(item, core=CORE):
     prefix, identifier = item['field'], item['id']
     if any(
@@ -45,7 +56,11 @@ def write_breakthrough(item, core=CORE):
         for component in (prefix, identifier)
     ):
         raise ValueError('Invalid field or breakthrough ID')
-    _json(Path(core) / prefix / (identifier + '.json'), item)
+    path = Path(core) / prefix / (identifier + '.json')
+    if path.exists():
+        old = json.loads(path.read_text(encoding='utf-8'))
+        refuse_locked(identifier, old.get('page'), item.get('page'))
+    _json(path, item)
 
 
 def write_sources(sources, core=CORE):

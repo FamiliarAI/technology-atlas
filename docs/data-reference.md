@@ -164,6 +164,7 @@ The `page` object (shape: `SCHEMA` in `atlas/page.py` plus the keys code adds). 
 | `judged` | list | Code's record of `{url, milestone, hash, date, by}`: which source was judged against which criterion wording. Not in the site data. |
 | `version` | integer | 1 for the base; +1 for every applied revision. |
 | `results_run` | string | Date the results pass last completed with no timed-out call; cleared when a revision changes a criterion. `results --missing` selects entries without it. |
+| `completed` | object | When the met completion test was first met: `date`, `precision`, `event`, `ref`, `quote`, `checked`, `by` (the model that dated it, or `owner`). `by: owner` is the owner's editorial decision that the breakthrough is done: `atlas.core` and `atlas.page` then refuse any change to the page (MAT-10, 29 November 2026). Undoing it is a hand edit. |
 | `accessed`, `log` | string, list | Date of the base; `{date, actor, action}` rows written by code only. |
 
 The pipeline's intermediate structures (research claims with citations, review verdicts per claim with evidence passages) do not enter the atlas. Their shapes are `CANDIDATES` and `REVIEW` in `ingestion/schemas.py`, `FORMAT_SCHEMA` and `REVIEW_SCHEMA` in `ingestion/field_workflow.py`, and `FINAL_SCHEMA` in `ingestion/final_rewrite.py`, which is the shape of each breakthrough before import adds `field`, `status`, milestone `id` and `label`, and reduces `sources` to URLs.

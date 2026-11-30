@@ -1303,6 +1303,7 @@ def write_record(identifier, page, model=None, core=None):
     # object then leaves every other key's bytes as they were.
     if dump_record(item) != source:
         raise ValueError(f'{identifier}: record file is not in the written format; not changed')
+    records.refuse_locked(identifier, item.get('page'), page)
     if model:
         item.setdefault('models', {})['page'] = model
     item.pop('page', None)
