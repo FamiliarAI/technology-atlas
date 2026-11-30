@@ -1071,3 +1071,28 @@ class ClaimTests(unittest.TestCase):
             (Path(folder) / 'results-BME-03.lock').write_text(str(gone.pid))
             with claimed('results', 'BME-03', folder) as taken:
                 self.assertTrue(taken)
+
+
+class UncompleteTests(unittest.TestCase):
+    def test_reference_cited_only_by_the_date_goes(self):
+        entry = {
+            'references': [{'id': 1, 'url': 'a'}, {'id': 2, 'url': 'b'}, {'id': 3, 'url': 'c'}],
+            'results': [{'milestone': 'm1', 'ref': 3}],
+            'completed': {'date': '2026-08-25', 'ref': 2},
+            'log': [],
+        }
+
+        def cited(page):
+            dated = {page['completed']['ref']} if page.get('completed') else set()
+            return {r['ref'] for r in page['results']} | dated
+
+        def remap(page, numbers):
+            for result in page['results']:
+                result['ref'] = numbers[result['ref']]
+
+        with patch.object(pages, 'cited_refs', cited), patch.object(pages, 'remap', remap):
+            pages.uncomplete(entry, 'gpt-6.2-sol', 'the result does not meet the test')
+        self.assertNotIn('completed', entry)
+        self.assertEqual([r['url'] for r in entry['references']], ['c'])
+        self.assertEqual(entry['results'][0]['ref'], 1)
+        self.assertIn('Removed 2 references', entry['log'][0]['action'])

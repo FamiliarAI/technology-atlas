@@ -1362,6 +1362,18 @@ def compact(page):
     remap(page, numbers)
 
 
+def uncomplete(page, actor, why):
+    """Remove the completion date, and any reference only it cited (renumbering the rest)."""
+    page.pop('completed', None)
+    unused = {r['id'] for r in page['references']} - cited_refs(page)
+    if unused:
+        page['references'] = [r for r in page['references'] if r['id'] not in unused]
+        compact(page)
+    gone = f' Removed {len(unused)} references no longer cited; renumbered.' if unused else ''
+    page['log'].append(row(actor, f'Completion date removed: {why}.{gone}'))
+    return page
+
+
 def merged_row(merged):
     pairs = ', '.join(f'{gone} into {kept}' for kept, gone in merged)
     return row('atlas.page', f'Merged references with the same DOI ({pairs}); renumbered.')
