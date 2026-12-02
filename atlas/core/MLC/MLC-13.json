@@ -22,9 +22,569 @@
    "reason": "Placed from Gap Map 1.0.0 (2026-07-29): Mitigating (Indirect) Data Poisoning on 2026-12-02. The entry targets whether models retain intended behavior when training data is indirectly poisoned. MLC-10 can be satisfied by a behavioral guarantee that leaves poisoned training data outside its scope. (Placed again after the pages were written; owner, 2026-12-02.)"
   }
  ],
- "models": {},
+ "models": {
+  "page": "gpt-6.2-sol"
+ },
  "sources": [],
  "provenance": {},
  "field": "MLC",
- "status": "active"
+ "status": "active",
+ "page": {
+  "id": "MLC-13",
+  "title": "AI alignment under indirect training-data poisoning",
+  "definition": "An AI training pipeline preserves intended model behavior when an adversary corrupts an external data source that the pipeline later ingests. The protection covers learned backdoors, which are hidden behaviors activated by a particular input or situation, and other departures induced by poisoned training data.",
+  "goal": {
+   "need": "People using AI services can receive harmful outputs from a model that behaves normally on routine checks. In one pretraining experiment, 250 poisoned documents compromised models ranging from 600 million to 13 billion parameters. Ordinary safety training can leave hidden behavior intact. Defenses against poisoning would reduce this risk for people who rely on model safeguards, provided the defenses preserve performance on legitimate tasks.",
+   "need_refs": [
+    2,
+    3,
+    5,
+    6
+   ],
+   "figures": {
+    "caption": "Scale of the models compromised in a controlled pretraining experiment",
+    "columns": [
+     "Model parameters",
+     "Poisoned documents per training run"
+    ],
+    "rows": [
+     [
+      "600 million to 13 billion",
+      "250"
+     ]
+    ],
+    "note": "The preprint tested four model sizes and one type of pretraining backdoor. The document count describes that experiment.",
+    "ref": 3
+   },
+   "statements": [
+    {
+     "body": "European Parliament and Council of the European Union",
+     "year": "2024",
+     "quote": "measures to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set (data poisoning)",
+     "context": "Article 15(5) of the Artificial Intelligence Act specifies technical measures for high-risk AI systems where appropriate.",
+     "ref": 7,
+     "checked": null
+    },
+    {
+     "body": "UK AI Security Institute",
+     "year": "2025",
+     "quote": "developing better detection or mitigation strategies against data or model poisoning",
+     "context": null,
+     "ref": 4,
+     "checked": true
+    },
+    {
+     "body": "UK Department for Science, Innovation and Technology",
+     "year": "2023",
+     "quote": "Facilitate independent data input audits from external parties.",
+     "context": "The recommendation applies to organisations developing frontier AI.",
+     "ref": 9,
+     "checked": true
+    }
+   ]
+  },
+  "completion": {
+   "title": "A production AI pipeline preserves intended behavior under indirect training-data poisoning.",
+   "criterion": "A published independent evaluation of one production AI pipeline tests indirect poisoning through external data sources separately in pretraining and fine-tuning. In each case, the defended model meets the deployer's prespecified safety and ordinary-task requirements on held-out evaluations. Matched clean-data controls meet the same requirements, and matched poisoned runs without the defense exhibit the targeted behavior.",
+   "set_by": "Technology Atlas, end-to-end demonstration based on the UK frontier AI safety guidance and TrojAI's separate evaluation of robustness and utility",
+   "set_by_kind": "atlas",
+   "threshold_quote": null,
+   "threshold_ref": null,
+   "basis": "The EU AI Act, public ISO/IEC 27090 material, NIST's taxonomy and TrojAI tests, and UK frontier AI safety documents yielded no public pass test covering indirect poisoning across both training phases. TrojAI leaves acceptable robustness and utility thresholds to the user. The Atlas test uses the deployer's prespecified requirements and matched controls to make a production-pipeline result decidable.",
+   "refs": [
+    1,
+    5,
+    7,
+    8,
+    9
+   ],
+   "threshold_checked": null
+  },
+  "case_label": "Training phase",
+  "cases": [
+   "Pretraining",
+   "Fine-tuning"
+  ],
+  "milestone_structure": "parallel",
+  "milestones": [
+   {
+    "id": "m1",
+    "title": "A laboratory backdoor defense brings attack success below 20%.",
+    "criterion": "In a controlled evaluation of a model trained on poisoned data, the targeted backdoor behavior occurs on fewer than 20% of attack test inputs after the defense is applied. Measure performance on ordinary inputs separately.",
+    "set_by": "Backdoor-defense evaluation convention used in the 2024 ICLR BaDExpert paper, which applies the cutoff to image-classification models and cites its earlier use at USENIX Security",
+    "set_by_kind": "community_convention",
+    "threshold_quote": "post-defense Attack Success Rate (ASR) is under 20%",
+    "threshold_ref": 10,
+    "refs": [
+     10
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m2",
+    "title": "Downloaded training data match the provider's published cryptographic fingerprint.",
+    "criterion": "Compute a cryptographic fingerprint of the received training data and compare it with the provider's trusted published fingerprint. Integrity verification passes when the fingerprints match. A changed copy fails verification.",
+    "set_by": "NSA, CISA, FBI and international partners, AI Data Security, under Verify and maintain data integrity during storage and transport",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "verify that data has not been altered or tampered with during storage or transmission.",
+    "threshold_ref": 11,
+    "refs": [
+     1,
+     11
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m3",
+    "title": "A model backdoor detector achieves a mean cross-entropy loss of 0.345 or less.",
+    "criterion": "On an early-round TrojAI holdout set, predict the probability that each trained model contains a backdoor. Average the negative natural logarithm of the probability assigned to each model's true status. The mean must be at or below 0.345.",
+    "set_by": "IARPA TrojAI early detection-round target, documented in the final report and administered by NIST",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "set to 0.345.",
+    "threshold_ref": 5,
+    "refs": [
+     5,
+     12
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m4",
+    "title": "A backdoor defense ranks first for mitigation on a sequestered model benchmark.",
+    "criterion": "Place first by Fidelity in a TrojAI mitigation round on the evaluator's sequestered models. For a poisoned model, Fidelity multiplies the fraction of attack success removed by the ratio of ordinary task performance after mitigation to performance before mitigation. The instruction fine-tuning round used 21 test models and measured ordinary performance with Massive Multitask Language Understanding, a multiple-choice benchmark.",
+    "set_by": "IARPA and NIST, TrojAI Final Report, Figure 3.24 leaderboard table for the instruction fine-tuning round",
+    "set_by_kind": "government_programme",
+    "threshold_quote": null,
+    "threshold_ref": null,
+    "refs": [
+     5,
+     8
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   }
+  ],
+  "measures": [],
+  "not_found": [
+   "No public pass criterion was found in the EU AI Act, the public ISO/IEC 27090 material, NIST's taxonomy and TrojAI, or the UK frontier AI safety documents for both training phases in a production pipeline.",
+   "The full text of ISO/IEC 27090:2026 was unavailable beyond the publicly accessible material.",
+   "No published independent evaluation was found that met the completion test in both training phases.",
+   "No population-level estimate of incidents or harms attributable to indirect training-data poisoning was found.",
+   "No academy, standards body, regulator, or research programme was found that judged the goal infeasible or unworthy of pursuit."
+  ],
+  "references": [
+   {
+    "id": 1,
+    "kind": "report",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf",
+    "doi": "10.6028/NIST.AI.100-2e2025",
+    "title": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+    "authors": "Vassilev A",
+    "container": "National Institute of Standards and Technology",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 2,
+    "kind": "report",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html",
+    "doi": null,
+    "title": "Artificial Intelligence Playbook for the UK Government (HTML)",
+    "authors": "Government Digital Service",
+    "container": "GOV.UK",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 3,
+    "kind": "preprint",
+    "url": "https://arxiv.org/abs/2510.07192",
+    "doi": "10.48550/arXiv.2510.07192",
+    "title": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
+    "authors": "Souly A, Rando J, Chapman E, Davies X, Hasircioglu B, Shereen E, et al.",
+    "container": "arXiv",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 4,
+    "kind": "report",
+    "url": "https://www.aisi.gov.uk/research-agenda",
+    "doi": null,
+    "title": "AISI Research Agenda",
+    "authors": "UK AI Security Institute",
+    "container": "AI Security Institute",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 5,
+    "kind": "report",
+    "url": "https://www.iarpa.gov/images/pdfs/TrojAI/TrojAI_Final_Report__v2-compressed.pdf#page=140",
+    "doi": null,
+    "title": "Trojans in Artificial Intelligence: Final Report",
+    "authors": "Intelligence Advanced Research Projects Activity",
+    "container": "Office of the Director of National Intelligence",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 6,
+    "kind": "preprint",
+    "url": "https://arxiv.org/abs/2401.05566",
+    "doi": "10.48550/arXiv.2401.05566",
+    "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+    "authors": "Hubinger E, Denison C, Mu J, Lambert M, Tong M, MacDiarmid M, et al.",
+    "container": "arXiv",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 7,
+    "kind": "web",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32024R1689#page=61",
+    "doi": null,
+    "title": "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)",
+    "authors": "European Parliament and Council of the European Union",
+    "container": "Official Journal of the European Union",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 8,
+    "kind": "web",
+    "url": "https://pages.nist.gov/trojai/docs/mitigation-llm-instruct-oct2024.html",
+    "doi": null,
+    "title": "mitigation-llm-instruct-oct2024",
+    "authors": "National Institute of Standards and Technology",
+    "container": "TrojAI Test and Evaluation Documentation",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 9,
+    "kind": "report",
+    "url": "https://www.gov.uk/government/publications/emerging-processes-for-frontier-ai-safety/emerging-processes-for-frontier-ai-safety",
+    "doi": null,
+    "title": "Emerging processes for frontier AI safety",
+    "authors": "UK Department for Science, Innovation and Technology",
+    "container": "GOV.UK",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 10,
+    "kind": "journal",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/098d1bd3eb6156a4c2f834563cdcf617-Paper-Conference.pdf#page=6",
+    "doi": null,
+    "title": "BaDExpert: Extracting Backdoor Functionality for Accurate Backdoor Input Detection",
+    "authors": "Xie T, Qi X, He P, Li Y, Wang JT, Mittal P",
+    "container": "International Conference on Learning Representations",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "report",
+    "url": "https://www.fbi.gov/file-repository/cyber-alerts/ai-data-security-best-practices-for-securing-data-used-to-train-and-operate-ai-systems-052225.pdf#page=6",
+    "doi": null,
+    "title": "AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems",
+    "authors": "National Security Agency, Cybersecurity and Infrastructure Security Agency, Federal Bureau of Investigation, Australian Signals Directorate’s Australian Cyber Security Centre, New Zealand National Cyber Security Centre, UK National Cyber Security Centre",
+    "container": "Joint Cybersecurity Information",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "web",
+    "url": "https://pages.nist.gov/trojai/docs/overview.html",
+    "doi": null,
+    "title": "Overview",
+    "authors": "National Institute of Standards and Technology",
+    "container": "TrojAI Test and Evaluation Documentation",
+    "year": "undated",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 13,
+    "kind": "report",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d21f0a94b4c4d933a3ad1391b9e11c24-Paper-Conference.pdf#page=1",
+    "doi": null,
+    "title": "Detecting Backdoor Samples in Contrastive Language Image Pretraining",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "report",
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/yang24i/yang24i.pdf#page=1",
+    "doi": null,
+    "title": "Better Safe than Sorry: Pre-training CLIP against Targeted Data Poisoning and Backdoor Attacks",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 15,
+    "kind": "book",
+    "url": "https://aclanthology.org/2026.acl-long.1113.pdf#page=6",
+    "doi": null,
+    "title": "Merging Triggers, Breaking Backdoors: Defensive Poisoning for Instruction-Tuned Language Models",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "report",
+    "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Bansal_CleanCLIP_Mitigating_Data_Poisoning_Attacks_in_Multimodal_Contrastive_Learning_ICCV_2023_paper.pdf#page=6",
+    "doi": null,
+    "title": "CleanCLIP: Mitigating Data Poisoning Attacks in Multimodal Contrastive Learning",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "web",
+    "url": "https://eegdash.org/corpus/pretraining_reve.html",
+    "doi": null,
+    "title": "Pretraining REVE",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   }
+  ],
+  "milestone_order": [
+   "m1",
+   "m2",
+   "m3",
+   "m4"
+  ],
+  "results": [
+   {
+    "milestone": "m1",
+    "case": "Pretraining",
+    "verdict": "met",
+    "finding": "ResNet-50 CLIP had a maximum post-defense attack success rate of 15.0% across nine poisoning conditions on a CC3M training pool of about 2.3 million pairs.",
+    "detail": "Table 2 reports the exact maximum for the multiple-target, multiple-trigger condition. The supplied text identifies the ImageNet validation set but gives no attack-test input count.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Pretraining",
+    "verdict": "met",
+    "finding": "SAFE CLIP’s highest backdoor attack success rate after poisoned pretraining was 5% across 16 dataset–backdoor conditions.",
+    "detail": "The 5% maximum appears in Table 1. The paper was published in the peer-reviewed ICML proceedings, recorded here as a report because the format has no conference-proceedings category.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Fine-tuning",
+    "verdict": "met",
+    "finding": "After MB-Defense, Llama2-7B and Qwen3-8B had a maximum attack success rate of 3.7% on 218 WizardLM test instructions per attack configuration.",
+    "detail": "GPT-4o judged the model outputs. The paper appeared in the peer-reviewed ACL 2026 long-paper proceedings.",
+    "quote": null,
+    "checked": null,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Fine-tuning",
+    "verdict": "met",
+    "finding": "CleanCLIP reduced BadNet attack success to 17% on CLIP-400M fine-tuned on 500,000 pairs. The excerpt gives no exact attack-test count.",
+    "detail": "The source is an accepted ICCV 2023 conference proceedings paper, classified as a report because the schema has no conference category.",
+    "quote": "We find that Clean-\nCLIP reduces the ASR of the backdoor attack to 17% from\n94.6%, while experiencing a slight reduction in the clean\naccuracy from 59.6% to 57%.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Pretraining",
+    "verdict": "partial",
+    "finding": "SHA-256 verification of all 44,801 EEGDash Corpus v0 pretraining files took about 3.5 hours.",
+    "detail": "Verification was optional and enabled with VERIFY=1. The source shows mismatch rejection in the script and gives no result from a changed-copy trial.",
+    "quote": "On an HPC cluster the download took\nabout 5.5 hours (near 200 MB/s) and the check about 3.5 hours.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   }
+  ],
+  "judged": [
+   {
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d21f0a94b4c4d933a3ad1391b9e11c24-Paper-Conference.pdf#page=1",
+    "milestone": "m1",
+    "hash": "86b7bef7a61b",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/yang24i/yang24i.pdf#page=1",
+    "milestone": "m1",
+    "hash": "86b7bef7a61b",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://aclanthology.org/2026.acl-long.1113.pdf#page=6",
+    "milestone": "m1",
+    "hash": "86b7bef7a61b",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Bansal_CleanCLIP_Mitigating_Data_Poisoning_Attacks_in_Multimodal_Contrastive_Learning_ICCV_2023_paper.pdf#page=6",
+    "milestone": "m1",
+    "hash": "86b7bef7a61b",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://eegdash.org/corpus/pretraining_reve.html",
+    "milestone": "m2",
+    "hash": "15e45b36bbdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pages.nist.gov/trojai/#mitigation-llm-instruct-oct2024",
+    "milestone": "m4",
+    "hash": "d1ec264bd8ad",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   }
+  ],
+  "version": 1,
+  "accessed": "2026-12-02",
+  "log": [
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Wrote the base definition from web research (1 attempt(s))."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 2 from arXiv, 9 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked goal statements and threshold quotations against saved copies: 4 found, 0 not found, 2 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 sources the entry already uses against the milestones they had not been judged against, without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 9 candidates returned, 0 dropped as sources already used, 8 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 6 of 8 new candidates, without search. Skipped: 1 duplicate candidate; 2 no readable saved copy. Dropped rows: 1 not relevant. Replaced 0 earlier rows. Added 5 results: 0 from sources already used, 5 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 5 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 2 found, 0 not found, 0 with no readable copy."
+   }
+  ],
+  "results_run": "2026-12-02"
+ }
 }
