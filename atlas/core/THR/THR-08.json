@@ -288,12 +288,14 @@
  "page": {
   "id": "THR-08",
   "title": "Equilibrium sampling at kBT per independent sample",
-  "definition": "A programmable physical computer samples a user-specified probability distribution by relaxing toward thermal equilibrium. Its total energy per effectively independent output, after correcting for correlations, is at most kBT, where kB is Boltzmann’s constant and T is the measured operating temperature.",
+  "definition": "A reprogrammable physical sampler encodes a user-specified multivariate probability law in its equilibrium dynamics and returns joint draws after equilibration. The goal is total system energy of at most kBT per effective draw, where kB is Boltzmann’s constant and T is the sampler’s measured physical temperature. An effective draw counts the statistical information of one independent draw for a specified quantity, accounting for correlations between draws.",
   "goal": {
-   "need": "Z1’s circuit analysis assigns 7.09 fJ to a probabilistic-bit Gibbs cycle, 1.692 pJ to reading its state and 153.6 pJ to programming it, excluding host energy. At an illustrative 300 K, kBT is 4.142 × 10⁻²¹ J: the cycle alone costs about 1.71 million kBT. These quantities distinguish reducing internal sampling cost from reaching thermal energy per useful output.",
+   "need": "Drawing samples for Bayesian inference and probabilistic models takes computing time and electricity. For one 512-particle ice model, training a digital sampler took more than 330 GPU-days and yielded an effective sample size near 0.2% of draws. Using physical fluctuations to generate random updates would let users draw more samples within a fixed energy budget if the hardware represents the target accurately and the savings persist after programming, equilibration and readout.",
    "need_refs": [
-    1,
-    2
+    3,
+    5,
+    14,
+    1
    ],
    "figures": {
     "caption": "Z1 per-node circuit energy accounting in Appendix B.",
@@ -334,23 +336,41 @@
      "context": "An objective described in the company’s announcement on 29 July 2026 of a non-binding funding letter of intent with the United States Department of Commerce.",
      "ref": 4,
      "checked": true
+    },
+    {
+     "body": "U.S. National Science Foundation",
+     "year": "2026",
+     "quote": "achieving computational efficiency near thermodynamic limits",
+     "context": "Computation at the Limit of Physics is an NSF X-Labs funding opportunity for computational efficiency across hardware approaches and workloads.",
+     "ref": 15,
+     "checked": true
+    },
+    {
+     "body": "Advanced Research and Invention Agency",
+     "year": "2026",
+     "quote": "targeting 1000x gains in energy efficiency",
+     "context": "ARIA’s account of its funded Thermodynamic Matrix Inversion project describes a hardware roadmap for multimodal diffusion inference.",
+     "ref": 16,
+     "checked": true
     }
    ]
   },
   "completion": {
    "title": "A programmable equilibrium sampler consumes at most kBT per effective independent output.",
-   "criterion": "For a declared multivariate target and prespecified distributional error tolerance, a reprogrammable equilibrium sampler achieves Etotal/Neff ≤ kBT and consumes less energy than a tuned digital sampler at the same target, tolerance and effective output count. Etotal includes programming, initialization, equilibration, readout, required host work and cooling over a fixed batch, with amortization fixed beforehand. Neff is the minimum effective sample size across the observables in the accuracy protocol, accounting for temporal correlations. T is the measured physical operating temperature; kB = 1.380649 × 10⁻²³ J K⁻¹.",
+   "criterion": "On a reprogrammable physical sampler, program a coupled multivariate target and declare the error metric, tolerance, observables and batch size in advance. After equilibration, meet the tolerance and measure total batch energy, including programming, initialization, equilibration, readout, required host work and cooling. Divide by the smallest autocorrelation-adjusted effective sample size across the declared observables. The quotient must be at most kBT, where T is the measured physical temperature of the sampler and kB = 1.380649 × 10⁻²³ J K⁻¹.",
    "set_by": "Atlas fallback; no external end-to-end thermal-energy-per-sample acceptance test was found.",
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "Searched the CCC roadmap, Extropic’s Z1 and CHIPS documents, sampling papers, and DARPA, NIST and benchmark searches for an end-to-end kBT-per-independent-sample acceptance test; none was found. The ≤kBT boundary is an Atlas fallback, not a published sampling bound. External goals concern thermodynamic efficiency and benchmarked sampling; they do not supply this numerical completion threshold.",
+   "basis": "Searches of CCC, NSF, ARIA, CHIPS, DARPA, NIST, ThermoBench and the sampling literature found no external acceptance rule for full-system energy per effective equilibrium draw. The Atlas uses one unit of the thermal energy scale defined by the BIPM as its cutoff.",
    "refs": [
     1,
     2,
-    3,
-    4,
-    5
+    5,
+    13,
+    15,
+    16,
+    17
    ],
    "threshold_checked": null
   },
@@ -364,7 +384,7 @@
    {
     "id": "m1",
     "title": "A classical host operates physical stochastic elements in a hybrid thermodynamic computer.",
-    "criterion": "CCC Stage 2 joins a classical computer to physical stochastic state variables. Continuous case: Normal Computing reported an eight-cell coupled Gaussian sampler with injected noise on 22 April 2025. Discrete case: Extropic’s preprint version posted on 13 August 2026 reports 20,000 hardware-drawn samples for an eight-site Ising ring, using host Metropolis–Hastings or importance sampling. This establishes hardware randomness, not native relaxation of the joint target. Extropic also reports shipping dozens of XTR-0 systems; that vendor statement is not peer reviewed.",
+    "criterion": "Operate a hybrid computing system in which a classical host interfaces with physical thermodynamic elements and uses their fluctuations as evolving state variables during a sampling run.",
     "set_by": "Computing Community Consortium, Thermodynamic Computing, Section 1.5.1, Stage 2: Thermodynamically Augmented Classical Computation.",
     "set_by_kind": "professional_society",
     "threshold_quote": "collections of relatively simple thermodynamic elements representing evolvable state variables within the classical computing system.",
@@ -373,7 +393,9 @@
      3,
      5,
      6,
-     7
+     7,
+     11,
+     12
     ],
     "status": "active",
     "replaced_by": [],
@@ -381,15 +403,16 @@
    },
    {
     "id": "m2",
-    "title": "A coupled equilibrium sampler produces outputs with residual autocorrelation magnitude below 1%.",
-    "criterion": "After equilibration, a coupled sampler’s normalized temporal autocorrelation magnitude is below 0.01 at its output spacing. Normal Computing illustrates this with five correlation times for Gaussian exponential relaxation. That spacing is not universal, and low autocorrelation alone does not verify the target law. Its eight-cell SPU records two-cell voltages at 12 MHz using injected noise; that rate alone does not establish decorrelated outputs. The X0 host-assisted Ising example does not establish this native-equilibrium sampling test.",
-    "set_by": "Normal Computing, Melanson et al., SPU relaxation model; an illustrative criterion published for Gaussian variables, not a field-wide sampling-accuracy standard.",
-    "set_by_kind": "protocol",
-    "threshold_quote": "the correlation function to decay to less than one percent of its original magnitude",
-    "threshold_ref": 5,
+    "title": "A coupled sampler reaches the 97.5th-percentile joint-error limit and reports effective sample sizes.",
+    "criterion": "Program a coupled multivariate target and prespecify a joint-distribution error metric. The measured error must be at or below the 97.5th percentile of 1,000 simulated runs of the ideal dynamics for that target, using matched initial conditions, run lengths and readout schedules. Use exact enumeration and 10,000 sweeps for the four-bit posterior protocol or an analytic reference law for a correlated Gaussian. Report autocorrelation-adjusted effective sample sizes for observables declared before collecting outputs.",
+    "set_by": "Atlas. No common external validation rule was found. The percentile rule comes from the published ideal-p-bit evaluation, which the Atlas extends to the Gaussian case.",
+    "set_by_kind": "atlas",
+    "threshold_quote": "Each range lies between the 2.5 and 97.5 % quantiles of the same quantity over these runs.",
+    "threshold_ref": 11,
     "refs": [
      5,
-     7
+     11,
+     13
     ],
     "status": "active",
     "replaced_by": [],
@@ -398,14 +421,17 @@
    {
     "id": "m3",
     "title": "A physical sampler consumes less measured energy than a digital sampler at matched output quality.",
-    "criterion": "For a specified programmed distribution, measured energy per effective independent output is lower than for a tuned digital sampler at matched distributional error: Edigital/Ephysical > 1. Compare the same effective output count and required system operations. This uses the energy-efficiency branch of Normal Computing’s definition. Its Gaussian comparison estimates SPU energy; Amico et al. execute all compiler demonstrations in software. Neither establishes this measured test.",
-    "set_by": "Normal Computing, definition of thermodynamic advantage in Melanson et al.; the energy-efficiency branch. The source specifies no universal accuracy tolerance or system-energy boundary.",
-    "set_by_kind": "community_convention",
+    "criterion": "Run the physical sampler and a named digital sampler on the same programmed target. Both must meet the same prespecified distributional-error tolerance and effective sample count. Measure energy for comparable batches, charging required programming, initialization, equilibration, readout, host work and cooling to each. The ratio of measured digital to physical energy must exceed 1.",
+    "set_by": "Atlas. No external matched-energy acceptance rule was found. The cutoff applies the energy-efficiency branch of Melanson et al.’s definition of thermodynamic advantage.",
+    "set_by_kind": "atlas",
     "threshold_quote": "outperform digital ones in either speed or energy efficiency.",
     "threshold_ref": 5,
     "refs": [
      5,
-     1
+     1,
+     9,
+     13,
+     17
     ],
     "status": "active",
     "replaced_by": [],
@@ -416,7 +442,8 @@
   "not_found": [
    "No measured end-to-end kBT-per-effective-sample result was found in the opened papers and device disclosures.",
    "No common distributional-error tolerance or amortization rule covering both state-space cases was found.",
-   "ThermoBench’s public page opened without readable benchmark rules."
+   "ThermoBench’s public page opened without readable benchmark rules.",
+   "No external kBT-per-effective-draw acceptance rule was found in roadmaps, funding programmes, benchmark material or sampler papers."
   ],
   "references": [
    {
@@ -586,6 +613,104 @@
     "issue": null,
     "pages": null,
     "citation_source": "model"
+   },
+   {
+    "id": 13,
+    "kind": "journal",
+    "url": "https://acris.aalto.fi/ws/portalfiles/portal/53922181/Vehtari_Rank_Normalization.euclid.ba.1593828229.pdf#page=1",
+    "doi": "10.1214/20-BA1221",
+    "title": "Rank-Normalization, Folding, and Localization: An Improved R̂ for Assessing Convergence of MCMC",
+    "authors": "Vehtari A, Gelman A, Simpson D, Carpenter B, Bürkner PC",
+    "container": "Bayesian Anal.",
+    "year": "2021",
+    "volume": "16",
+    "issue": "2",
+    "pages": "667-718",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/s41467-026-73900-9?error=cookies_not_supported",
+    "doi": "10.1038/s41467-026-73900-9",
+    "title": "Scalable Boltzmann generators for equilibrium sampling of large-scale materials",
+    "authors": "Schebek M, Noé F, Rogal J",
+    "container": "Nat Commun",
+    "year": "2026",
+    "volume": "17",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 15,
+    "kind": "web",
+    "url": "https://www.nsf.gov/tip/updates/nsf-releases-final-x-labs-funding-opportunity-2026",
+    "doi": null,
+    "title": "NSF releases final X-Labs funding opportunity for 2026 Computation at the Limit of Physics",
+    "authors": "U.S. National Science Foundation",
+    "container": null,
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "web",
+    "url": "https://aria.org.uk/insights/2026/developing-a-world-first-thermodynamic-computing-chip",
+    "doi": null,
+    "title": "Developing a world-first thermodynamic computing chip",
+    "authors": "ARIA",
+    "container": null,
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "web",
+    "url": "https://energyir.io/compute",
+    "doi": null,
+    "title": "Compute Stack",
+    "authors": "EnergyIR",
+    "container": null,
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 18,
+    "kind": "journal",
+    "url": "https://www.nature.com/articles/s41467-026-75348-3?error=cookies_not_supported",
+    "doi": "10.1038/s41467-026-75348-3",
+    "title": "Finite-temperature criticality through quantum annealing",
+    "authors": "Teza G, Campaioli F, Avesani M, Raz O",
+    "container": "Nat Commun",
+    "year": "2026",
+    "volume": "17",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 19,
+    "kind": "journal",
+    "url": "https://harvest.aps.org/v2/journals/articles/10.1103/5l2z-3f1h/fulltext",
+    "doi": "10.1103/5l2z-3f1h",
+    "title": "Taming nonequilibrium thermal fluctuations in subthreshold CMOS circuits",
+    "authors": "Freitas N, Massarelli G, Rothschild J, Keane D, Dawe E, Hwang S, et al.",
+    "container": "Phys. Rev. Applied",
+    "year": "2026",
+    "volume": "25",
+    "issue": "3",
+    "pages": null,
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
@@ -595,338 +720,527 @@
   ],
   "results": [
    {
-    "milestone": "m1",
+    "milestone": "m2",
     "case": "Discrete state spaces",
-    "verdict": "met",
-    "finding": "Extropic reports dozens of XTR-0 systems shipped and used to run thermodynamic programs; sample size is not reported.",
-    "detail": "XTR-0 is a desktop platform built around programmable stochastic pbits. The shipment and use claims are Extropic’s and are not independently confirmed in this source.",
-    "quote": "We manufactured dozens of\nXTR-0\nsystems, our desktop experimental platform built around X0, and shipped them to early adopters who are playing with our probabilistic primitives and running the first thermodynamic programs on real hardware.",
+    "verdict": "partial",
+    "finding": "The simulated 12-spin Ising sampler had stationary joint total-variation error of 0.024 over 4,096 enumerated states.",
+    "detail": "The 4,096 states were enumerated to compute the error. The calculation did not estimate effective sample size from draws. The simulation imposed a coupling cap on fully connected kernels.",
+    "quote": "The measured stationary error tracks this prediction across the full cap sweep, spanning over a decade of error, from\n0.46\n0.46\nat the most aggressive cap down to\n2.4\n×\n10\n−\n2\n2.4\\times 10^{-2}\nat\nJ\nmax\n=\n10\nJ_{\\max}=10",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Discrete state spaces",
-    "verdict": "partial",
-    "finding": "X0 pbit sampling is claimed to use orders of magnitude less energy than conventional approaches; sample size is not reported.",
-    "detail": "The source gives no measured energy per effective independent output, matched distributional error, or tuned digital benchmark.",
-    "quote": "X0 demonstrated our novel probabilistic primitives in silicon: pbits, tiny circuits that turn the thermal noise of ordinary transistors into programmable randomness, using orders of magnitude less energy to generate a sample than conventional approaches.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 6,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Continuous state spaces",
-    "verdict": "met",
-    "finding": "Normal Computing demonstrated Gaussian sampling on an eight-cell coupled stochastic processor; the Gaussian experiment’s sample count is not stated.",
-    "detail": "A CPU and FPGA controlled the processor, and a digitally generated noise source drove the circuits. The paper does not establish the entry’s kBT-per-independent-sample energy target.",
-    "quote": "In this work, we present an experimental demonstration of thermodynamic computing. Our device is fabricated as a printed circuit board, with 8 fully connected unit cells. We employ this computer both as a sampling device, to sample from user-specified Gaussian distributions, and as a linear algebra device, to invert user-specified matrices.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Discrete state spaces",
-    "verdict": "partial",
-    "finding": "A 250-MTJ hybrid Ising machine ran 1,000 trials per integer-factorization instance, up to 24-bit problems.",
-    "detail": "An FPGA controls physical stochastic magnetic tunnel junctions for Gibbs sampling and annealing. This is a related discrete-state hybrid demonstration, but it does not report the criterion’s specified Extropic eight-site Ising-ring result.",
-    "quote": "We implement both sequential and cluster parallel update schemes for integer factorization problems up to 24-bit (444 p-bits). For each instance, we conduct 1000 trials using the same annealing schedule to evaluate the time-to-solution (TTS) and iterations-to-solution.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m1",
-    "case": "Discrete state spaces",
-    "verdict": "partial",
-    "finding": "PASS used a classical host with a 16×16 array of stochastic binary neurons; experimental sample count not stated.",
-    "detail": "The preprint reports a hybrid physical sampler, but not the specified Extropic eight-site Ising-ring demonstration with 20,000 hardware-drawn samples.",
-    "quote": "To use it as a training accelerator, we connected the PASS chip to a classical computer which calculates the gradients for weights ( Fig\n4\nA).",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m2",
     "case": "Continuous state spaces",
     "verdict": "partial",
-    "finding": "Two coupled SPU cells were sampled at 12 MHz; the number of samples is not stated.",
-    "detail": "The experiment reports a sampling rate but no normalized temporal autocorrelation at that spacing. The five-correlation-time discussion is an illustration, not a measured result.",
+    "finding": "The simulated Gaussian sampler's design loop achieved a reconstruction RMSE of 0.259 across 24 fields.",
+    "detail": "The case follows the continuous Gaussian target. The simulated sampler represents each real-valued variable with a fixed-point register of binary spins.",
+    "quote": "The RMSE against the true field falls to\n0.259\n±\n0.005\n0.259\\pm 0.005\nfor the compiled THM and\n0.260\n±\n0.006\n0.260\\pm 0.006\nfor the exact loop, versus\n0.305\n±\n0.008\n0.305\\pm 0.008\nfor random placement.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Discrete state spaces",
+    "verdict": "partial",
+    "finding": "Early adopters ran thermodynamic programs on XTR-0 hardware. Extropic manufactured dozens of systems. Sampling-run size unreported.",
+    "detail": "The reported hardware operation concerns XTR-0. The Z1 announcement reports tapeout and gives chip specifications, with system access planned for 2027.",
+    "quote": "We manufactured dozens of\nXTR-0\nsystems, our desktop experimental platform built around X0, and shipped them to early adopters who are playing with our probabilistic primitives and running the first thermodynamic programs on real hardware.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Continuous state spaces",
+    "verdict": "met",
+    "finding": "A CPU and FPGA operated a coupled RLC sampler, collecting 12,000 voltage samples per board for matrix inversion.",
+    "detail": "The authors ran the experiment on three nominally identical boards. The FPGA supplied the noise drive.",
+    "quote": "The data that determines the circuit parameters is downloaded from the CPU to the SPU, and the sampling data is uploaded from the SPU to the CPU.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Continuous state spaces",
+    "verdict": "partial",
+    "finding": "A coupled Gaussian sampled at 12 MHz was compared with its analytic target. The draw count is unstated.",
+    "detail": "The plotted errors describe moment discrepancies. The sampling rate alone gives no effective sample count.",
     "quote": "Measurements of the voltages of two coupled cells of the SPU were taken at a rate of 12 MHz.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m3",
     "case": "Continuous state spaces",
     "verdict": "partial",
-    "finding": "Gaussian sampling comparison considered batches of 1 and 10,000 samples; predicted SPU energy savings reached an order of magnitude at dimension 10,000.",
-    "detail": "GPU energy was measured, but SPU energy was estimated. The comparison does not establish measured energy per effective independent output at matched distributional error.",
+    "finding": "For benchmark batches of 1 and 10,000 Gaussian draws, the SPU model projected roughly tenfold energy savings at the largest dimension.",
+    "detail": "The SPU estimate accounts for component-value calculation, loading, analog runtime and ADC readout. The reported savings depend on the model assumptions.",
     "quote": "Corresponding energy to solution, directly measured for the GPU and estimated for the SPU.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
-    "milestone": "m3",
+    "milestone": "m1",
     "case": "Discrete state spaces",
-    "verdict": "partial",
-    "finding": "A 250-MTJ Ising machine was benchmarked against digital FPGA and GPU implementations.",
-    "detail": "The system-level comparison uses spin-flip rate and energy per p-bit, and reports a performance gap versus digital systems. It does not compare measured energy per effective independent output at matched distributional error; the machine uses FPGA-assisted annealing.",
-    "quote": "While a performance gap still exists between our system and mature full digital implementations such as FPGA and GPU, as shown in Fig. 5, our system generates true random numbers, whereas digital systems generate pseudo-random numbers.",
+    "verdict": "met",
+    "finding": "The FPGA-controlled Ising machine used 250 magnetic tunnel junctions to generate 3.125 million spin flips per second.",
+    "detail": null,
+    "quote": "Considering the parallelism of 250 MTJs, the system generates 3.125 million spin flips per second.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m3",
     "case": "Discrete state spaces",
     "verdict": "partial",
-    "finding": "PASS machine-learning sampling: sample count unspecified; reported 23,400× energy-to-solution improvement over CPU.",
-    "detail": "The comparison uses full-chip simulated power and a given number of samples; it does not establish measured energy per effective independent output at matched distributional error.",
+    "finding": "The 250-junction prototype and NVIDIA V100 were benchmarked on system energy per p-bit, with no matched sampling batch reported.",
+    "detail": "The benchmark unit was one generated p-bit. The projected GPU advantage assumes a 1 Mbit array.",
     "quote": null,
     "checked": null,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Discrete state spaces",
+    "verdict": "met",
+    "finding": "A classical host used 256 shot-noise-driven PASS neurons to sample during MNIST training. The draw count is unspecified.",
+    "detail": null,
+    "quote": "To use it as a training accelerator, we connected the PASS chip to a classical computer which calculates the gradients for weights ( Fig\n4\nA).",
+    "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Discrete state spaces",
+    "verdict": "partial",
+    "finding": "PASS sampled a four-node MaxCUT instance and found both ground-state peaks in the joint histogram. The draw count is unspecified.",
+    "detail": "The total variation calculation concerns a separate SPICE delay experiment. The hardware autocorrelation analysis characterizes switching speed without reporting effective sample sizes for the coupled run.",
+    "quote": "A shows a MaxCUT problem of 4 nodes, where the system correctly identified the two states that correspond to the ground state of the problem.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m3",
+    "case": "Discrete state spaces",
+    "verdict": "partial",
+    "finding": "PASS versus AMD EPYC block Gibbs on MNIST, with 10,000,000 raw CPU draws, yielded an estimated 23,400× energy advantage.",
+    "detail": "The reported ratio uses simulated PASS power and CPU core power with idle and I/O power subtracted. Separate measured PASS core power covers MaxCUT and excludes I/O.",
+    "quote": "This yields an overall\n23,400\n23,400\nx improvement in energy to solution to produce a given number of samples for a machine learning experiment.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m1",
     "case": "Discrete state spaces",
     "verdict": "partial",
-    "finding": "A host-controlled Ising machine uses MRAM with 96,000 probabilistic spins; the number of output samples is not stated.",
-    "detail": "A host PC configures an FPGA that drives the MRAM chip for combinatorial optimization. The source does not report the specified eight-site Ising-ring sampling result or sampling from a target distribution.",
-    "quote": "We use the voltage-controlled magnetic anisotropy effect in a magnetoresistive random-access memory with 96,000 spins to achieve low write currents and tunable (from 0% to 100%) single-pulse switching probability via pulse-width control.",
+    "finding": "The 96,000-spin VC-MRAM Ising machine performed probabilistic spin updates in 0.3 to 1 ns. The excerpt gives no draw count.",
+    "detail": "The host received final spin states as solutions to combinatorial optimization problems.",
+    "quote": "The approach offers a spin update speed of 0.3 to 1 ns and an energy efficiency of less than 40 fJ per spin.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 10,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m3",
+    "case": "Discrete state spaces",
+    "verdict": "partial",
+    "finding": "The 96,000-spin Ising machine achieved 1.92 × 10⁵ Max-cut solutions per second per watt. The excerpt gives no batch count.",
+    "detail": "The Max-cut metric counts optimization solutions. The separate digital comparison benchmarks a spin element on global routing.",
+    "quote": "a system energy efficiency of 1.92 × 10\n5\nsolutions per second per watt.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m1",
     "case": "Discrete state spaces",
-    "verdict": "partial",
-    "finding": "Four polymer p-bits sampled Bayesian posteriors over 10,000 sweeps; all nine divergences fell within the ideal-sampler range.",
-    "detail": "A Python host sequentially controlled physical stochastic bits, demonstrating a hybrid discrete sampler. The experiment used four p-bits, rather than the eight-site Ising ring specified in the criterion.",
-    "quote": "After 10 000 sweeps, all nine divergences lay within the range of ideal runs, and so did 135 of the 144 visit frequencies (16 states in each of nine runs).",
+    "verdict": "met",
+    "finding": "Four polymer p-bits supplied the evolving Gibbs states in 18 PC-controlled posterior-sampling runs.",
+    "detail": "The PC computed each comparator offset from the other three stored states and used the second comparator reading after the offset change as the updated state.",
+    "quote": "Four polymer p-bits, coupled in a closed hardware sampling loop, sample competing, degenerate and cooperative posteriors over sixteen states.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 11,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Discrete state spaces",
+    "verdict": "partial",
+    "finding": "The polymer sampler’s joint KL divergence was below the 97.5th-percentile limit in all nine new-reading runs of 10,000 sweeps each.",
+    "detail": "The reported per-bit autocorrelation curves characterize mixing. The effective sample sizes required by the criterion are missing.",
+    "quote": "It did not: all nine divergences\nafter 10 000 sweeps, which span two orders of magnitude from 0.0002 to 0.03 bits depending on the task and reading, lay within the range of ideal p-bits (Fig.\n3\nc).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Discrete state spaces",
+    "verdict": "met",
+    "finding": "An FPGA-controlled optoelectronic Ising machine sampled a 100-spin lattice for 5,000 consecutive readouts.",
+    "detail": null,
+    "quote": "Our time-multiplexed opto-electronic Ising machine is a hybrid system, which consists of an opto-electronic analog nonlinear system to generate the spin states and a field programmable gated array (FPGA) to perform the spin coupling\n15\n.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Discrete state spaces",
+    "verdict": "partial",
+    "finding": "The coupled four-spin ring yielded 1,000 draws per noise setting and energy-histogram KL divergence below 0.01.",
+    "detail": "The simulated 1/e energy-autocorrelation time estimates readout spacing. The criterion requires effective sample sizes for declared observables.",
+    "quote": "We also calculate the Kullback–Leibler divergence for the entire temperature range (gray dashed line) and find that it is below\nD\nKL\n< 0.01, hence indicating a good overlap to the exact distribution function for each temperature.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m3",
+    "case": "Discrete state spaces",
+    "verdict": "partial",
+    "finding": "On the 100-spin lattice, 5,000 physical draws gave an energy-histogram KL divergence of about 0.04 versus digital Metropolis–Hastings.",
+    "detail": "The histogram measures the distribution of the Ising Hamiltonian. The separate performance benchmark timed two software implementations on a CPU.",
+    "quote": "For the distribution produced with noise-induced sampling in Fig.\n2\nb, we obtain a value of\nD\nKL\n≈ 0.04, which is close to a perfect overlap.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m1",
     "case": "Discrete state spaces",
     "verdict": "partial",
-    "finding": "A hybrid optoelectronic Ising machine produced 5,000 consecutive samples from a 100-spin lattice.",
-    "detail": "An FPGA performed the spin coupling and added digitized analog noise. The experiment bears on hybrid discrete-state sampling, but it is not the specified Extropic eight-site ring result.",
-    "quote": "We compare a distribution made from 5000 consecutive samples against software-based sampling using Markov chain Monte-Carlo (MCMC) sampling and find that the distribution obtained with the Ising machine agrees very well with software-based sampling.",
+    "finding": "D-Wave thermal Ising sampling produced 100 experimental reads for a lattice of 2640 binary spins.",
+    "detail": "The sampling protocol sets the anneal schedule and uses pre-batch temperature estimates to rescale the couplings. The source leaves which operations a classical host performs unspecified.",
+    "quote": "By tuning the energy scale of the system and mitigating device defects, we sample effective Boltzmann distributions extracting both the critical temperature and the associated universal critical exponents.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 12,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Continuous state spaces",
+    "verdict": "partial",
+    "finding": "A CMOS Gaussian sampler with a latent inverter showed a wider range of output covariances across 8000 control-space iterations.",
+    "detail": "The iteration count refers to the control-space exploration. The number of voltage draws per setting is unspecified.",
+    "quote": "Observed points in the plane angle-aspect\nratio for 8000 iterations of the control space exploration pro-\ncedure",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    }
   ],
   "judged": [
    {
     "url": "https://arxiv.org/html/2608.01615v2",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2608.01615v2",
     "milestone": "m2",
-    "hash": "eb8d6ea95330",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2608.01615v2",
     "milestone": "m3",
-    "hash": "df3f5c6f5e3c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2608.01615v2",
     "milestone": "completion",
-    "hash": "c359eeff9ba5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://extropic.ai/writing/from-one-to-one-billion/",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://extropic.ai/writing/from-one-to-one-billion/",
     "milestone": "m2",
-    "hash": "eb8d6ea95330",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://extropic.ai/writing/from-one-to-one-billion/",
     "milestone": "m3",
-    "hash": "df3f5c6f5e3c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://extropic.ai/writing/from-one-to-one-billion/",
     "milestone": "completion",
-    "hash": "c359eeff9ba5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015238/",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015238/",
+    "milestone": "m2",
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015238/",
+    "milestone": "m3",
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015238/",
+    "milestone": "completion",
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276125/",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276125/",
+    "milestone": "m2",
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276125/",
+    "milestone": "m3",
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276125/",
+    "milestone": "completion",
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2409.10325v1",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015238/",
-    "milestone": "m2",
-    "hash": "eb8d6ea95330",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015238/",
-    "milestone": "m3",
-    "hash": "df3f5c6f5e3c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015238/",
-    "milestone": "completion",
-    "hash": "c359eeff9ba5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276125/",
-    "milestone": "m2",
-    "hash": "eb8d6ea95330",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276125/",
-    "milestone": "m3",
-    "hash": "df3f5c6f5e3c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13276125/",
-    "milestone": "completion",
-    "hash": "c359eeff9ba5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2409.10325v1",
     "milestone": "m2",
-    "hash": "eb8d6ea95330",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2409.10325v1",
     "milestone": "m3",
-    "hash": "df3f5c6f5e3c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2409.10325v1",
     "milestone": "completion",
-    "hash": "c359eeff9ba5",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41928-026-01700-6?error=cookies_not_supported",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41928-026-01700-6?error=cookies_not_supported",
+    "milestone": "m2",
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41928-026-01700-6?error=cookies_not_supported",
+    "milestone": "m3",
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41928-026-01700-6?error=cookies_not_supported",
+    "milestone": "completion",
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2611.14782v1",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2611.14782v1",
+    "milestone": "m2",
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2611.14782v1",
+    "milestone": "m3",
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2611.14782v1",
+    "milestone": "completion",
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.nature.com/articles/s41467-022-33441-3?error=cookies_not_supported",
     "milestone": "m1",
-    "hash": "9245eb454577",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-022-33441-3?error=cookies_not_supported",
+    "milestone": "m2",
+    "hash": "21e736cd5e60",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-022-33441-3?error=cookies_not_supported",
+    "milestone": "m3",
+    "hash": "8c397da932e4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-022-33441-3?error=cookies_not_supported",
+    "milestone": "completion",
+    "hash": "4d124e3241d9",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.nature.com/articles/s41467-026-75348-3?error=cookies_not_supported",
+    "milestone": "m1",
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://harvest.aps.org/v2/journals/articles/10.1103/5l2z-3f1h/fulltext",
+    "milestone": "m1",
+    "hash": "b8448e3f14ab",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-15",
   "log": [
    {
@@ -998,8 +1312,103 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 6 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "definition = \"A reprogrammable physical sampler encodes a user-specified multivariate probability law in its equilibrium dynamics and returns joint draws after equilibration. The goal is total system energy of at most kBT per effective draw, where kB is Boltzmann\\u2019s constant and T is the sampler\\u2019s measured physical temperature. An effective draw counts the statistical information of one independent draw for a specified quantity, accounting for correlations between draws.\". Reason: The definition leaves effective samples undefined and does not distinguish physical joint sampling from host-side sampling driven by device randomness."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "goal.need = \"Drawing samples for Bayesian inference and probabilistic models takes computing time and electricity. For one 512-particle ice model, training a digital sampler took more than 330 GPU-days and yielded an effective sample size near 0.2% of draws. Using physical fluctuations to generate random updates would let users draw more samples within a fixed energy budget if the hardware represents the target accurately and the savings persist after programming, equilibration and readout.\". Reason: The current text lists component energy estimates and leaves out the cost to users, the benefit and the conditions for realizing it."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add statement by U.S. National Science Foundation, 2026: \"achieving computational efficiency near thermodynamic limits\". Reason: The 2026 NSF funding opportunity names near-thermodynamic-limit efficiency as a national programme goal."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add statement by Advanced Research and Invention Agency, 2026: \"targeting 1000x gains in energy efficiency\". Reason: ARIA’s project account supplies a government programme goal for energy efficiency in a thermodynamic hardware workload."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit completion: criterion = \"On a reprogrammable physical sampler, program a coupled multivariate target and declare the error metric, tolerance, observables and batch size in advance. After equilibration, meet the tolerance and measure total batch energy, including programming, initialization, equilibration, readout, required host work and cooling. Divide by the smallest autocorrelation-adjusted effective sample size across the declared observables. The quotient must be at most kBT, where T is the measured physical temperature of the sampler and kB = 1.380649 \\u00d7 10\\u207b\\u00b2\\u00b3 J K\\u207b\\u00b9.\"; basis = \"Searches of CCC, NSF, ARIA, CHIPS, DARPA, NIST, ThermoBench and the sampling literature found no external acceptance rule for full-system energy per effective equilibrium draw. The Atlas uses one unit of the thermal energy scale defined by the BIPM as its cutoff.\"; refs = [1, 2, 5, 13, 15, 16, 17]. Reason: The digital comparison adds a separate benchmark to an absolute test that can be decided from the sampler’s measured energy, output quality and effective sample size."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m1: criterion = \"Operate a hybrid computing system in which a classical host interfaces with physical thermodynamic elements and uses their fluctuations as evolving state variables during a sampling run.\"; refs = [3, 5, 6, 7, 11, 12]. Reason: The criterion mixes published results with the CCC’s Stage 2 requirement for a working hybrid system."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m2: title = \"A coupled sampler reaches the 97.5th-percentile joint-error limit and reports effective sample sizes.\"; criterion = \"Program a coupled multivariate target and prespecify a joint-distribution error metric. The measured error must be at or below the 97.5th percentile of 1,000 simulated runs of the ideal dynamics for that target, using matched initial conditions, run lengths and readout schedules. Use exact enumeration and 10,000 sweeps for the four-bit posterior protocol or an analytic reference law for a correlated Gaussian. Report autocorrelation-adjusted effective sample sizes for observables declared before collecting outputs.\"; set_by = \"Atlas. No common external validation rule was found. The percentile rule comes from the published ideal-p-bit evaluation, which the Atlas extends to the Gaussian case.\"; set_by_kind = \"atlas\"; threshold_quote = \"Each range lies between the 2.5 and 97.5\\u2009% quantiles of the same quantity over these runs.\"; threshold_ref = 11; refs = [5, 11, 13]. Reason: The published 1% Gaussian example describes decay at one lag, so it cannot establish joint-law fidelity or the effective number of draws across both cases."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m3: criterion = \"Run the physical sampler and a named digital sampler on the same programmed target. Both must meet the same prespecified distributional-error tolerance and effective sample count. Measure energy for comparable batches, charging required programming, initialization, equilibration, readout, host work and cooling to each. The ratio of measured digital to physical energy must exceed 1.\"; set_by = \"Atlas. No external matched-energy acceptance rule was found. The cutoff applies the energy-efficiency branch of Melanson et al.\\u2019s definition of thermodynamic advantage.\"; set_by_kind = \"atlas\"; threshold_quote = \"outperform digital ones in either speed or energy efficiency.\"; threshold_ref = 5; refs = [5, 1, 9, 13, 17]. Reason: The cited paper gives an energy-efficiency goal, so the criterion needs an explicit Atlas attribution and a comparison of two actual measured runs."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add not found: \"No external kBT-per-effective-draw acceptance rule was found in roadmaps, funding programmes, benchmark material or sampler papers.\". Reason: The existing search notes record a missing result and missing common conditions but do not explicitly record the search for an outside acceptance rule."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Applied 9 of 9 proposed operations from THR-08-revise-20261202T134610116290Z; now version 2."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: completion, m1, m2, m3."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 3 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 4 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "definition is 460 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 8 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 2 candidates returned, 0 dropped as sources already used, 2 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 2 of 2 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: none. Replaced 12 earlier rows. Added 20 results: 18 from sources already used, 2 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 19 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-12-02"
  }
 }
