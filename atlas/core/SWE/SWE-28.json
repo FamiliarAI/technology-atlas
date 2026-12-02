@@ -21,9 +21,392 @@
    "reason": "Placed from DARPA programme: MOCHA on 2026-12-02. MOCHA targets rapid compiler retargeting with little manual effort and efficient execution across new hardware combinations. SWE-01 tests whether the toolchain produces functional-correctness proofs."
   }
  ],
- "models": {},
+ "models": {
+  "page": "gpt-6.2-sol"
+ },
  "sources": [],
  "provenance": {},
  "field": "SWE",
- "status": "active"
+ "status": "active",
+ "page": {
+  "id": "SWE-28",
+  "title": "Performance-portable compilation for new hardware combinations",
+  "definition": "A compiler adapts with little handwritten code to new accelerators, processors specialized for particular operations. It generates efficient machine code from the same source for different hardware configurations, deciding which processor runs each part and accounting for data transfers between processors.",
+  "goal": {
+   "need": "Adding an accelerator can force application teams to rewrite code around vendor libraries. In one benchmark, 44.44% of 63 PyTorch functions failed at least one test on tensor processors. Library tuning helps on devices the library already supports. Teams could adopt new devices with fewer rewrites and use several types of processor in one application if the compiler can model each device and the cost of moving data between them.",
+   "need_refs": [
+    1,
+    3,
+    4,
+    5,
+    6
+   ],
+   "figures": {
+    "caption": "Share of benchmarked functions passing every check on graphics and tensor processors",
+    "columns": [
+     "Framework version",
+     "Functions tested",
+     "Graphics processors",
+     "Tensor processors"
+    ],
+    "rows": [
+     [
+      "TensorFlow 2.11.0",
+      "65",
+      "78%",
+      "71%"
+     ],
+     [
+      "PyTorch 1.12.0",
+      "63",
+      "92%",
+      "57%"
+     ],
+     [
+      "JAX 0.4.8",
+      "63",
+      "98%",
+      "97%"
+     ]
+    ],
+    "note": "Pass rates are the whole percentages printed in Table 1 of the study.",
+    "ref": 3
+   },
+   "statements": [
+    {
+     "body": "Defense Advanced Research Projects Agency",
+     "year": "2024",
+     "quote": "rapidly adapt compilers to new hardware components with minimal human intervention",
+     "context": "The MOCHA programme also targets efficient compilation across combinations of different processors.",
+     "ref": 1,
+     "checked": false
+    },
+    {
+     "body": "OpenXLA Project",
+     "year": "2023",
+     "quote": "compile and optimize any model in their preferred framework, for a wide range of hardware",
+     "context": "The project’s launch statement sets this goal for machine-learning models.",
+     "ref": 4,
+     "checked": true
+    }
+   ]
+  },
+  "completion": {
+   "title": "A compiler reaches 5× baseline code performance on six hardware types with 90% fewer adaptation lines.",
+   "criterion": "Meet both targets in MOCHA assessment 3.2. Adapt an end-to-end compiler to the mixed hardware and compile the benchmark for 12 components of six types at the source-size setting of 1,000,000. Use at least 90% fewer human-written lines of code or annotation for adaptation and achieve at least 5× the conventional baseline for compiled-code performance under DARPA’s evaluation of throughput, power consumption and memory footprint.",
+   "set_by": "DARPA MOCHA, Broad Agency Announcement HR001124S0035, Amendment 1, Figures 5 and 6. The thresholds appear in tables.",
+   "set_by_kind": "government_programme",
+   "threshold_quote": null,
+   "threshold_ref": null,
+   "basis": "The final MOCHA test requires both low-effort adaptation and efficient execution across a hardware mix. The challenge includes emerging components alongside established targets. DARPA gives one 5× code-performance target, and its public FAQ leaves the combination of throughput, power and memory unspecified.",
+   "refs": [
+    2,
+    7,
+    1
+   ],
+   "threshold_checked": null
+  },
+  "case_label": null,
+  "cases": [],
+  "milestone_structure": "sequence",
+  "milestones": [
+   {
+    "id": "m1",
+    "title": "A compiler uses a learned hardware performance model to generate code.",
+    "criterion": "Use a performance model learned from measurements, simulation or hardware descriptions to guide machine-code generation for the target processor or accelerator.",
+    "set_by": "DARPA MOCHA, Proposers Day briefing and the Year 1 technical focus in Broad Agency Announcement HR001124S0035, Amendment 1.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "Learning back-end performance models",
+    "threshold_ref": 7,
+    "refs": [
+     7,
+     2
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m2",
+    "title": "A compiler matches baseline performance on two hardware types with 50% fewer adaptation lines.",
+    "criterion": "In MOCHA assessment 1.2, compile the benchmark for four components of two types at the source-size setting of 25,000. Match or exceed conventional compiled-code performance on the single evaluation criterion while reducing the human-written code or annotation required for adaptation by at least 50%.",
+    "set_by": "DARPA MOCHA, Broad Agency Announcement HR001124S0035, Amendment 1, Figures 5 and 6. The thresholds appear in tables.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": null,
+    "threshold_ref": null,
+    "refs": [
+     2,
+     7
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m3",
+    "title": "A compiler reaches 2.5× baseline performance on four hardware types with 75% fewer adaptation lines.",
+    "criterion": "In MOCHA assessment 2.2, compile the benchmark for eight components of four types at the source-size setting of 100,000. Achieve at least 2.5× conventional compiled-code performance under the two-criterion evaluation and reduce human-written code or annotation for adaptation by at least 75%. The second-year challenge includes emerging components represented by simulation or real hardware.",
+    "set_by": "DARPA MOCHA, Broad Agency Announcement HR001124S0035, Amendment 1, Figures 5 and 6. The thresholds appear in tables.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": null,
+    "threshold_ref": null,
+    "refs": [
+     2,
+     7
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m4",
+    "title": "A compiler partitions source code and automatically maps the parts to different hardware types.",
+    "criterion": "Use an end-to-end compiler to recognize patterns in source code, partition the program into modules and assign those modules to suitable components in a system with different kinds of accelerator.",
+    "set_by": "DARPA MOCHA, the FY 2027 RDT&E Project Justification and Year 3 technical focus in Broad Agency Announcement HR001124S0035, Amendment 1.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "automatically recognize source code patterns that can be allocated to specific hardware accelerators.",
+    "threshold_ref": 6,
+    "refs": [
+     6,
+     2
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   }
+  ],
+  "measures": [],
+  "not_found": [
+   "The MOCHA solicitation, briefing and FAQ give no separate pass cutoffs for the six-month mini-assessments.",
+   "The MOCHA assessment tables give source-code sizes without identifying the unit.",
+   "The MOCHA solicitation, FAQ and evaluation update give no final formula for combining throughput, power consumption and memory footprint.",
+   "No public MOCHA annual assessment scorecard or published result meeting both final targets was found in the programme, evaluator or performer material.",
+   "No body with standing was found to reject the full capability as unachievable or unworthy of pursuit."
+  ],
+  "references": [
+   {
+    "id": 1,
+    "kind": "web",
+    "url": "https://www.darpa.mil/research/programs/mocha-machine-learning",
+    "doi": null,
+    "title": "Machine learning and Optimization-guided Compilers for Heterogeneous Architectures (MOCHA)",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "DARPA",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 2,
+    "kind": "report",
+    "url": "https://www.darpa.mil/sites/default/files/attachment/2024-11/hr001124s4s0035-amendment-1-mocha.pdf",
+    "doi": null,
+    "title": "Broad Agency Announcement: Machine learning and Optimization-guided Compilers for Heterogeneous Architectures (MOCHA), HR001124S0035, Amendment 1",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "DARPA Information Innovation Office",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 3,
+    "kind": "book",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/42c40aff7814e9796266e12053b1c610-Paper-Conference.pdf#page=1",
+    "doi": null,
+    "title": "The Grand Illusion: The Myth of Software Portability and Implications for ML Progress.",
+    "authors": "Mince F, Dinh D, Kgomo J, Thompson N, Hooker S",
+    "container": "Advances in Neural Information Processing Systems",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 4,
+    "kind": "web",
+    "url": "https://opensource.googleblog.com/2023/03/openxla-is-ready-to-accelerate-and-simplify-ml-development.html?m=0",
+    "doi": null,
+    "title": "OpenXLA is available now to accelerate and simplify machine learning",
+    "authors": "Rubin J",
+    "container": "Google Open Source Blog",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 5,
+    "kind": "web",
+    "url": "https://www.sei.cmu.edu/blog/choosing-the-hardware-that-will-put-darpa-mochas-compilers-to-the-test/",
+    "doi": "10.58012/vj42-a808",
+    "title": "Choosing the Hardware That Will Put DARPA MOCHA’s Compilers to the Test",
+    "authors": "Wohlbier J",
+    "container": "Carnegie Mellon University Software Engineering Institute",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 6,
+    "kind": "report",
+    "url": "https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/budget_justification/pdfs/03_RDT_and_E/RDTE_Vol1_DARPA_MasterJustificationBook_PB_2027.pdf#page=140",
+    "doi": null,
+    "title": "Exhibit R-2A, RDT&E Project Justification: PB 2027 Defense Advanced Research Projects Agency",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "Department of Defense FY 2027 Budget Estimates",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 7,
+    "kind": "report",
+    "url": "https://www.darpa.mil/sites/default/files/attachment/2024-11/mocha-proposers-day-slides.pdf",
+    "doi": null,
+    "title": "Machine learning and Optimization-driven Compilers for Heterogeneous Architectures: MOCHA",
+    "authors": "Shrobe H",
+    "container": "DARPA Information Innovation Office",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 8,
+    "kind": "book",
+    "url": "https://files.usenix.org/s3fs-public/cdn/osdi20-zheng.pdf",
+    "doi": null,
+    "title": "Ansor: Generating High-Performance Tensor Programs for Deep Learning",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 9,
+    "kind": "report",
+    "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/ffb6d039-abab-47ed-a9e6-6e0589807955/content#page=2",
+    "doi": "10.1145/3770743.3804120",
+    "title": "MATCHA: Efficient Deployment of Deep Neural Networks on Multi-Accelerator Heterogeneous Edge SoCs",
+    "authors": "Russo E, Hamdi MA, Ottaviano A, Conti F, Garofalo A, Jahier Pagliari D, et al.",
+    "container": "Proceedings of the 63rd ACM/IEEE Design Automation Conference",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": "1-7",
+    "citation_source": "crossref"
+   }
+  ],
+  "milestone_order": [
+   "m1",
+   "m2",
+   "m3",
+   "m4"
+  ],
+  "results": [
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "met",
+    "finding": "Ansor used a measurement-trained cost model to guide compilation for five neural networks, achieving up to 3.8× faster inference than the best alternative on Intel CPU.",
+    "detail": "The 3.8× speedup measures the full Ansor system. The model guides schedule selection, and deterministic backends handle instruction selection. The source is a peer-reviewed conference proceedings paper.",
+    "quote": "Compared with the best alterna-\ntive, Ansor improves the execution performance of DNNs on\nthe Intel CPU, ARM CPU, and NVIDIA GPU by up to 3.8⇥,\n2.6⇥, and 1.7⇥, respectively.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m4",
+    "case": null,
+    "verdict": "partial",
+    "finding": "MATCHA evaluated 7 DNN workloads and reduced latency by 35.02% on the ResNet-50 block versus MATCH.",
+    "detail": "The compiler requires a target hardware description and a catalog of device-supported patterns and kernels. The source is an accepted DAC conference paper, represented as a report because the schema has no conference-paper category.",
+    "quote": "MATCHA’s tile-centric optimization further improves load balanc-\ning across devices, reducing latency by 35.02% on the ResNet-50\nblock, 17.55% on the ResNeXt-50 block, and 23.65% on the Trans-\nformer encoder layer compared to MATCH.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   }
+  ],
+  "judged": [
+   {
+    "url": "https://files.usenix.org/s3fs-public/cdn/osdi20-zheng.pdf",
+    "milestone": "m1",
+    "hash": "756e4a142191",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/ffb6d039-abab-47ed-a9e6-6e0589807955/content#page=2",
+    "milestone": "m4",
+    "hash": "678cec57f56e",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   }
+  ],
+  "version": 1,
+  "accessed": "2026-12-02",
+  "log": [
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Wrote the base definition from web research (1 attempt(s))."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 7 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked goal statements and threshold quotations against saved copies: 2 found, 1 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 sources the entry already uses against the milestones they had not been judged against, without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 2 candidates returned, 0 dropped as sources already used, 2 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 2 of 2 new candidates, without search. Skipped: none. Dropped rows: none. Replaced 0 earlier rows. Added 2 results: 0 from sources already used, 2 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 2 found, 0 not found, 0 with no readable copy."
+   }
+  ],
+  "results_run": "2026-12-02"
+ }
 }
