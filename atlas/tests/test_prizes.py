@@ -365,6 +365,28 @@ class PlacementTests(unittest.TestCase):
         self.assertIn('no placement rule', failed['2003/1'])
 
 
+class ProgrammeTests(unittest.TestCase):
+    def test_ended_programmes_are_never_chosen_and_offices_select(self):
+        rows = [
+            prizes.entry('a', 'A', extra={'status': 'Current', 'office': 'Biological Office'}),
+            prizes.entry('b', 'B', extra={'status': 'Completed', 'office': 'Biological Office'}),
+            prizes.entry('c', 'C', extra={'status': 'Alumni'}),
+            prizes.entry('d', 'D', extra={'status': 'Active'}),
+        ]
+        self.assertEqual([row['key'] for row in prizes.chosen(rows)], ['a', 'd'])
+        picked = prizes.chosen(rows, field='biological office')
+        self.assertEqual([row['key'] for row in picked], ['a'])
+        with self.assertRaises(ValueError):
+            prizes.chosen(rows, keys=['b'])
+
+    def test_a_programme_shows_its_own_page_cut_to_the_limit(self):
+        row = prizes.entry('a', 'A', text='Summary.', extra={'need': 'Need.', 'body': 'x' * 7000})
+        text = prizes.details(row)
+        self.assertTrue(text.startswith('What its own page says:\nNeed.\nxxx'))
+        self.assertTrue(text.endswith(' [cut]'))
+        self.assertEqual(prizes.details(prizes.entry('b', 'B')), '')
+
+
 class ApplyTests(unittest.TestCase):
     def setUp(self):
         self.out = tempfile.TemporaryDirectory()

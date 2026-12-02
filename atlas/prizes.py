@@ -32,6 +32,7 @@ ledger, the `original_dispositions` of the home field, with the entry's own page
 """
 
 import argparse
+import fcntl
 import html as markup
 import json
 import re
@@ -764,8 +765,20 @@ def arpa_h_entries(page):
     return rows
 
 
+def arpa_h_body(page):
+    """The text of a programme's own page: its main content, without the site's navigation."""
+    main = re.search(r'<main[^>]*>(.*?)</main>', page, re.S)
+    return plain(main.group(1) if main else page)
+
+
 def arpa_h():
-    return arpa_h_entries(get(ARPA_H))
+    rows = arpa_h_entries(get(ARPA_H))
+    for row in rows:
+        try:
+            row['extra']['body'] = arpa_h_body(get(row['url']))
+        except OSError:
+            row['extra']['body'] = None
+    return rows
 
 
 LISTS.update(
@@ -773,6 +786,7 @@ LISTS.update(
         'arpa-e': {
             'wave': 5,
             'kind': 'programme',
+            'label': 'ARPA-E programme',
             'name': 'ARPA-E programmes',
             'index': ARPA_E,
             'read': arpa_e,
@@ -780,6 +794,7 @@ LISTS.update(
         'arpa-h': {
             'wave': 5,
             'kind': 'programme',
+            'label': 'ARPA-H programme',
             'name': 'ARPA-H programmes',
             'index': ARPA_H,
             'read': arpa_h,
@@ -787,6 +802,7 @@ LISTS.update(
         'darpa': {
             'wave': 6,
             'kind': 'programme',
+            'label': 'DARPA programme',
             'name': 'DARPA programmes, current and completed',
             'index': DARPA,
             'read': darpa,
@@ -1301,9 +1317,18 @@ SHOWN = 12
 TITLE_LIMIT = 90
 REASON_LIMIT = 500
 
-# What the list is, by kind. Only goal lists are written so far; the other kinds are added when
-# their first list is placed.
+# What the list is, by kind. Goal lists and programmes are written so far; the other kinds are
+# added when their first list is placed.
 RULES = {
+    'programme': (
+        'It lists funded research programmes of a government agency. Each programme pursues a '
+        'technical goal, usually stated on its page or in its solicitation, often with a '
+        'target metric for each phase. The entry is the programme, not its projects. Place it '
+        'by the end state its targets describe, not by its name or its mission area. Whether '
+        'the programme will succeed does not matter. An open call, a scale-up or '
+        'commercialisation round, a programme that names only a mission area, and one whose '
+        'page states no technical goal have no end state of their own.'
+    ),
     'goal_list': (
         'It lists goals without stating tests. Each entry is a capability its authors think '
         'should be built, grouped under the gap it would close. The wording is brief and '
@@ -1463,9 +1488,16 @@ nearest breakthrough, or the end state it lacks.
 """
 
 
+# A programme that has ended is out of scope: only current programmes are placed (owner,
+# 2 December 2026). DARPA marks them Completed, ARPA-E Alumni.
+ENDED = {'Completed', 'Alumni'}
+
+
 def chosen(rows, keys=None, field=None):
     """The entries of a worklist to place: those with the keys given, or those filed under a
-    field of the list's own (a goal list's entries carry the field of their gap), or all."""
+    field of the list's own (a goal list's entries carry the field of their gap, a DARPA
+    programme its office), or all. Ended programmes are never chosen."""
+    rows = [row for row in rows if row['extra'].get('status') not in ENDED]
     if keys:
         known = {row['key'] for row in rows}
         missing = [key for key in keys if key not in known]
@@ -1477,6 +1509,7 @@ def chosen(rows, keys=None, field=None):
             row
             for row in rows
             if any(gap['field'].lower() == field.lower() for gap in row['extra'].get('gaps', []))
+            or (row['extra'].get('office') or '').lower() == field.lower()
         ]
         if not picked:
             raise ValueError(f'no entry is filed under {field}')
@@ -1515,6 +1548,20 @@ def name_of(item):
     return (item.get('page') or {}).get('title') or item['title']
 
 
+DETAIL_LIMIT = 6000
+
+
+def details(row):
+    """What a programme's own page says beyond its summary: its stated need, then its body,
+    cut at DETAIL_LIMIT characters."""
+    parts = [row['extra'].get('need'), row['extra'].get('body')]
+    text = '\n'.join(part for part in parts if part and part != row['text'])
+    if not text:
+        return ''
+    cut = text[:DETAIL_LIMIT] + (' [cut]' if len(text) > DETAIL_LIMIT else '')
+    return f'What its own page says:\n{cut}'
+
+
 def place_prompt(name, row, batch, index, fields, also=(), lists=None):
     """(the prompt, what an answer may name)."""
     spec = (lists or LISTS)[name]
@@ -1544,7 +1591,7 @@ def place_prompt(name, row, batch, index, fields, also=(), lists=None):
         key=row['key'],
         title=row['title'],
         text=row['text'] or '(none given)',
-        gaps=gaps,
+        gaps=gaps + details(row),
         resources='\n'.join(
             f'- {resource["title"]} ({", ".join(resource["types"]) or "link"})'
             for resource in row['extra'].get('resources', [])
@@ -1670,12 +1717,15 @@ def place(name, keys=None, field=None, call=None, entry=None, workers=3, out=OUT
             }
         )
     if done:
-        kept = placements(name, out)
-        kept.update({line['key']: line for line in done})
         folder = Path(out) / 'placements'
         folder.mkdir(parents=True, exist_ok=True)
-        text = '\n'.join(json.dumps(line, ensure_ascii=False) for line in kept.values()) + '\n'
-        (folder / f'{name}.jsonl').write_text(text, encoding='utf-8')
+        # Several placement runs of one list may finish together: re-read under a lock.
+        with open(folder / f'.{name}.lock', 'w') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            kept = placements(name, out)
+            kept.update({line['key']: line for line in done})
+            text = '\n'.join(json.dumps(line, ensure_ascii=False) for line in kept.values())
+            (folder / f'{name}.jsonl').write_text(text + '\n', encoding='utf-8')
     return done, failed
 
 
