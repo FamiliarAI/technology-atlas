@@ -34,9 +34,431 @@
    "reason": "Placed from Gap Map 1.0.0 (2026-07-29): Hardware Governance on 2026-12-02. MLC-10 can be completed with a proof about a deployed system’s behavior. The entry calls for enforceable rules on AI workloads, including training, that hold under attempted bypass."
   }
  ],
- "models": {},
+ "models": {
+  "page": "gpt-6.2-sol"
+ },
  "sources": [],
  "provenance": {},
  "field": "CPE",
- "status": "active"
+ "status": "active",
+ "page": {
+  "id": "CPE-10",
+  "title": "Tamper-resistant enforcement of AI workload limits",
+  "definition": "AI accelerators, the chips that run model computations, and the hardware around them enforce limits on training and inference, the use of a trained model to produce outputs. The controls block work that would violate a rule and withstand attempts by the equipment operator to change or disable them.",
+  "goal": {
+   "need": "Governments restrict access to advanced chips, and data centres use software to limit jobs. The computing resources used to train frontier models grew about 4.2-fold per year from around 2018 to May 2024. Hardware enforcement would let regulators block prohibited jobs even when an operator controls the host software, while keeping the same equipment available for permitted work. The benefit depends on covering the relevant equipment and writing rules that the equipment can check.",
+   "need_refs": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "figures": null,
+   "statements": [
+    {
+     "body": "U.S. Bureau of Industry and Security",
+     "year": "2023",
+     "quote": "hardware-based technical solutions that create the ability to limit training",
+     "context": "The October 25, 2023 export-control consultation sought proposals to limit training of large dual-use AI foundation models with capabilities of concern.",
+     "ref": 7,
+     "checked": null
+    },
+    {
+     "body": "RAND",
+     "year": "2024",
+     "quote": "We recommend that the HEM concepts proposed in this working paper be further developed.",
+     "context": "The concepts were hardware-enabled offline licensing and restrictions on high-speed communication to preauthorized groups of accelerators.",
+     "ref": 6,
+     "checked": null
+    },
+    {
+     "body": "Longview Philanthropy",
+     "year": "2025",
+     "quote": "prioritize designs which could provide strong security against tampering",
+     "context": "The funding call sought designs and prototypes for hardware-enabled mechanisms, including offline licensing and enforcement of cluster configuration limits.",
+     "ref": 9,
+     "checked": true
+    },
+    {
+     "body": "Survival and Flourishing Fund",
+     "year": "2024",
+     "quote": "enable verification and automated compliance guarantees which are multilateral, privacy-preserving, and trustworthy",
+     "context": "The funding round targeted research on flexible hardware-enabled guarantees for agreements on developing and using advanced AI.",
+     "ref": 12,
+     "checked": true
+    }
+   ]
+  },
+  "completion": {
+   "title": "An AI accelerator cluster enforces workload limits during software and physical tampering tests.",
+   "criterion": "A published end-to-end test on a physical AI accelerator cluster demonstrates hardware enforcement of declared workload limits for training and inference. Within-limit work runs in ordinary operation. The hardware blocks operations that would breach the applicable limit, including during attempts to bypass it by testers with host administrator privileges and physical access to the governed equipment.",
+   "set_by": "Technology Atlas, using published FlexHEG design requirements and the Longview Philanthropy threat model",
+   "set_by_kind": "atlas",
+   "threshold_quote": null,
+   "threshold_ref": null,
+   "basis": "BIS export-control consultations, NIST hardware security standards, FlexHEG design reports and Longview funding criteria yielded no end-to-end acceptance test for this capability. BIS gives an example network cap, while the design reports and funding criteria identify active prevention and resistance to interference. The test asks for a published demonstration of those properties together on hardware running AI workloads.",
+   "refs": [
+    2,
+    3,
+    7,
+    9
+   ],
+   "threshold_checked": null
+  },
+  "case_label": "Workload type",
+  "cases": [
+   "Training",
+   "Inference"
+  ],
+  "milestone_structure": "parallel",
+  "milestones": [
+   {
+    "id": "m1",
+    "title": "A simulated accelerator control forces workload outputs to zero when its licence allowance reaches zero.",
+    "criterion": "Simulate an accelerator authorization circuit. A valid signed licence grants a positive allowance and allows normal computation. When the allowance reaches zero, the circuit forces workload outputs to zero. An invalid or previously used signature cannot increase the allowance.",
+    "set_by": "James Petrie’s published accelerator off-switch simulation protocol, The Technical AI Governance Challenge",
+    "set_by_kind": "protocol",
+    "threshold_quote": "When allowance reaches zero, outputs are forced to zero.",
+    "threshold_ref": 11,
+    "refs": [
+     10,
+     11
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m2",
+    "title": "A physical AI accelerator halts when its signed clock-cycle allowance reaches zero.",
+    "criterion": "On a physical AI accelerator, grant compute access with a valid, unused, cryptographically signed licence for that device. Debit the licensed allowance in clock cycles. At zero remaining cycles the accelerator halts computation and checks for a new valid licence before resuming.",
+    "set_by": "James Petrie’s published firmware-based Offline Licensing protocol",
+    "set_by_kind": "protocol",
+    "threshold_quote": "If the meter reaches 0 the chip halts operation and checks for a new license",
+    "threshold_ref": 8,
+    "refs": [
+     6,
+     8,
+     9
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m3",
+    "title": "A group of up to 256 AI accelerators caps external traffic at 1 GB/s in at least one direction.",
+    "criterion": "A product or set containing up to 256 AI accelerators in a high-bandwidth domain enforces a cap of 1 gigabyte per second on communication outside the domain in at least one direction, incoming or outgoing.",
+    "set_by": "U.S. Bureau of Industry and Security, section D.2 of its October 25, 2023 advanced-computing interim final rule. The example was proposed for comment to constrain large training runs.",
+    "set_by_kind": "regulator",
+    "threshold_quote": "beyond 1 GB/s in at least one of the input or output direction.",
+    "threshold_ref": 7,
+    "refs": [
+     7
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m4",
+    "title": "An enclosure permanently disables an AI accelerator before physical tampering defeats its control.",
+    "criterion": "On attempted invasive physical tampering, the accelerator enclosure triggers permanent disablement before a tester can bypass the workload enforcement logic or extract its secret keys.",
+    "set_by": "Petrie and Aarne’s FlexHEG Technical Options report, physical security requirement for guarantees about future accelerator use",
+    "set_by_kind": "protocol",
+    "threshold_quote": "permanently disables the accelerator before an attacker can circumvent the guarantee logic",
+    "threshold_ref": 3,
+    "refs": [
+     3
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m5",
+    "title": "Hardware blocks operations that would push a distributed AI workload over its compute budget.",
+    "criterion": "On a physical multi-accelerator system, apply a configured budget for total computation to an AI workload. The hardware blocks an operation if executing it would put the workload above the budget, taking into account computation contributed by the participating accelerators, including computation that produced intermediate results.",
+    "set_by": "Petrie and colleagues’ FlexHEG Overview, section on enforced rules, and Petrie and Aarne’s multi-accelerator accounting design. The published enforcement example is for training.",
+    "set_by_kind": "protocol",
+    "threshold_quote": "block any operation that would result in a training run exceeding this threshold",
+    "threshold_ref": 2,
+    "refs": [
+     2,
+     3
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   }
+  ],
+  "measures": [],
+  "not_found": [
+   "BIS export-control consultations, NIST hardware security standards and hardware-governance programme documents yielded no published acceptance test for the full capability.",
+   "Searches for accelerator licensing pilots, FlexHEG prototypes and distributed compute-cap demonstrations yielded no published result meeting the integrated test.",
+   "The August 2024 FlexHEG memo linked by the Gap Map could not be opened.",
+   "The OpenReview forum and unfragmented PDF for Guaranteeable Memory returned a browser verification prompt."
+  ],
+  "references": [
+   {
+    "id": 1,
+    "kind": "web",
+    "url": "https://docs.nvidia.com/run-ai/self-hosted/v3.0/documentation/platform-management/policies/policies-and-rules",
+    "doi": null,
+    "title": "Policies and Rules",
+    "authors": "NVIDIA",
+    "container": "NVIDIA Run:ai Documentation",
+    "year": "n.d.",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 2,
+    "kind": "report",
+    "url": "https://www.flexheg.com/report-1.pdf",
+    "doi": null,
+    "title": "Flexible Hardware-Enabled Guarantees. Part I: Overview of Flexible Hardware-Enabled Guarantees",
+    "authors": "Petrie J, Aarne O, Ammann N, Dalrymple D",
+    "container": "Flexible Hardware-Enabled Guarantees",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 3,
+    "kind": "report",
+    "url": "https://www.flexheg.com/report-2.pdf",
+    "doi": null,
+    "title": "Flexible Hardware-Enabled Guarantees. Part II: Technical Options for Flexible Hardware-Enabled Guarantees",
+    "authors": "Petrie J, Aarne O",
+    "container": "Flexible Hardware-Enabled Guarantees",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 4,
+    "kind": "report",
+    "url": "https://epoch.ai/publications/training-compute-of-frontier-ai-models-grows-by-4-5x-per-year",
+    "doi": null,
+    "title": "Training compute of frontier AI models grows by 4-5x per year",
+    "authors": "Sevilla J, Roldán E",
+    "container": "Epoch AI",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 5,
+    "kind": "preprint",
+    "url": "https://cdn.governance.ai/Computing_Power_and_the_Governance_of_AI.pdf",
+    "doi": "10.48550/arXiv.2402.08797",
+    "title": "Computing Power and the Governance of Artificial Intelligence",
+    "authors": "Sastry G, Heim L, Belfield H, Anderljung M, Brundage M, Hazell J, et al.",
+    "container": "arXiv",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 6,
+    "kind": "report",
+    "url": "https://www.rand.org/content/dam/rand/pubs/working_papers/WRA3000/WRA3056-1/RAND_WRA3056-1.pdf",
+    "doi": "10.7249/WRA3056-1",
+    "title": "Hardware-Enabled Governance Mechanisms: Developing Technical Solutions to Exempt Items Otherwise Classified Under Export Control Classification Numbers 3A090 and 4A090",
+    "authors": "Kulp G, Gonzales D, Smith E, Heim L, Puri P, Vermeer MJD, et al.",
+    "container": "RAND Corporation",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 7,
+    "kind": "filing",
+    "url": "https://www.federalregister.gov/documents/2023/10/25/2023-23055/implementation-of-additional-export-controls-certain-advanced-computing-items-supercomputer-and",
+    "doi": null,
+    "title": "Implementation of Additional Export Controls: Certain Advanced Computing Items; Supercomputer and Semiconductor End Use; Updates and Corrections",
+    "authors": "U.S. Bureau of Industry and Security",
+    "container": "Federal Register",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 8,
+    "kind": "preprint",
+    "url": "https://arxiv.org/abs/2404.18308",
+    "doi": "10.48550/arXiv.2404.18308",
+    "title": "Near-Term Enforcement of AI Chip Export Controls Using A Firmware-Based Design for Offline Licensing",
+    "authors": "Petrie J",
+    "container": "arXiv",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 9,
+    "kind": "web",
+    "url": "https://www.longview.org/request-for-proposals-on-hardware-enabled-mechanisms-hems-for-ai-verification/",
+    "doi": null,
+    "title": "Request for Proposals on Hardware-Enabled Mechanisms (HEMs) for AI Verification",
+    "authors": "Longview Philanthropy",
+    "container": "Longview Philanthropy",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 10,
+    "kind": "web",
+    "url": "https://apartresearch.com/sprints/projects/prototyping-an-embedded-offswitch-for-ai-compute-65pz",
+    "doi": null,
+    "title": "Prototyping an Embedded Off-Switch for AI Compute",
+    "authors": "Petrie J",
+    "container": "Apart Research",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "report",
+    "url": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/c81f39cfd13c6821-aac6a1eb-e55a-49ed-a761-c3e8eeba310c-prototype.pdf",
+    "doi": null,
+    "title": "Prototyping an Embedded Off-Switch for AI Compute",
+    "authors": "Petrie J",
+    "container": "The Technical AI Governance Challenge",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "web",
+    "url": "https://survivalandflourishing.fund/2024/flexhegs-recommendations",
+    "doi": null,
+    "title": "SFF-2024 Mechanisms for Flexible Hardware-Enabled Guarantees (flexHEGs)",
+    "authors": "Survival and Flourishing Fund",
+    "container": "Survival and Flourishing Fund",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 13,
+    "kind": "web",
+    "url": "https://github.com/JamesPetrie/off-switch",
+    "doi": null,
+    "title": "Security Block Architecture",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   }
+  ],
+  "milestone_order": [
+   "m1",
+   "m2",
+   "m3",
+   "m4",
+   "m5"
+  ],
+  "results": [
+   {
+    "milestone": "m1",
+    "case": "Inference",
+    "verdict": "partial",
+    "finding": "In both accelerator authorization testbenches, the placeholder INT8 adder output is 0 when the allowance is zero.",
+    "detail": "The test list covers zero-allowance gating and countdown separately. It gives no pass/fail summary or count of workload vectors.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   }
+  ],
+  "judged": [
+   {
+    "url": "https://github.com/JamesPetrie/off-switch",
+    "milestone": "m1",
+    "hash": "62f57c796ebc",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   }
+  ],
+  "version": 1,
+  "accessed": "2026-12-02",
+  "log": [
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Wrote the base definition from web research (1 attempt(s))."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 11 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked goal statements and threshold quotations against saved copies: 6 found, 0 not found, 3 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 sources the entry already uses against the milestones they had not been judged against, without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 2 candidates returned, 0 dropped as sources already used, 2 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 2 of 2 new candidates, without search. Skipped: none. Dropped rows: 1 not relevant. Replaced 0 earlier rows. Added 1 results: 0 from sources already used, 1 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 1 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 0 found, 0 not found, 0 with no readable copy."
+   }
+  ],
+  "results_run": "2026-12-02"
+ }
 }
