@@ -299,11 +299,13 @@
  "page": {
   "id": "OPT-09",
   "title": "50-femtojoule optical interconnects in computing packages",
-  "definition": "An optical link transfers data across a chip or between chips in one computing package, the assembly connecting the chips, at no more than 50 fJ (50 × 10⁻¹⁵ joules) per delivered information bit. Generating the light and recovering electrical data, including required electronics and controls, fit within that budget.",
+  "definition": "An optical interconnect converts electrical data to light and back to electrical data, using at most 50 femtojoules (50 × 10⁻¹⁵ joules) per recovered payload bit. The data-bearing optical path stays inside one computing package, either within one chip or between chips. The energy budget includes the light source, even if it is outside the package, and all electronics and controls needed to operate the link.",
   "goal": {
-   "need": "Miller’s 2009 analysis reported about 2 pJ/bit for electrical chip-to-chip transceivers with a relatively ideal channel and derived a 50 fJ/bit optical system target to maintain bytes transferred per floating-point operation. The 40-fold energy difference corresponds to a 40-fold communication-power difference at fixed throughput; this compares a historical result with a model-based target.",
+   "need": "Moving data between processors and memory competes with computation for package power. One electrical chiplet-interface target is 0.25 pJ/bit, or 0.25 W per Tb/s at that efficiency. Carrying data as light avoids charging a signal wire and can leave more power for computation at the same data rate if light generation, conversion and control use less power than the electrical link. The gain depends on reach and data rate. Short stacked electrical links already have a target of 0.05 pJ/bit.",
    "need_refs": [
-    1
+    1,
+    5,
+    10
    ],
    "figures": {
     "caption": "Communication power calculated at a fixed throughput of 1 Tb/s.",
@@ -329,40 +331,43 @@
    },
    "statements": [
     {
+     "body": "U.S. Department of Energy, Advanced Materials and Manufacturing Technologies Office",
+     "year": "2024",
+     "quote": "Optical interconnects for intra-chip and 2.5/3D HI connections",
+     "context": "Table 47 of the draft Energy Efficiency Scaling for Two Decades roadmap lists optical paths for chips and for 2.5D and 3D heterogeneous integration. Its 50 fJ/bit metric applies to an electro-optical modulator.",
+     "ref": 11,
+     "checked": false
+    },
+    {
      "body": "Defense Advanced Research Projects Agency",
      "year": "2020",
      "quote": "photonic interfaces capable of driving >100 terabits per second (Tbps) I/O per package at energies below one picojoule per bit (pJ/bit).",
-     "context": "PIPES programme manager Gordon Keeler describes the programme’s goal for integrated circuits with optical input/output.",
+     "context": "PIPES integrates the optical interface within the package to carry data between packages.",
      "ref": 2,
-     "checked": true
-    },
-    {
-     "body": "Heterogeneous Integration Roadmap, Integrated Photonics Technical Working Group",
-     "year": "2023",
-     "quote": "This scope covers integration of these components into emerging packaging solutions to decrease size, cost, power and latency while increasing performance and bandwidth.",
-     "context": null,
-     "ref": 3,
      "checked": true
     }
    ]
   },
   "completion": {
-   "title": "An in-package optical link delivers information at ≤50 fJ/bit with received error ratio ≤10⁻¹².",
-   "criterion": "Demonstrate electrical-input-to-electrical-output data transfer across a chip or between chips in one package at ≤50 fJ per net information bit and measured received bit-error ratio ≤10⁻¹². Divide total link electrical power by recovered information throughput after coding overhead. Include light generation, source control and cooling, drivers, receivers, clocking, equalization, error correction and required thermal/bias control; allocate shared-source power to active channels. This Atlas adaptation sets no additional throughput, reach, channel-count or operating-temperature threshold.",
-   "set_by": "Atlas, adapting Miller’s system-energy target and DARPA PIPES accounting and error criterion.",
+   "title": "An in-package optical link delivers payload bits at ≤50 fJ/bit and a bit-error ratio of ≤10⁻¹².",
+   "criterion": "Demonstrate electrical-to-electrical data transfer over an optical path wholly within one computing package. At the same operating point, show ≤50 fJ per recovered payload bit and a measured output bit-error ratio ≤10⁻¹² after any decoding. Report the number of bits tested and errors observed. Divide total link electrical power by recovered payload throughput after coding overhead. Include the transmitter, receiver, light generation, source control and cooling, clocking, equalization, coding, error correction and any required thermal or bias control. Account for the tested channels’ share of any common light-source power.",
+   "set_by": "Atlas. No outside body in the reviewed sources defines this whole-link test.",
    "set_by_kind": "atlas",
-   "threshold_quote": null,
-   "threshold_ref": null,
-   "basis": "Searched DARPA PIPES and IEEE HIR for an in-package whole-link acceptance test at 50 fJ/bit; neither defines one. Miller derives “50 fJ/bit or lower system energy.” from a communication-demand model. Atlas adopts that energy target with PIPES’s energy accounting and received-error limit; this combination is an Atlas test, not an institutional standard.",
+   "threshold_quote": "50 fJ/bit or lower system energy.",
+   "threshold_ref": 1,
+   "basis": "Miller’s off-chip model supplies the energy benchmark. DARPA PIPES supplies the whole-link accounting boundary and received-error limit for the Atlas adaptation to an in-package path. The DOE EES2 draft’s 50 fJ/bit metric applies to a modulator.",
    "refs": [
     1,
     3,
-    4
+    11
    ],
-   "threshold_checked": null
+   "threshold_checked": true
   },
-  "case_label": null,
-  "cases": [],
+  "case_label": "Link geometry",
+  "cases": [
+   "On-chip",
+   "In-package die-to-die"
+  ],
   "milestone_structure": "sequence",
   "milestones": [
    {
@@ -372,12 +377,12 @@
     "set_by": "DARPA PIPES BAA, TA2 Phase 1; between-package I/O.",
     "set_by_kind": "government_programme",
     "threshold_quote": "0.5\npJ/bit energy consumption.",
-    "threshold_ref": 4,
+    "threshold_ref": 3,
     "refs": [
-     4,
-     5
+     3,
+     4
     ],
-    "status": "active",
+    "status": "retired",
     "replaced_by": [],
     "threshold_checked": true
    },
@@ -388,12 +393,12 @@
     "set_by": "DARPA PIPES BAA, TA2 Phase 2; between-package I/O.",
     "set_by_kind": "government_programme",
     "threshold_quote": "10 Tbps aggregate bandwidth consuming only 0.2 pJ/bit.",
-    "threshold_ref": 4,
+    "threshold_ref": 3,
     "refs": [
-     4,
-     6
+     3,
+     5
     ],
-    "status": "active",
+    "status": "retired",
     "replaced_by": [],
     "threshold_checked": true
    },
@@ -404,22 +409,55 @@
     "set_by": "DARPA PIPES BAA, TA2 Phase 3; between-package I/O.",
     "set_by_kind": "government_programme",
     "threshold_quote": "100 Tbps aggregate bandwidth consuming only 0.1 pJ/bit,",
-    "threshold_ref": 4,
+    "threshold_ref": 3,
     "refs": [
-     4,
-     6
+     3,
+     5
     ],
     "status": "active",
     "replaced_by": [],
     "threshold_checked": true
+   },
+   {
+    "id": "m4",
+    "title": "An in-package optical link delivers payload bits at ≤100 fJ/bit and a bit-error ratio of ≤10⁻¹².",
+    "criterion": "Demonstrate electrical-to-electrical transfer through an optical data path wholly within one computing package in the specified geometry. At the same operating point, measure ≤100 fJ per recovered payload bit and an output bit-error ratio ≤10⁻¹² after any decoding. Use the completion criterion’s whole-link electrical power boundary and recovered payload throughput. Report the number of bits tested and errors observed.",
+    "set_by": "Atlas. The reviewed sources give no common whole-link milestone for these geometries.",
+    "set_by_kind": "atlas",
+    "threshold_quote": "≤100 fJ/bit high-speed communication.",
+    "threshold_ref": 12,
+    "refs": [
+     1,
+     3,
+     5,
+     12,
+     14
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m5",
+    "title": "A laboratory optical link recovers data over at least one channel inside a computing package.",
+    "criterion": "Demonstrate a point-to-point laboratory link by driving a known bit sequence electrically and recovering that sequence electrically over at least one optical data channel. Keep the data-bearing optical path on one chip for the on-chip case or between distinct dies in one package for the die-to-die case.",
+    "set_by": "Atlas. The reviewed sources give no common first-demonstration test for these geometries.",
+    "set_by_kind": "atlas",
+    "threshold_quote": "proof-of-concept on-chip optical link with point-to-point optical data",
+    "threshold_ref": 13,
+    "refs": [
+     11,
+     13
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
    }
   ],
   "measures": [],
   "not_found": [
-   "DOE’s EES2 roadmap PDF exceeded the retrieval limit; its optical-interconnect section could not be opened.",
-   "IEEE document 11278607 returned a JavaScript verification page; the journal version of Kawahara’s transmitter paper could not be checked.",
-   "The full text of Optics Express DOI 10.1364/OE.577010 could not be retrieved, leaving its reported 3.07 pJ/bit energy boundary unverified.",
-   "Searches for 2025–2026 complete optical links at ≤50 fJ/bit including light-source and receiver energy found no verified demonstration."
+   "Searches for 2025–2026 complete optical links at ≤50 fJ/bit including light-source and receiver energy found no verified demonstration.",
+   "A search of DOE EES2, DARPA PIPES and the Heterogeneous Integration Roadmap found no institutional statement disputing the 50 fJ/bit whole-link goal."
   ],
   "references": [
    {
@@ -453,20 +491,6 @@
    {
     "id": 3,
     "kind": "report",
-    "url": "https://eps.ieee.org/wp-content/uploads/2025/11/ch09_photonics.pdf",
-    "doi": null,
-    "title": "Chapter 9: Integrated Photonics",
-    "authors": "Heterogeneous Integration Roadmap.",
-    "container": "Heterogeneous Integration Roadmap, 2023 Edition",
-    "year": "2023",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "model"
-   },
-   {
-    "id": 4,
-    "kind": "report",
     "url": "https://imlive.s3.amazonaws.com/Federal%20Government/ID185818025380659876154572941387652367340/HR001119S0004-Amendment-01.pdf",
     "doi": null,
     "title": "Photonics in the Package for Extreme Scalability (PIPES)",
@@ -479,7 +503,7 @@
     "citation_source": "model"
    },
    {
-    "id": 5,
+    "id": 4,
     "kind": "preprint",
     "url": "https://arxiv.org/pdf/2506.04820",
     "doi": "10.48550/arXiv.2506.04820",
@@ -493,7 +517,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 6,
+    "id": 5,
     "kind": "journal",
     "url": "https://lightwave.ee.columbia.edu/sites/lightwave.ee.columbia.edu/files/content/docs/Papers/2025/Three-dimensional%20photonic%20integration%20for%20ultra-low-energy,%20high-bandwidth%20interchip%20data%20links.pdf",
     "doi": "10.1038/s41566-025-01633-0",
@@ -507,7 +531,7 @@
     "citation_source": "crossref"
    },
    {
-    "id": 7,
+    "id": 6,
     "kind": "preprint",
     "url": "https://arxiv.org/abs/2506.04820",
     "doi": null,
@@ -521,7 +545,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 8,
+    "id": 7,
     "kind": "press_release",
     "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
     "doi": null,
@@ -535,7 +559,7 @@
     "citation_source": "model"
    },
    {
-    "id": 9,
+    "id": 8,
     "kind": "preprint",
     "url": "https://arxiv.org/pdf/2601.07709",
     "doi": null,
@@ -549,7 +573,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 10,
+    "id": 9,
     "kind": "preprint",
     "url": "https://arxiv.org/pdf/2510.12163",
     "doi": null,
@@ -561,11 +585,123 @@
     "issue": null,
     "pages": null,
     "citation_source": "model"
+   },
+   {
+    "id": 10,
+    "kind": "report",
+    "url": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99231699/tmdocument/20250612064611159321SPE0012.pdf#page=47",
+    "doi": null,
+    "title": "Universal Chiplet Interconnect Express (UCIe) Specification, Revision 2.0, Version 1.0",
+    "authors": "Universal Chiplet Interconnect Express (UCIe)",
+    "container": null,
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "report",
+    "url": "https://www.energy.gov/sites/default/files/2024-08/Draft_EES2_Roadmap_AMMTO_August29_2024.pdf#page=172",
+    "doi": null,
+    "title": "Energy Efficiency Scaling for Two Decades Research and Development Roadmap—Version 1.0",
+    "authors": "Tina Kaarsberg, Sadasivan Shankar, I-Hsi Daniel Lu, Nick R. Johnson, Kenta Shimizu, Emmanuel Taylor, Russ Jones, Harper Alerion, and Ken Weaver",
+    "container": "U.S. Department of Energy, Office of Energy Efficiency and Renewable Energy, Advanced Materials & Manufacturing Technologies Office",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://www.researchgate.net/publication/402132196_3D_Electronic-Photonic_Heterogeneous_Interconnect_Platforms_Enabling_Energy-Efficient_Scalable_Architectures_for_Future_HPC_Systems",
+    "doi": "10.1109/JSTQE.2026.3674145",
+    "title": "3D Electronic-Photonic Heterogeneous Interconnect Platforms Enabling Energy-Efficient Scalable Architectures for Future HPC Systems",
+    "authors": "Samanta A, Lee SH, Cheng CY, Palermo S, Yoo SJB",
+    "container": "IEEE J. Select. Topics Quantum Electron.",
+    "year": "2026",
+    "volume": "32",
+    "issue": "2: 3-D Horizons in Photonics:",
+    "pages": "1-14",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 13,
+    "kind": "preprint",
+    "url": "https://arxiv.org/pdf/0907.0022",
+    "doi": "10.48550/arXiv.0907.0022",
+    "title": "Integrated GHz silicon photonic interconnect with micrometer-scale modulators and detectors",
+    "authors": "Long Chen, Kyle Preston, Sasikanth Manipatruni, and Michal Lipson",
+    "container": "arXiv",
+    "year": "2009",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "journal",
+    "url": "https://www.researchgate.net/publication/398399578_High-Efficiency_Compact_Optical_Transmitter_With_a_Total_Bit_Energy_of_078_pJbit_Including_Silicon_Slow-Light_Modulator_and_Open-Collector_Current-Mode_Driver",
+    "doi": "10.1109/JSTQE.2025.3640645",
+    "title": "High-Efficiency Compact Optical Transmitter With a Total Bit Energy of 0.78 pJ/Bit Including Silicon Slow-Light Modulator and Open-Collector Current-Mode Driver",
+    "authors": "Kawahara K, Tsuchizawa T, Yamamoto N, Maegami Y, Yamada K, Hara S, et al.",
+    "container": "IEEE J. Select. Topics Quantum Electron.",
+    "year": "2026",
+    "volume": "32",
+    "issue": "2: 3-D Horizons in Photonics",
+    "pages": "1-11",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 15,
+    "kind": "report",
+    "url": "https://pmg.mit.edu/wp-content/uploads/2015/04/OFC2015Timurdogan.pdf",
+    "doi": null,
+    "title": "https://pmg.mit.edu/wp-content/uploads/2015/04/OFC2015Timurdogan.pdf",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "report",
+    "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/149b2054-ac98-4ca4-84ea-ed6de6bc3bdf/content#page=2",
+    "doi": "10.3929/ethz-b-000500976",
+    "title": "10Gb/s Intra-Chip Compact Electro-Optical Interconnect",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 17,
+    "kind": "report",
+    "url": "https://www.ee.columbia.edu/~kishore/publications/OFC_2011_2.pdf",
+    "doi": null,
+    "title": "First Demonstration of Error-Free Operation of a Full Silicon On-Chip Photonic Link",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
    }
   ],
   "milestone_order": [
-   "m1",
-   "m2",
+   "m5",
+   "m4",
    "m3"
   ],
   "results": [
@@ -579,7 +715,7 @@
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 7,
+    "ref": 6,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -593,7 +729,7 @@
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 8,
+    "ref": 7,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -607,7 +743,7 @@
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 9,
+    "ref": 8,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -621,21 +757,7 @@
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "LightBundle links, sample size unstated, achieved a reported raw BER of 1×10⁻¹².",
-    "detail": "The reported 80 fJ/bit is per LED, not the complete link energy. The source does not establish 100 Tb/s full duplex, 10 ports, reach, density, latency, temperature range, two units or the required scaling.",
-    "quote": "At this current, each link closes at a raw BER of 1×10-12 with an equivalent energy of 80fJ/bit per LED, all without Forward Error Correction (FEC).",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 8,
+    "ref": 7,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -649,21 +771,7 @@
     "checked": false,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": null,
-    "verdict": "partial",
-    "finding": "One 32-channel optical receiver chip has a reported aggregate data rate of 1.024 Tb/s.",
-    "detail": "This is a receiver component, not a packaged full-duplex link. Its reported energy excludes the transmitter and light source, and its receiver bandwidth density is about 4 Tb/s/mm². The four subsystems were measured sequentially.",
-    "quote": "In this work, we have demonstrated  a monolithically integrated electronic -photonic WDM receiver, \nfabricated using a 45 nm CMOS SOI platform, that achieves an aggregate data- rate of 1.024 Tb/s across \n32 wavelength channels.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 9,
+    "ref": 8,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
    },
@@ -677,9 +785,135 @@
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 10,
+    "ref": 9,
     "judged_by": "gpt-6.1-terra",
     "judged_on": "2026-11-15"
+   },
+   {
+    "milestone": "m5",
+    "case": "On-chip",
+    "verdict": "partial",
+    "finding": "A monolithic CMOS receiver recovered PRBS-7 data on 32 tested channels at 32 Gb/s per channel.",
+    "detail": "The on-chip portion began at the receiver’s input grating coupler. The electrical drive, optical modulation and fiber delivery were external.",
+    "quote": "bit-error-rates of all 32 channels operating at 32 Gb/s/channel while all modulated carriers of subsystems \nare concurrently present.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m4",
+    "case": "On-chip",
+    "verdict": "partial",
+    "finding": "A monolithic CMOS receiver consumed about 71 fJ/bit across 32 channels, including receiver tuning and locking.",
+    "detail": "The reported energy excludes the external transmitter, laser banks and erbium-doped fiber amplifier.",
+    "quote": "tuning and locking, and the array of TIAs, is about 71 fJ/bit.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m5",
+    "case": "On-chip",
+    "verdict": "partial",
+    "finding": "A monolithic transmitter carried PRBS-7 at 32 Gb/s per channel across 32 active channels, with electrical recovery off chip.",
+    "detail": "The setup routed modulated light through an external optical filter and fiber amplifier before detection.",
+    "quote": "The maximum per-channel error-free data-rate of 32 Gb/s \nwas achieved.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m4",
+    "case": "On-chip",
+    "verdict": "partial",
+    "finding": "The 32-channel monolithic transmitter reported BER below 10⁻¹² with off-chip electrical recovery. The bit count was unspecified.",
+    "detail": "The energy estimates use CV²/4. The lower modulation-energy result was reported at a separate operating point.",
+    "quote": "The chip achieves a bit-error-rate of less than 10 -12 \nwhile operating at 1.024 Tb/s (32 channels concurrently operating at 32 Gb/s/channel).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m3",
+    "case": "On-chip",
+    "verdict": "partial",
+    "finding": "One 32-channel monolithic transmitter achieved a transmitter-circuit bandwidth density of 8.0 Tb/s/mm².",
+    "detail": "The density covers the modulator, driver and control area. The laboratory setup used separate optical source and receive equipment.",
+    "quote": "Furthermore, a bandwidth density of 8.0 Tb/s/mm 2 for the modulators, \ndrivers, and control units is achieved.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m5",
+    "case": "On-chip",
+    "verdict": "met",
+    "finding": "One on-chip optical channel recovered an electrically driven test sequence at 5 Gb/s.",
+    "detail": null,
+    "quote": "The intrachip link transmitted and received bits with a BER <1e -12 at a \nreceiver threshold of 11.5µA, shown in Figure 4-b.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m4",
+    "case": "On-chip",
+    "verdict": "partial",
+    "finding": "One on-chip optical channel used a reported 250 fJ/bit.",
+    "detail": "The laser figure measures optical power delivered to the chip. Electrical light generation, source control and cooling, clocking, and the serializer/deserializer backend are unaccounted for in the stated breakdown. PRBS pattern length gives the sequence period, while the total number of bits tested is unspecified.",
+    "quote": "The energy consumption of this 5Gb/s link was a record low 250fJ/bit, where transmitter electronics and \nphotonics consumed 9.4fJ/bit, receiver electronics consumed 240fJ/bit and the required input laser energy to achieve \nerror-free operation was 6fJ/bit at 5Gb/s (-15.2dBm).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m5",
+    "case": "On-chip",
+    "verdict": "met",
+    "finding": "One on-chip optical channel recovered a known electrical bit sequence at 10 Gb/s.",
+    "detail": "The bit count is unstated. The source identifies itself as an OSA Technical Digest conference paper. The report category is used because the schema has no conference-paper category, and the supplied text does not establish peer review.",
+    "quote": "We operate the system at 10 Gb/s serial speed, tran smitting data from one TX macro to one RX macro, Fi g. 3(a).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m5",
+    "case": "On-chip",
+    "verdict": "met",
+    "finding": "One silicon on-chip optical link electrically recovered a known bit sequence at 3 Gb/s.",
+    "detail": "The external laser supplied continuous-wave light, and the external modulator was turned off during the full-link test. The supplied text identifies an OFC/NFOEC conference paper and does not establish its peer-review status.",
+    "quote": "We report first 3-Gb/s data measurements for a photon ic link including a microring \nmodulator connected optically by a waveguide to a Germanium dete ctor.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    }
   ],
   "judged": [
@@ -698,20 +932,6 @@
     "by": "gpt-6.1-terra"
    },
    {
-    "url": "https://arxiv.org/abs/2506.04820",
-    "milestone": "m3",
-    "hash": "2184ba3e168c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/abs/2506.04820",
-    "milestone": "completion",
-    "hash": "aaf95f5e3e60",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
     "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
     "milestone": "m1",
     "hash": "b16bfb785643",
@@ -733,37 +953,9 @@
     "by": "gpt-6.1-terra"
    },
    {
-    "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
-    "milestone": "m3",
-    "hash": "2184ba3e168c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
-    "milestone": "completion",
-    "hash": "aaf95f5e3e60",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
     "url": "https://arxiv.org/pdf/2601.07709",
     "milestone": "m1",
     "hash": "b16bfb785643",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/pdf/2601.07709",
-    "milestone": "m3",
-    "hash": "2184ba3e168c",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/pdf/2601.07709",
-    "milestone": "completion",
-    "hash": "aaf95f5e3e60",
     "date": "2026-11-15",
     "by": "gpt-6.1-terra"
    },
@@ -775,14 +967,168 @@
     "by": "gpt-6.1-terra"
    },
    {
+    "url": "https://arxiv.org/abs/2506.04820",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2506.04820",
+    "milestone": "m4",
+    "hash": "a9e7011fb365",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2506.04820",
+    "milestone": "m3",
+    "hash": "2184ba3e168c",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/abs/2506.04820",
+    "milestone": "completion",
+    "hash": "2fb50ac065c0",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
+    "milestone": "m4",
+    "hash": "a9e7011fb365",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
+    "milestone": "m3",
+    "hash": "2184ba3e168c",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://avicena.tech/avicena-advances-microled-and-photo-detector-arrays-to-enable-the-worlds-lowest-power-ai-scale-up-optical-interconnects/",
+    "milestone": "completion",
+    "hash": "2fb50ac065c0",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2601.07709",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2601.07709",
+    "milestone": "m4",
+    "hash": "a9e7011fb365",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2601.07709",
+    "milestone": "m3",
+    "hash": "2184ba3e168c",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2601.07709",
+    "milestone": "completion",
+    "hash": "2fb50ac065c0",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2510.12163",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2510.12163",
+    "milestone": "m4",
+    "hash": "a9e7011fb365",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2510.12163",
+    "milestone": "m3",
+    "hash": "2184ba3e168c",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2510.12163",
+    "milestone": "completion",
+    "hash": "2fb50ac065c0",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmg.mit.edu/wp-content/uploads/2015/04/OFC2015Timurdogan.pdf",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmg.mit.edu/wp-content/uploads/2015/04/OFC2015Timurdogan.pdf",
+    "milestone": "m4",
+    "hash": "a9e7011fb365",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmg.mit.edu/wp-content/uploads/2015/04/OFC2015Timurdogan.pdf",
+    "milestone": "m3",
+    "hash": "2184ba3e168c",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
     "url": "https://pmg.mit.edu/wp-content/uploads/2015/04/OFC2015Timurdogan.pdf",
     "milestone": "completion",
-    "hash": "aaf95f5e3e60",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "2fb50ac065c0",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/149b2054-ac98-4ca4-84ea-ed6de6bc3bdf/content#page=2",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://www.ee.columbia.edu/~kishore/publications/OFC_2011_2.pdf",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://static1.squarespace.com/static/6130ef779c7a2574bd4b8888/t/69a9c050c62f5720adbc05eb/1772732500368/ISSCC2026PressKit.pdf#page=61",
+    "milestone": "m5",
+    "hash": "e1fb3114fcdf",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -849,8 +1195,158 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 4 found, 1 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "case_label = \"Link geometry\". Reason: The cases distinguish where the electrical endpoints of the optical link sit."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "definition = \"An optical interconnect converts electrical data to light and back to electrical data, using at most 50 femtojoules (50 \\u00d7 10\\u207b\\u00b9\\u2075 joules) per recovered payload bit. The data-bearing optical path stays inside one computing package, either within one chip or between chips. The energy budget includes the light source, even if it is outside the package, and all electronics and controls needed to operate the link.\". Reason: The definition leaves the location of the data-bearing optical path and the treatment of an external light source implicit."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "goal.need = \"Moving data between processors and memory competes with computation for package power. One electrical chiplet-interface target is 0.25 pJ/bit, or 0.25 W per Tb/s at that efficiency. Carrying data as light avoids charging a signal wire and can leave more power for computation at the same data rate if light generation, conversion and control use less power than the electrical link. The gain depends on reach and data rate. Short stacked electrical links already have a target of 0.05 pJ/bit.\". Reason: The draft compares a 2009 measurement with a modeled target without explaining the power trade-off for users of computing systems."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add statement by U.S. Department of Energy, Advanced Materials and Manufacturing Technologies Office, 2024: \"Optical interconnects for intra-chip and 2.5/3D HI connections\". Reason: The DOE draft explicitly includes optical paths within chips and packages and identifies the device to which its 50 fJ/bit target applies."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add statement by Defense Advanced Research Projects Agency, 2020: \"photonic interfaces capable of driving >100 terabits per second (Tbps) I/O per package at energies below one picojoule per bit (pJ/bit).\". Reason: The DARPA statement documents a related goal with an explicit bandwidth and energy target for package I/O."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit completion: title = \"An in-package optical link delivers payload bits at \\u226450 fJ/bit and a bit-error ratio of \\u226410\\u207b\\u00b9\\u00b2.\"; criterion = \"Demonstrate electrical-to-electrical data transfer over an optical path wholly within one computing package. At the same operating point, show \\u226450 fJ per recovered payload bit and a measured output bit-error ratio \\u226410\\u207b\\u00b9\\u00b2 after any decoding. Report the number of bits tested and errors observed. Divide total link electrical power by recovered payload throughput after coding overhead. Include the transmitter, receiver, light generation, source control and cooling, clocking, equalization, coding, error correction and any required thermal or bias control. Account for the tested channels\\u2019 share of any common light-source power.\"; set_by = \"Atlas. No outside body in the reviewed sources defines this whole-link test.\"; threshold_quote = \"50 fJ/bit or lower system energy.\"; threshold_ref = 1; basis = \"Miller\\u2019s off-chip model supplies the energy benchmark. DARPA PIPES supplies the whole-link accounting boundary and received-error limit for the Atlas adaptation to an in-package path. The DOE EES2 draft\\u2019s 50 fJ/bit metric applies to a modulator.\"; refs = [1, 4, 12]. Reason: The completion criterion needs a source quotation for the energy target and must place the energy and error measurements at the same operating point."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "retire m1. Reason: DARPA TA2 Phase 1 tests benchtop components against the requirements of a 1 m link between packages."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "retire m2. Reason: DARPA TA2 Phase 2 requires a 10 m link between packages, which leaves the in-package geometry untested."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Skipped proposed operation 10 (retire m3): it would leave no active milestone. Its reason: DARPA TA2 Phase 3 tests a multiport system over 100 m between packages, which leaves the in-package geometry untested."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add case \"On-chip\". Reason: Both endpoints on one chip constitute a distinct optical link geometry in the DOE roadmap."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add case \"In-package die-to-die\". Reason: Separate dies in one package require testing the optical path and interfaces between dies."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add milestone after None: \"An in-package optical link delivers payload bits at ≤100 fJ/bit and a bit-error ratio of ≤10⁻¹².\". Reason: The measured 100 fJ/bit step fills the gap between a working link and the completion energy threshold under the same accounting boundary."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add milestone after None: \"A laboratory optical link recovers data over at least one channel inside a computing package.\". Reason: The sequence needs an initial laboratory test of a working optical data path in the specified geometry."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove not found 2. Reason: The full Optics Express article confirms that the 3.07 pJ/bit sum includes the transmitter and receiver budgets and excludes the laser."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove not found 1. Reason: The author’s copy of the published IEEE article confirms the 0.78 pJ/bit result for the driver and modulator."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove not found 0. Reason: The DOE draft’s optical-interconnect section and its Action Plan for Optical Interconnects were retrieved."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add not found: \"A search of DOE EES2, DARPA PIPES and the Heterogeneous Integration Roadmap found no institutional statement disputing the 50 fJ/bit whole-link goal.\". Reason: The reviewed institutional sources identify engineering challenges but give no explicit position doubting the specific whole-link goal."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove statement 1. Reason: The roadmap passage describes broad packaging objectives and supplies no goal for the optical data path inside a computing package."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove statement 0. Reason: The PIPES quotation needs the programme’s distinction between an optical interface mounted in a package and a data path that stays within it."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Applied 18 of 19 proposed operations from OPT-09-revise-20261202T093631775386Z; now version 2."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: completion, m3, m4, m5."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 3 from Crossref, 0 from PubMed, 0 from arXiv, 3 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 2 found, 2 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [3]"
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 5 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 4 candidates returned, 0 dropped as sources already used, 4 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 3 of 4 new candidates, without search. Skipped: 4 no readable saved copy. Dropped rows: 1 not relevant. Replaced 0 earlier rows. Added 9 results: 7 from sources already used, 2 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 3 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 9 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Removed 1 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-12-02"
  }
 }
