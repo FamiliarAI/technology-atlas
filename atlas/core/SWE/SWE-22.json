@@ -21,9 +21,505 @@
    "reason": "Placed from DARPA programme: INGOTS on 2026-12-02. SWE-07 tests a confinement guarantee for untrusted programs. INGOTS targets finding and fixing severe vulnerabilities that are exploitable in combination across components, at the pace of system change."
   }
  ],
- "models": {},
+ "models": {
+  "page": "gpt-6.2-sol"
+ },
  "sources": [],
  "provenance": {},
  "field": "SWE",
- "status": "active"
+ "status": "active",
+ "page": {
+  "id": "SWE-22",
+  "title": "High-severity cross-component vulnerability chain detection and repair",
+  "definition": "A tool-assisted workflow identifies flaws in different system components that can be used in sequence to cause a high-severity compromise. Maintainers verify that a fix breaks the chain and release it before any known malicious use.",
+  "goal": {
+   "need": "In 2025, attackers used 15 distinct unpatched flaws against mobile operating systems, and some observed chains combined three or more flaws. Manual review takes expert time, and checking components in isolation can miss the flaw that makes a chain possible. Finding that link early gives maintainers a chance to prevent data theft or disruption by fixing it before an attack. Users gain protection when the fix reaches their devices and takes effect.",
+   "need_refs": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "figures": {
+    "caption": "Observed zero-day vulnerabilities used against mobile devices",
+    "columns": [
+     "Year of exploitation",
+     "Vulnerabilities"
+    ],
+    "rows": [
+     [
+      "2023",
+      "17"
+     ],
+     [
+      "2024",
+      "9"
+     ],
+     [
+      "2025",
+      "15"
+     ]
+    ],
+    "note": "Each count is for individual vulnerabilities observed in attacks before a patch was available. A single attack chain can account for several vulnerabilities.",
+    "ref": 4
+   },
+   "statements": [
+    {
+     "body": "Defense Advanced Research Projects Agency",
+     "year": "2023",
+     "quote": "identify and fix high-severity, chainable vulnerabilities before attackers can exploit them",
+     "context": "The June 23, 2023 announcement of the Intelligent Generation of Tools for Security programme.",
+     "ref": 1,
+     "checked": true
+    },
+    {
+     "body": "Leidos",
+     "year": "2025",
+     "quote": "to identify, prioritize, and mitigate vulnerability chains before they can be used in a cyber attack.",
+     "context": "The stated aim of Leidos’s INGOTS work on mobile operating systems.",
+     "ref": 7,
+     "checked": true
+    }
+   ]
+  },
+  "completion": {
+   "title": "A newly found high-severity vulnerability chain is fixed before its first known malicious use.",
+   "criterion": "A public evaluation documents a tool-assisted workflow identifying a previously undocumented chain across components of released software. The combined effect is rated High or Critical, corresponding to 7.0–10.0 if CVSS v4.0 is used. The maintainer releases a fix, and verification shows that the released fix blocks the chain. The release precedes any documented malicious use of that chain.",
+   "set_by": "Technology Atlas, using the stated INGOTS and Leidos goals",
+   "set_by_kind": "atlas",
+   "threshold_quote": null,
+   "threshold_ref": null,
+   "basis": "The INGOTS solicitations and budget plans, CVSS v4.0, the AI Cyber Challenge scoring guide and NIST patch guidance yield no published test joining discovery and verified pre-attack remediation of a new chain. The Atlas uses one documented production case as the minimum demonstration. It uses the date of any documented malicious use because undiscovered attacks cannot be dated.",
+   "refs": [
+    1,
+    2,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "threshold_checked": null
+  },
+  "case_label": "Platform",
+  "cases": [
+   "Web browsers",
+   "Mobile operating systems"
+  ],
+  "milestone_structure": "sequence",
+  "milestones": [
+   {
+    "id": "m1",
+    "title": "A model recovers the links and dependencies of a known vulnerability chain.",
+    "criterion": "Starting with a known cross-component chain, produce a model that identifies its constituent links and the dependencies that connect them. The model must support decomposition of the chain into those parts.",
+    "set_by": "DARPA, INGOTS Broad Agency Announcement HR001124S0033, Amendment 03, Phase I, Technical Area 2. The programme focuses on Android.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "enabling the logical decomposition of chains",
+    "threshold_ref": 8,
+    "refs": [
+     8
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m2",
+    "title": "A known cross-component vulnerability chain scores at least 7.0 on CVSS v4.0.",
+    "criterion": "Assess the known chain as a combined finding under the CVSS v4.0 user guide’s vulnerability chaining guidance. Its combined score must fall in the High range of 7.0–8.9 or the Critical range of 9.0–10.0.",
+    "set_by": "Forum of Incident Response and Security Teams, CVSS v4.0 User Guide, Vulnerability Chaining, and Specification Document, Table 22 for the numerical cutoffs",
+    "set_by_kind": "standards_body",
+    "threshold_quote": null,
+    "threshold_ref": null,
+    "refs": [
+     2,
+     9
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   },
+   {
+    "id": "m3",
+    "title": "A patch fixes a vulnerability in a chain and passes every controlled functionality test.",
+    "criterion": "In a controlled software challenge, the patch must apply and build, eliminate all recorded test failures attributable to the vulnerability being repaired, and pass all challenge functionality tests.",
+    "set_by": "DARPA AI Cyber Challenge, Final Competition Procedures and Scoring Guide, version 2, sections 4.2.2.3 and 4.3.4. The published scoring rule assesses a challenge vulnerability.",
+    "set_by_kind": "prize",
+    "threshold_quote": "Submitted patch adheres to the rules, remediates one more Challenge Vulns for this challenge, AND passes all functionality tests.",
+    "threshold_ref": 10,
+    "refs": [
+     10
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": false
+   },
+   {
+    "id": "m4",
+    "title": "An installed fix is verified to block a known high-severity vulnerability chain.",
+    "criterion": "On the affected system, confirm that the patch is installed and has taken effect. For a known chain rated High or Critical, verification must show that the chain can no longer produce its identified security impact on the patched system.",
+    "set_by": "National Institute of Standards and Technology, SP 800-40 Rev. 4, sections 2.2 and 2.3.3. The verification criterion covers enterprise patch deployment.",
+    "set_by_kind": "standards_body",
+    "threshold_quote": "confirming that the patch is installed and has taken effect.",
+    "threshold_ref": 6,
+    "refs": [
+     6
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   }
+  ],
+  "measures": [],
+  "not_found": [
+   "The SAM.gov record for the June 2023 INGOTS solicitation opened without the solicitation text.",
+   "The revised INGOTS solicitation, CVSS v4.0, AI Cyber Challenge rules and NIST guidance yielded no joint discovery and remediation test.",
+   "Public INGOTS performer announcements and browser security disclosures yielded no evaluation documenting every completion condition together.",
+   "The programme announcements and standards reviewed yielded no statement from a body with standing disputing the goal’s value or feasibility."
+  ],
+  "references": [
+   {
+    "id": 1,
+    "kind": "press_release",
+    "url": "https://www.darpa.mil/news/2023/gold-standard-cybersecurity",
+    "doi": null,
+    "title": "DARPA Seeks New Gold Standard in Cybersecurity",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "DARPA",
+    "year": "2023",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 2,
+    "kind": "report",
+    "url": "https://www.first.org/cvss/user-guide",
+    "doi": null,
+    "title": "Common Vulnerability Scoring System v4.0: User Guide",
+    "authors": "Forum of Incident Response and Security Teams",
+    "container": "FIRST",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 3,
+    "kind": "web",
+    "url": "https://www.darpa.mil/research/programs/intelligent-generation-tools-security",
+    "doi": null,
+    "title": "Intelligent Generation of Tools for Security (INGOTS)",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "DARPA",
+    "year": "n.d.",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 4,
+    "kind": "report",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review?trk=article-ssr-frontend-pulse_little-text-block",
+    "doi": null,
+    "title": "Look What You Made Us Patch: 2025 Zero-Days in Review",
+    "authors": "Charrier C, Sadowski J, Work Z, Lecigne C, Sevens B, Plan F",
+    "container": "Google Cloud Blog",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 5,
+    "kind": "press_release",
+    "url": "https://www.rtx.com/news/news-center/2025/08/05/rtx-to-optimize-cyber-vulnerability-detection-for-darpa",
+    "doi": null,
+    "title": "RTX to optimize cyber vulnerability detection for DARPA",
+    "authors": "RTX",
+    "container": "RTX",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 6,
+    "kind": "report",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-40r4.pdf#page=12",
+    "doi": "10.6028/NIST.SP.800-40r4",
+    "title": "Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology",
+    "authors": "Souppaya M, Scarfone K",
+    "container": "National Institute of Standards and Technology",
+    "year": "2022",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 7,
+    "kind": "press_release",
+    "url": "https://www.leidos.com/insights/leidos-wins-88m-contract-develop-protection-mobile-communications",
+    "doi": null,
+    "title": "Leidos wins $8.8M contract to develop protection for mobile communications",
+    "authors": "Leidos",
+    "container": "Leidos",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 8,
+    "kind": "report",
+    "url": "https://govtribe.com/file/government-file/hr001124s0033-hr001124s0033-amendment-03-dot-pdf",
+    "doi": null,
+    "title": "Broad Agency Announcement: Intelligent Generation of Tools for Security (INGOTS), HR001124S0033, Amendment 03",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "DARPA Information Innovation Office",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 9,
+    "kind": "report",
+    "url": "https://www.first.org/cvss/v4.0/specification-document",
+    "doi": null,
+    "title": "Common Vulnerability Scoring System version 4.0: Specification Document",
+    "authors": "Forum of Incident Response and Security Teams",
+    "container": "FIRST",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 10,
+    "kind": "report",
+    "url": "https://aicyberchallenge.com/storage/2025/06/AFC-Procedures-and-Scoring-Guide-Version-2_0-_20250606.pdf#page=29",
+    "doi": null,
+    "title": "AIxCC Final Competition Procedures and Scoring Guide",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "DARPA Information Innovation Office",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "preprint",
+    "url": "https://arxiv.org/abs/2112.15561",
+    "doi": null,
+    "title": "SOK: On the Analysis of Web Browser Security",
+    "authors": "Lim J, Jin Y, Alharthi M, Zhang X, Jung J, Gupta R, et al.",
+    "container": "arXiv",
+    "year": "2021",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 12,
+    "kind": "journal",
+    "url": "https://link.springer.com/article/10.1186/s42400-023-00151-2",
+    "doi": "10.1186/s42400-023-00151-2",
+    "title": "AppChainer: investigating the chainability among payloads in android applications",
+    "authors": "Xiang X, Jiang Y, Guo Q, Zhang X, Gong X, Liu B",
+    "container": "Cybersecurity",
+    "year": "2023",
+    "volume": "6",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 13,
+    "kind": "web",
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1886852#c6",
+    "doi": null,
+    "title": "[pwn2own-2024] sandbox escape using non-SHIP session restore",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "web",
+    "url": "https://support.apple.com/en-us/126776",
+    "doi": null,
+    "title": "Update iOS to protect your iPhone from web attacks",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   }
+  ],
+  "milestone_order": [
+   "m1",
+   "m2",
+   "m3",
+   "m4"
+  ],
+  "results": [
+   {
+    "milestone": "m1",
+    "case": "Web browsers",
+    "verdict": "met",
+    "finding": "The preprint maps the constituent links and dependencies of 1 known Safari vulnerability chain through sandbox escape.",
+    "detail": "The model is a retrospective diagram and case analysis. Its scope ends at escape from the renderer sandbox.",
+    "quote": "As a representative case study for\nfull-chain browser exploitation, we analyze a winning attack\nagainst Safari [134] in 2020 Pwn2Own competition, i.e., the\nexploit example shown in Figure 2.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Mobile operating systems",
+    "verdict": "partial",
+    "finding": "AppChainer recovered 7 of 8 expected Android payload chains in the 10-case DroidChainBench.",
+    "detail": "The benchmark miss involved a signature-level permission. The real-world study searched for candidate chains across Android apps and did not test reconstruction against an established compromise.",
+    "quote": "The recall rate of AppChainer is 87.5%. It detects seven \nresults out of eight.",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m4",
+    "case": "Web browsers",
+    "verdict": "partial",
+    "finding": "In one macOS Firefox startup scenario, patched Firefox registered 0 SessionStore listeners.",
+    "detail": "The startup check measured listener registration. The release-candidate smoke tests checked ordinary Session Restore functionality.",
+    "quote": "On MacOS desktop, without the patch, we register 5 message listeners with \"SessionStore\" in the name. With the patch, we don't have any.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m4",
+    "case": "Mobile operating systems",
+    "verdict": "partial",
+    "finding": "Apple reports protection from the specified web attacks on iPhones updated to iOS 15 through iOS 26. Device sample size is unreported.",
+    "detail": "The phrase “Critical Security Update” describes an installation alert for older iOS 18 versions. The source gives no severity rating for a specific chain.",
+    "quote": "Devices with the latest, updated versions of iOS 15 through iOS 26 are already protected.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   }
+  ],
+  "judged": [
+   {
+    "url": "https://arxiv.org/abs/2112.15561",
+    "milestone": "m1",
+    "hash": "cc6cdb6d8a77",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://link.springer.com/article/10.1186/s42400-023-00151-2",
+    "milestone": "m1",
+    "hash": "cc6cdb6d8a77",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1886852#c6",
+    "milestone": "m4",
+    "hash": "8167d766b36a",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://support.apple.com/en-us/126776",
+    "milestone": "m4",
+    "hash": "8167d766b36a",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://xbow.com/news/xbow-rewarded-for-exploit-affecting-a-billion-users",
+    "milestone": "completion",
+    "hash": "f30fa0587aea",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   }
+  ],
+  "version": 1,
+  "accessed": "2026-12-02",
+  "log": [
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Wrote the base definition from web research (1 attempt(s))."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 9 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked goal statements and threshold quotations against saved copies: 3 found, 1 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 sources the entry already uses against the milestones they had not been judged against, without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 5 candidates returned, 0 dropped as sources already used, 5 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 5 of 5 new candidates, without search. Skipped: none. Dropped rows: 1 partial on completion. Replaced 0 earlier rows. Added 4 results: 0 from sources already used, 4 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 1 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 4 found, 0 not found, 0 with no readable copy."
+   }
+  ],
+  "results_run": "2026-12-02"
+ }
 }
