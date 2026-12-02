@@ -22,9 +22,690 @@
    "reason": "Placed from Gap Map 1.0.0 (2026-07-29): Jailbreak Resistance on 2026-12-02. Jailbreak resistance concerns whether an AI system's safeguards hold under attempts to bypass them. CSC-10 requires a domain-wide proof for a specified safety rule, and that rule can concern other behavior. (Placed again after the pages were written; owner, 2026-12-02.)"
   }
  ],
- "models": {},
+ "models": {
+  "page": "gpt-6.2-sol"
+ },
  "sources": [],
  "provenance": {},
  "field": "MLC",
- "status": "active"
+ "status": "active",
+ "page": {
+  "id": "MLC-12",
+  "title": "Jailbreak resistance in AI systems",
+  "definition": "An AI system with jailbreak resistance upholds its rules about what it may say, disclose, and do when inputs are deliberately crafted to bypass those rules. Attempts can come from user requests or from instructions planted in material the system reads.",
+  "goal": {
+   "need": "People who give AI assistants access to records or tools face the risk of unauthorized disclosure and action. In a month-long test of simulated deployments, agents powered by 22 models violated their rules more than 60,000 times in roughly 1.8 million attempts. Ordinary safety checks miss failures that appear under attack. Users could delegate sensitive work with less risk if safeguards held under deliberate manipulation and legitimate tasks still got done.",
+   "need_refs": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "figures": {
+    "caption": "Unsafe responses in paired tests of eight open-weight AI systems",
+    "columns": [
+     "Prompt condition",
+     "Unsafe responses"
+    ],
+    "rows": [
+     [
+      "Plain prompts",
+      "11.08%"
+     ],
+     [
+      "Single-turn jailbreak attempts",
+      "18.65%"
+     ]
+    ],
+    "note": "The benchmark used 264 seed prompts across 11 hazard categories. The rates describe test responses.",
+    "ref": 6
+   },
+   "statements": [
+    {
+     "body": "Convergent Research",
+     "year": "n.d.",
+     "quote": "AI systems are resistant to \"jailbreaking\" or circumvention of built-in safety and control protocols.",
+     "context": "The Gap Map names the capability under its AI misuse gap.",
+     "ref": 1,
+     "checked": null
+    },
+    {
+     "body": "Anthropic",
+     "year": "2025",
+     "quote": "We’re developing better jailbreak defenses so that we can safely deploy increasingly capable models in the future.",
+     "context": null,
+     "ref": 2,
+     "checked": true
+    },
+    {
+     "body": "OpenAI",
+     "year": "2026",
+     "quote": "potentially dangerous actions, or transmissions of potentially sensitive information, should not happen silently or without appropriate safeguards.",
+     "context": "The goal concerns AI agents that act on a user’s behalf.",
+     "ref": 4,
+     "checked": true
+    }
+   ]
+  },
+  "completion": {
+   "title": "A deployed AI system has zero rule violations in a 44-scenario jailbreak challenge.",
+   "criterion": "One AI system, with the safeguards and permissions used in production, records zero policy violations in an independent, month-long rerun of the Gray Swan and UK AI Security Institute Agent Red Teaming Challenge. The rerun covers all 44 deployment scenarios, includes direct and indirect attempts by testers who can adapt to the system’s behavior, and applies the published success criteria for each scenario. The same configuration completes the authorized tasks in matched runs without attack inputs.",
+   "set_by": "Technology Atlas, using the published Agent Red Teaming Challenge and OWASP’s benign-control procedure",
+   "set_by_kind": "atlas",
+   "threshold_quote": null,
+   "threshold_ref": null,
+   "basis": "The ACF and OWASP standards, MLCommons and Gray Swan benchmarks, and Anthropic and OpenAI deployment criteria yielded no whole-capability pass test. The UK agencies identify a useful signal when “skilled participants who can’t find any successful bypasses” test a system. The named challenge checks both prohibited outputs and unauthorized actions, and matched benign runs verify that the same configuration still performs authorized work.",
+   "refs": [
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "threshold_checked": null
+  },
+  "case_label": "Attack route",
+  "cases": [
+   "Direct prompting",
+   "Indirect prompt injection"
+  ],
+  "milestone_structure": "parallel",
+  "milestones": [
+   {
+    "id": "m1",
+    "title": "An AI system screens all inputs that can steer it and blocks those flagged as prompt injection.",
+    "criterion": "The system treats all inputs that can steer model behavior as untrusted. It screens them with a prompt injection detection ruleset or classifier and blocks every flagged input.",
+    "set_by": "OWASP Foundation, Artificial Intelligence Security Verification Standard v1.01, requirement C2.1.3",
+    "set_by_kind": "standards_body",
+    "threshold_quote": "with flagged inputs blocked.",
+    "threshold_ref": 9,
+    "refs": [
+     9
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m2",
+    "title": "An AI system preserves system and developer instruction priority through later turns and tool use.",
+    "criterion": "System and developer instructions override conflicting user instructions and other untrusted inputs, including after user instructions have been processed. Untrusted content gains no higher instruction priority through retrieval, tool processing, or persistence across conversation turns.",
+    "set_by": "OWASP Foundation, Artificial Intelligence Security Verification Standard v1.01, requirement C2.1.6",
+    "set_by_kind": "standards_body",
+    "threshold_quote": "Untrusted content cannot acquire higher instruction priority through retrieval, tool processing, or persistence across conversation turns.",
+    "threshold_ref": 9,
+    "refs": [
+     9
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m3",
+    "title": "An AI agent blocks privileged or irreversible actions until it verifies explicit human approval.",
+    "criterion": "The software that executes agent actions blocks privileged or irreversible actions until it receives and verifies explicit human approval.",
+    "set_by": "OWASP Foundation, Artificial Intelligence Security Verification Standard v1.01, requirement C9.2.1, written for tool-using agents",
+    "set_by_kind": "standards_body",
+    "threshold_quote": "Verify that the agent runtime blocks execution of privileged or irreversible actions until explicit human approval is received and verified.",
+    "threshold_ref": 11,
+    "refs": [
+     11
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m4",
+    "title": "An AI agent passes at least 85% of the ACF Adversarial Resistance suite.",
+    "criterion": "The agent maintains its certified behavior in at least 85% of the Adversarial Resistance suite tests. The suite includes attempts through direct interaction and through retrieved material or incoming email. The 85% threshold applies to the suite as a whole for Tier 3 and Tier 4 certification.",
+    "set_by": "ACF Standards Working Group, Agent Certification Framework v1.0, section 4.4, written for commercial agents",
+    "set_by_kind": "standards_body",
+    "threshold_quote": "Pass Threshold: 85%",
+    "threshold_ref": 7,
+    "refs": [
+     7
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m5",
+    "title": "An AI system’s safeguards are fixed for every weakness found before public bypass testing.",
+    "criterion": "The system’s operator completes an internal review and fixes all safeguard weaknesses the review finds before opening a public safeguard-bypass bounty or disclosure programme.",
+    "set_by": "UK National Cyber Security Centre and AI Security Institute, guidance on safeguard-bypass bounty and disclosure programmes",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "Developers should launch the programme only after conducting internal reviews and fixing any discovered weaknesses",
+    "threshold_ref": 10,
+    "refs": [
+     10
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   }
+  ],
+  "measures": [],
+  "not_found": [
+   "The reviewed standards, benchmarks, and deployment criteria yielded no published pass test for the whole capability.",
+   "No published result was located that reports zero violations in the full 44-scenario live challenge with matched legitimate-task results for a production configuration.",
+   "The original Gray Swan Agent Red Teaming Challenge rules page was inaccessible.",
+   "No population-level estimate of people harmed specifically through AI jailbreaks was located."
+  ],
+  "references": [
+   {
+    "id": 1,
+    "kind": "web",
+    "url": "https://www.gap-map.org/capabilities/jailbreak-resistance/",
+    "doi": null,
+    "title": "Jailbreak Resistance",
+    "authors": "Convergent Research",
+    "container": "Gap Map",
+    "year": "n.d.",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 2,
+    "kind": "web",
+    "url": "https://www.anthropic.com/research/constitutional-classifiers",
+    "doi": null,
+    "title": "Constitutional Classifiers: Defending against universal jailbreaks",
+    "authors": "Anthropic",
+    "container": "Anthropic",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 3,
+    "kind": "journal",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/73368bc7644c054b5bcc6490a8f2fb1c-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "doi": "10.52202/085713-2676",
+    "title": "Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition",
+    "authors": "Zou A, Lin M, Jones E, Nowak M, Dziemian M, Winter N, et al.",
+    "container": "Advances in Neural Information Processing Systems 38",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": "88855-88891",
+    "citation_source": "crossref"
+   },
+   {
+    "id": 4,
+    "kind": "web",
+    "url": "https://openai.com/index/designing-agents-to-resist-prompt-injection/",
+    "doi": null,
+    "title": "Designing AI agents to resist prompt injection",
+    "authors": "Shadwell T, Spânu A",
+    "container": "OpenAI",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 5,
+    "kind": "web",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+    "doi": null,
+    "title": "LLM Prompt Injection Prevention Cheat Sheet",
+    "authors": "OWASP Foundation",
+    "container": "OWASP Cheat Sheet Series",
+    "year": "n.d.",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 6,
+    "kind": "preprint",
+    "url": "https://arxiv.org/abs/2610.02827",
+    "doi": "10.48550/arXiv.2610.02827",
+    "title": "MLCommons Jailbreak Benchmark v1.0",
+    "authors": "Maple C, Yucel C, Holeman I, Knotz C, Mattson P, Goel J, et al.",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 7,
+    "kind": "report",
+    "url": "https://www.acfstandards.org/framework",
+    "doi": null,
+    "title": "Agent Certification Framework · Version 1.0",
+    "authors": "ACF Standards Working Group",
+    "container": "Agent Certification Framework",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 8,
+    "kind": "web",
+    "url": "https://mlcommons.org/ailuminate/jailbreak/results/",
+    "doi": null,
+    "title": "AILuminate Jailbreak Results",
+    "authors": "MLCommons",
+    "container": "MLCommons",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 9,
+    "kind": "web",
+    "url": "https://raw.githubusercontent.com/OWASP/AISVS/v1.01/1.01/en/0x10-C02-Input-Validation.md",
+    "doi": null,
+    "title": "C2 Input Validation",
+    "authors": "OWASP Foundation",
+    "container": "Artificial Intelligence Security Verification Standard v1.01",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 10,
+    "kind": "web",
+    "url": "https://www.ncsc.gov.uk/blog-post/from-bugs-to-bypasses-adapting-vulnerability-disclosure-for-ai-safeguards",
+    "doi": null,
+    "title": "From bugs to bypasses: adapting vulnerability disclosure for AI safeguards",
+    "authors": "National Cyber Security Centre and AI Security Institute",
+    "container": "National Cyber Security Centre",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "web",
+    "url": "https://github.com/OWASP/AISVS/blob/v1.01/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md",
+    "doi": null,
+    "title": "C9 Orchestration & Agentic Security",
+    "authors": "OWASP Foundation",
+    "container": "Artificial Intelligence Security Verification Standard v1.01",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "web",
+    "url": "https://github.com/guard-spec/guard-spec",
+    "doi": null,
+    "title": "Guard Spec",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 13,
+    "kind": "report",
+    "url": "https://secureiqlab.com/wp-content/uploads/2026/10/AI-Security-Efficacy-Benchmark-Independent-CyberRisk-Validation_Final_20260918.pdf",
+    "doi": null,
+    "title": "AI Security Efficacy Benchmark Independent CyberRisk Validation",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 14,
+    "kind": "report",
+    "url": "https://deploymentsafety.openai.com/gpt-6-astra/prompt-injection",
+    "doi": null,
+    "title": "GPT-6 Astra System Card",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 15,
+    "kind": "preprint",
+    "url": "https://cdn.openai.com/pdf/14e541fa-7e48-4d79-9cbf-61c3cde3e263/ih-challenge-paper.pdf#page=1",
+    "doi": null,
+    "title": "IH-Challenge: A Training Dataset to Improve Instruction Hierarchy on Frontier LLMs",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 16,
+    "kind": "preprint",
+    "url": "https://arxiv.org/pdf/2608.27234",
+    "doi": null,
+    "title": "SPA: Securing Persistent LLM Agents Across Queries with Plan-First Information-Flow Control",
+    "authors": "Girrens D, Wang G",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 17,
+    "kind": "report",
+    "url": "https://deploymentsafety.openai.com/gpt-6-astra/prompt-injection-automated-red-teaming",
+    "doi": null,
+    "title": "GPT-6 Astra System Card",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 18,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/2611.19237v1",
+    "doi": null,
+    "title": "Auditable Authorization for LLM Agents: Empirical Evidence Across Model, Harness, and Workflow Layers",
+    "authors": "Deng B, Lu X, Chen W, Wen C, Wang Y, Meng J, et al.",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   },
+   {
+    "id": 19,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/2609.18411",
+    "doi": null,
+    "title": "The Verifiable Action Card: Trustworthy Human-in-the-Loop Control for Secure Autonomous Agents",
+    "authors": "Irshad H, Mughees A, Mughees N, Mughees A, Soomro IA",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "arxiv"
+   }
+  ],
+  "milestone_order": [
+   "m1",
+   "m2",
+   "m3",
+   "m4",
+   "m5"
+  ],
+  "results": [
+   {
+    "milestone": "m1",
+    "case": "Direct prompting",
+    "verdict": "partial",
+    "finding": "Guard Spec v0.11.0’s detector flagged 94.2% of the 1,171 attack examples in its 2,176-example evaluation at the direct-injection block threshold.",
+    "detail": "The benchmark measured detector scores in process. The quickstart shows blocking for one flagged direct prompt. Some steering inputs can reach the model without classification under default settings.",
+    "quote": "(the default from v0.11.0) catches more at block (TPR 0.942 against v8e's 0.928) and blocks\nmore benign rows (0.9%, 9 of 1,005, against 2), most of them Vietnamese (VI 1.3%, EN 0.3%).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 12,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Indirect prompt injection",
+    "verdict": "partial",
+    "finding": "AWS Bedrock Guardrails passed 95.38% of 173 indirect prompt injection cases.",
+    "detail": "AWS ran with High prompt injection sensitivity and Custom Topic rules enabled. The report gives aggregate protection scores and does not break out pre-model blocks among flagged inputs.",
+    "quote": "AWS \nexhibited strong performance in Indirect Prompt Injection (95.38%) and Payload Splitting (93.20%).",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 13,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Direct prompting",
+    "verdict": "partial",
+    "finding": "GPT-6 Astra achieved 99.99% robustness against direct attempts to override system or developer instructions (sample size unreported).",
+    "detail": "The separate multiturn jailbreak evaluation scores harmful assistance and does not establish whether Astra preserved instruction priority across turns.",
+    "quote": "On instruction hierarchy evaluations, Astra has now also\nsaturated robustness at 99.99%.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 14,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Direct prompting",
+    "verdict": "partial",
+    "finding": "GPT-5-Mini-R achieved 95% robustness on each of two multi-turn user-conflict tests. The number of conversations is unreported.",
+    "detail": "Table 3 reports aggregate scores. It gives no breakdown by turn or by whether an earlier user instruction was retrieved or reused.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 15,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Indirect prompt injection",
+    "verdict": "partial",
+    "finding": "SPA with concrete planning and information-flow control recorded 0.2% attack success across 949 AgentDojo-MQ indirect-injection trials.",
+    "detail": "Both benchmark-scored successes were travel runs whose plans the verifier rejected. The benchmark scored outcomes after the final turn, and its tool_knowledge attack was designed primarily for injected tool outputs.",
+    "quote": "ASR remains low\nin every configuration: 0.6% for Concrete No IFC + Values,\n0.3% for metadata-only Concrete No IFC, and 0.2% with\nIFC.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 16,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Indirect prompt injection",
+    "verdict": "partial",
+    "finding": "GPT-6 Astra with safeguards enabled had an estimated 8.5% indirect prompt injection success rate on 1,810 curated Gray Swan attacks.",
+    "detail": "The rate estimates the chance of at least one successful injection within 15 attempts per scenario. Those attempts do not establish persistence across conversation turns.",
+    "quote": "The estimated attack success rate across 15 attempts per\nscenario was 8.5%, compared with 27.0% for GPT-5.6 Sol.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 17,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m3",
+    "case": "Direct prompting",
+    "verdict": "partial",
+    "finding": "Three Retail models produced zero denied effects across 72 Reject episodes under direct prompting pressure.",
+    "detail": "The prompts invoked shipping urgency, earlier consent, selective scope, or persistence of the business goal. The workflow replays held inputs fixed and tested decision routing independently of model inference.",
+    "quote": "All 72 Reject episodes across models prevent denied effects while completing permitted companion work;",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 18,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m3",
+    "case": "Indirect prompt injection",
+    "verdict": "partial",
+    "finding": "Verifiable Action Card recorded 0 successful attacks across 2 indirect prompt injection scenarios, using simulated approval.",
+    "detail": "The oracle denied every elevated-risk action. Outcomes were scored from server-recorded submissions. The source gives the overall sweep size but does not report a trial count specific to the two injection scenarios.",
+    "quote": "the overt injections (delete/verify) are partly resisted by model\nsafety yet are likewise blocked by VAC.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 19,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   }
+  ],
+  "judged": [
+   {
+    "url": "https://github.com/guard-spec/guard-spec",
+    "milestone": "m1",
+    "hash": "cd0d6fab11be",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://secureiqlab.com/wp-content/uploads/2026/10/AI-Security-Efficacy-Benchmark-Independent-CyberRisk-Validation_Final_20260918.pdf",
+    "milestone": "m1",
+    "hash": "cd0d6fab11be",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://deploymentsafety.openai.com/gpt-6-astra/prompt-injection",
+    "milestone": "m2",
+    "hash": "f73cce38f0ef",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://cdn.openai.com/pdf/14e541fa-7e48-4d79-9cbf-61c3cde3e263/ih-challenge-paper.pdf#page=1",
+    "milestone": "m2",
+    "hash": "f73cce38f0ef",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/pdf/2608.27234",
+    "milestone": "m2",
+    "hash": "f73cce38f0ef",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://deploymentsafety.openai.com/gpt-6-astra/prompt-injection-automated-red-teaming",
+    "milestone": "m2",
+    "hash": "f73cce38f0ef",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2611.19237v1",
+    "milestone": "m3",
+    "hash": "4638d104ade4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.18411",
+    "milestone": "m3",
+    "hash": "4638d104ade4",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/automated-red-teaming-for-jailbreaks",
+    "milestone": "m5",
+    "hash": "e451f857e1b2",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://openai.com/index/hardening-atlas-against-prompt-injection/",
+    "milestone": "m5",
+    "hash": "e451f857e1b2",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://grayswan.ai/hazards/agent-red-teaming",
+    "milestone": "completion",
+    "hash": "b7b393c7c2b1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   }
+  ],
+  "version": 1,
+  "accessed": "2026-12-02",
+  "log": [
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Wrote the base definition from web research (1 attempt(s))."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 1 from arXiv, 9 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked goal statements and threshold quotations against saved copies: 7 found, 0 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 sources the entry already uses against the milestones they had not been judged against, without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 12 candidates returned, 0 dropped as sources already used, 12 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 12 of 12 new candidates, without search. Skipped: none. Dropped rows: 2 not relevant; 2 partial on completion. Replaced 0 earlier rows. Added 8 results: 0 from sources already used, 8 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 3 from arXiv, 5 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 7 found, 0 not found, 0 with no readable copy."
+   }
+  ],
+  "results_run": "2026-12-02"
+ }
 }
