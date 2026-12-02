@@ -40,6 +40,7 @@ import json
 import os
 import re
 import threading
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -50,7 +51,17 @@ from pathlib import Path
 
 from ingestion.pipeline import passage_matches
 from ingestion.providers import Models, ProviderTimeout
-from ingestion.sources import EFETCH, UA, Archive, pubmed_id, request_url
+from ingestion.sources import (
+    EFETCH,
+    UA,
+    Archive,
+    pubmed_id,
+    read_json,
+    request_url,
+    web_url,
+    write_json,
+)
+from ingestion.sources import fetch as archive_fetch
 
 from . import batch as batches, brief as briefs, core as records, store
 from .batch import ARCHIVE_LOCK
@@ -164,8 +175,15 @@ QUESTIONS = {
         'a regulator, standards body, society, programme, prize, registered protocol, or a '
         'convention the field applies?',
         'their_test': 'What is their test, in their own words, with its numbers and conditions?',
+        'whole_capability': 'Does that test cover the whole capability the draft names, or '
+        'something narrower or different? If narrower, what does it leave out?',
+        'no_outside_test': 'If no body has published a test for the whole capability: what '
+        'did you search for, and which published fact would decide it, a named '
+        'demonstration that has or has not happened, or a measured quantity against a number '
+        'that a quoted body gave? null when a body has published one.',
         'near_miss': 'What would come close to the test but not count?',
-        'already_met': 'Does any published result already meet the test? Which?',
+        'already_met': 'Does any published result already meet the test? Which? The answer '
+        'shows whether the test is too easy; no result is written into the completion.',
     },
     'cases': {
         'separate_cases': 'Does the field pursue this separately in distinct sub-cases (organs, '
@@ -177,6 +195,9 @@ QUESTIONS = {
         'happened?',
         'recognised_stages': 'Which stages between that and completion does the field or its '
         'regulator itself recognise, and who defines each?',
+        'pass_conditions': 'What must be demonstrated to pass each of those stages, in the '
+        'words of the document that defines it? Which stages have no stated condition, and '
+        'so are not milestones?',
         'order': 'Does each stage normally follow the one before, or are they separate parts '
         'that can be reached in any order?',
     },
@@ -376,6 +397,10 @@ reference the answer rests on and a passage copied exactly from it; null when no
 answers it, and add what you searched for to not_found. Then write each part from its answers
 alone: definition from what_it_is, goal.need from why_it_matters, statements from
 named_as_goal, completion from completion_test, cases from cases, milestones from milestones.
+The completion states the test that who_decides and their_test give, or, when no body has
+published one for the whole capability, the fact named under no_outside_test; already_met
+only shows whether that test is too easy, and no result goes into the completion. A stage
+is a milestone only if pass_conditions gives what must be demonstrated to pass it.
 Write each part as coherent, well-written prose for the reader, not as a list of answers and
 not as a summary of sources.
 
@@ -434,7 +459,12 @@ sourced.
 
 You are given the Atlas's existing draft of this entry: a working title, a description, and the
 sources it already cites. Use the draft to understand the topic. Do not treat it as authority:
-its milestones were invented by a model, and you are replacing them.
+any milestones or criteria in it were invented by a model, and you are replacing them. A draft
+taken from an outside list of goals carries only that list's wording: the list names the goal
+and states no test, so the test and the milestones come from your research. The capability the
+draft names is the subject, though, and stays the subject: when the only published tests you
+find are for something narrower or different, do not redefine the entry to fit them. A narrower
+test that is a stage of the capability becomes a milestone.
 
 The sources listed after the draft have already been read and checked by the Atlas: their saved
 text was read, and the quotations shown with them were found in it. Use them first, and search
@@ -478,7 +508,9 @@ goal
 completion
   The single test by which the breakthrough counts as achieved.
   title: the test as a sentence that can be read alone, at most 110 characters.
-  criterion: the test in full, with its numbers, at most 700 characters.
+  criterion: the test in full, with its numbers, at most 700 characters. It states the test
+    and nothing else: no result, no study and nothing about where the field stands. Results
+    are added by a later pass.
   set_by: the body that set it, and where. set_by_kind: one of the listed kinds.
   threshold_quote: one passage, copied exactly from the setting body's own document, that
     states the threshold or test. null only when set_by_kind is "atlas", or when the body's
@@ -488,7 +520,11 @@ completion
   The test must not be one that published results already satisfy, unless the breakthrough has
   in fact been achieved. If, after searching, you find that no outside body has defined such a
   test, set set_by_kind to "atlas", state in basis exactly what you searched for and did not
-  find, and give the narrowest test consistent with the statements you quoted.
+  find, and give the narrowest test consistent with the statements you quoted. Such a test
+  must still be one a reader can decide from published facts: a named demonstration that has
+  or has not happened, or a measured quantity against a number that a quoted body gave. It is
+  never a comparison with a hypothetical alternative, and it uses no relative term (cheaper,
+  larger, more efficient) without that number.
 
 cases
   If the field pursues this separately in distinct sub-cases that a reader would want tracked
@@ -508,6 +544,13 @@ milestones
   Each must be set by an outside body in the sense above, with set_by, set_by_kind and refs;
   use "atlas" only as completion does, and say so in set_by. A milestone is a result in the
   world, never a rule about how results should be reported.
+  A general maturity scale (technology readiness levels, habitation or manufacturing readiness
+  levels and the like) is not a threshold for this entry by itself. A level may serve as a
+  milestone only where a programme plan, roadmap or agency document about this capability
+  names it as a stage and says what must be demonstrated; set_by is then that document, and
+  the title states that demonstration. Never fill the milestones by walking such a scale. A
+  stage that only says a test is undergone, with no condition for passing it, is not a
+  milestone.
   When there are cases, every milestone applies to every case: state it for the general
   subject ("a pig organ", not "a pig heart"), and record each case's progress through results.
   If the published threshold was written for one case, say so in set_by.
@@ -516,7 +559,8 @@ milestones
     its object and its threshold, so that it can be read alone. Not "Preclinical survival
     threshold in non-human primates" but "Pig organs keep about 60% of non-human primates
     alive for 3 months".
-  criterion: the exact test, with numbers and conditions, at most 700 characters.
+  criterion: the exact test, with numbers and conditions, at most 700 characters, and no
+    results: what has been shown so far is recorded by a later pass, not here.
   threshold_quote and threshold_ref: as for completion.
   milestone_structure: "sequence" if each milestone normally follows the one before, "parallel"
     if they are separate parts of the problem that can be reached in any order.
@@ -790,6 +834,42 @@ def show_held(record, held):
 # Saved copies.
 
 _texts = {}
+ARCHIVE_GET = archive_fetch
+
+
+def detached(url):
+    """An archive over ADDED holding only url's entries, which saves nothing, and a copy of
+    those entries as they were. Downloads then run outside the archive lock, so pages written
+    at the same time do not wait on each other's downloads; merge_captures stores what they
+    added. The archive file is replaced whole when written, so it is read without the lock."""
+    ADDED.mkdir(parents=True, exist_ok=True)
+    shared = read_json(ADDED / 'captures.json', {})
+    keys = {url, web_url(url)}
+    state = {key: copy.deepcopy(shared[key]) for key in keys if key in shared}
+    archive = Archive.__new__(Archive)
+    archive.root, archive.path, archive.state = ADDED, None, state
+    archive.getter, archive.sleep = ARCHIVE_GET, time.sleep
+    archive.save = lambda: None
+    (ADDED / 'sources').mkdir(exist_ok=True)
+    return archive, copy.deepcopy(state)
+
+
+def merge_captures(state, before):
+    """Store in the shared archive the artifacts and operations state gained since before,
+    under the archive lock. An operation already saved there is kept."""
+    changed = {key: entry for key, entry in state.items() if entry != before.get(key)}
+    if not changed:
+        return
+    with ARCHIVE_LOCK:
+        shared = read_json(ADDED / 'captures.json', {})
+        for key, entry in changed.items():
+            into = shared.setdefault(key, {'artifacts': [], 'operations': {}})
+            known = {a['sha256'] for a in into['artifacts']}
+            into['artifacts'] += [a for a in entry['artifacts'] if a['sha256'] not in known]
+            for name, operation in entry['operations'].items():
+                if into['operations'].get(name, {}).get('status') != 'saved':
+                    into['operations'][name] = operation
+        write_json(ADDED / 'captures.json', shared)
 
 
 def read(url, title='', capture=True):
@@ -805,18 +885,17 @@ def read(url, title='', capture=True):
     chosen = choose(source, found)
     if chosen is None:
         try:
-            with ARCHIVE_LOCK:
-                ADDED.mkdir(parents=True, exist_ok=True)
-                archive = Archive(ADDED)
-                held = url in archive.state and archive.state[url]['artifacts']
-                if capture and not held:
-                    archive.capture(url)
-                    archive.pubmed(url)
-                if capture and url in archive.state:
-                    # A paywall, cookie wall or page built in the browser: a free full copy
-                    # (Europe PMC, the ClinicalTrials.gov API) when one exists.
-                    archive.open_access(url, title or source.get('title', ''))
-                items = archive.evidence(url) if url in archive.state else []
+            archive, before = detached(url)
+            held = url in archive.state and archive.state[url]['artifacts']
+            if capture and not held:
+                archive.capture(url)
+                archive.pubmed(url)
+            if capture and url in archive.state:
+                # A paywall, cookie wall or page built in the browser: a free full copy
+                # (Europe PMC, the ClinicalTrials.gov API) when one exists.
+                archive.open_access(url, title or source.get('title', ''))
+            merge_captures(archive.state, before)
+            items = archive.evidence(url) if url in archive.state else []
         except ValueError:
             items = []
         known = {c.sha256 for c in found}
@@ -871,7 +950,7 @@ def check_answers(answers, references):
     the saved copy of its reference."""
     refs = {r['id']: r for r in references}
     for _, item in each_answer(answers):
-        reference = refs.get(item['ref'])
+        reference = refs.get(item['ref']) or item.get('source')
         if not item['quote'] or reference is None:
             item['checked'] = None
             continue
@@ -1362,6 +1441,28 @@ def compact(page):
     remap(page, numbers)
 
 
+def set_aside(answer):
+    """Take references that only the answers cite off the page. Each answer citing one keeps
+    its url and title as its source; the page's references are renumbered."""
+    cited = cited_refs(answer)
+    aside = {r['id']: r for r in answer['references'] if r['id'] not in cited}
+    if not aside or not answer.get('answers'):
+        return answer
+    used = {item.get('ref') for _, item in each_answer(answer['answers'])}
+    if not set(aside) <= used:
+        return answer
+    kept = [r for r in answer['references'] if r['id'] in cited]
+    numbers = {r['id']: n for n, r in enumerate(kept, 1)}
+    for _, item in each_answer(answer['answers']):
+        reference = aside.get(item.get('ref'))
+        if reference is not None:
+            item['source'] = {'url': reference['url'], 'title': reference['title']}
+        item['ref'] = numbers.get(item.get('ref'))
+    answer['references'] = kept
+    compact(answer)
+    return answer
+
+
 def uncomplete(page, actor, why):
     """Remove the completion date, and any reference only it cited (renumbering the rest)."""
     page.pop('completed', None)
@@ -1441,6 +1542,7 @@ def define(
             ask += '\n'.join(f'- {w}' for w in wrong)
         run = call or model_call(SCHEMA, writer, calls / f'attempt-{attempts}', stop)
         answer = run(ask)
+        set_aside(answer)
         wrong = problems(answer)
         if not wrong:
             break
@@ -2084,13 +2186,19 @@ def date_completion(identifier, call=None, writer=None):
         'by': entry['model'],
     }
     assert snapshot(page) == before, 'dating must not change the definition'
+    # A new date replaces the old one: a reference only the old date cited goes.
+    unused = {r['id'] for r in page['references']} - cited_refs(page)
+    if unused:
+        page['references'] = [r for r in page['references'] if r['id'] not in unused]
+        compact(page)
     state = {True: 'quotation found', False: 'quotation not found', None: 'no readable copy'}[
         checked
     ]
+    gone = f' Removed {len(unused)} references no longer cited; renumbered.' if unused else ''
     page['log'].append(
         row(
             entry['model'],
-            f'Dated the completion: {answer["date"]} ({answer["precision"]}); {state}.',
+            f'Dated the completion: {answer["date"]} ({answer["precision"]}); {state}.{gone}',
         )
     )
     if citations:
@@ -2344,7 +2452,17 @@ How to revise
 - Milestones together should run from the first demonstration in the laboratory to the result
   just before completion. A milestone title is one sentence of at most 110 characters that
   states what has to be achieved, with its object and threshold. A criterion is the exact test,
-  with numbers and conditions, at most 700 characters, and contains no results.
+  with numbers and conditions, at most 700 characters, and contains no results; the same
+  holds for the completion criterion.
+- A general maturity scale (technology readiness levels and the like) is not a threshold for
+  an entry by itself. A level serves as a milestone only where a programme plan, roadmap or
+  agency document about this capability names it as a stage and says what must be
+  demonstrated; set_by is then that document. A stage that only says a test is undergone,
+  with no condition for passing it, is not a milestone.
+- An Atlas-set test must be one a reader can decide from published facts: a named
+  demonstration that has or has not happened, or a measured quantity against a number that a
+  quoted body gave. It is never a comparison with a hypothetical alternative, and it uses no
+  relative term (cheaper, larger, more efficient) without that number.
 - Use web search. Open every page you cite, and cite only pages you opened in this session. A
   reference already in the entry is cited by its number. A new source goes in new_references,
   numbered from {next_ref} on in order of first citation, with kind, url, doi (or null), title,

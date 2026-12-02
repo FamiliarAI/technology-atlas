@@ -1096,3 +1096,105 @@ class UncompleteTests(unittest.TestCase):
         self.assertEqual([r['url'] for r in entry['references']], ['c'])
         self.assertEqual(entry['results'][0]['ref'], 1)
         self.assertIn('Removed 2 references', entry['log'][0]['action'])
+
+
+class SetAsideTests(unittest.TestCase):
+    def answered(self, answer_ref):
+        """A definition whose references are 1, a searched source 2 and 3 (the old 2)."""
+        answer = definition()
+        pages.remap(answer, {1: 1, 2: 3})
+        searched = dict(answer['references'][0], id=2, url='https://s.example', title='Searched')
+        answer['references'][1]['id'] = 3
+        answer['references'].insert(1, searched)
+        answer['answers'] = {
+            'completion_test': {
+                'no_outside_test': {'answer': 'Searched.', 'quote': 'q', 'ref': answer_ref},
+                'already_met': {'answer': 'No.', 'quote': None, 'ref': 3},
+            }
+        }
+        return answer
+
+    def test_a_reference_only_the_answers_cite_moves_to_those_answers(self):
+        answer = self.answered(2)
+        self.assertIn('references never cited: [2]', pages.problems(answer))
+        pages.set_aside(answer)
+        self.assertEqual(pages.problems(answer), [])
+        urls = [r['url'] for r in answer['references']]
+        self.assertEqual(urls, ['https://agency.example/stats', 'https://journal.example/paper'])
+        items = answer['answers']['completion_test']
+        self.assertIsNone(items['no_outside_test']['ref'])
+        self.assertEqual(items['no_outside_test']['source']['url'], 'https://s.example')
+        self.assertEqual(items['already_met']['ref'], 2)
+        self.assertEqual(answer['goal']['statements'][0]['ref'], 2)
+
+    def test_a_reference_cited_nowhere_stays_and_is_reported(self):
+        answer = self.answered(1)
+        pages.set_aside(answer)
+        self.assertIn('references never cited: [2]', pages.problems(answer))
+
+
+class DetachedCaptureTests(unittest.TestCase):
+    def test_a_capture_is_merged_without_losing_what_others_saved_meanwhile(self):
+        from ingestion.sources import read_json, write_json
+
+        url = 'https://site.example/a'
+        body = b'<html><body><p>' + b'A passage worth quoting. ' * 80 + b'</p></body></html>'
+        with tempfile.TemporaryDirectory() as tmp:
+            added = Path(tmp)
+            write_json(added / 'captures.json', {'https://other.example/': {'artifacts': []}})
+
+            def get(target):
+                # Another process saves its own capture while this download runs.
+                shared = read_json(added / 'captures.json')
+                shared['https://third.example/'] = {'artifacts': [], 'operations': {}}
+                write_json(added / 'captures.json', shared)
+                return body, 'text/html', target
+
+            with patch.object(pages, 'ADDED', added), patch.object(pages, 'ARCHIVE_GET', get):
+                archive, before = pages.detached(url)
+                archive.capture(url)
+                pages.merge_captures(archive.state, before)
+                text = archive.evidence(url)[0]['text']
+            shared = read_json(added / 'captures.json')
+        self.assertIn('A passage worth quoting.', text)
+        self.assertEqual(
+            sorted(shared),
+            ['https://other.example/', 'https://site.example/a', 'https://third.example/'],
+        )
+        self.assertEqual(shared[url]['operations'][f'source:{url}']['status'], 'saved')
+        self.assertEqual(len(shared[url]['artifacts']), 1)
+
+
+class RedateTests(unittest.TestCase):
+    def test_a_new_date_drops_the_reference_only_the_old_date_cited(self):
+        page = definition()
+        page['id'] = 'PIG-01'
+        page['log'] = []
+        page['references'].append(dict(page['references'][0], id=3, url='https://old.example'))
+        page['results'] = [
+            {'milestone': 'completion', 'verdict': 'met', 'finding': 'Done.', 'ref': 1}
+        ]
+        page['completed'] = {'date': '1983', 'precision': 'year', 'event': 'Old.', 'ref': 3}
+        answer = {
+            'date': '2007-03-21',
+            'precision': 'day',
+            'event': 'New.',
+            'url': 'https://new.example',
+            'title': 'New',
+            'kind': 'journal',
+            'quote': None,
+        }
+        saved = []
+        with (
+            patch.object(pages, 'load', return_value=page),
+            patch.object(pages, 'save', side_effect=saved.append),
+            patch.object(pages, 'read', return_value=None),
+            patch.object(pages, 'cite_all', return_value={}),
+        ):
+            pages.date_completion('PIG-01', call=lambda text: dict(answer))
+        page = saved[0]
+        urls = [r['url'] for r in page['references']]
+        self.assertNotIn('https://old.example', urls)
+        self.assertEqual(urls[page['completed']['ref'] - 1], 'https://new.example')
+        self.assertEqual(pages.problems(page), [])
+        self.assertIn('Removed 1 references', page['log'][-1]['action'])

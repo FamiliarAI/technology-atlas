@@ -6,6 +6,8 @@ Updated November 11, 2026. This is the plan of record. Earlier versions are in g
 
 Map the breakthroughs that people should work towards, empowered by superintelligence, and the milestones along the way that tell us how close each one is.
 
+The atlas also maps breakthroughs already reached, with the milestones that led to them (decided by the owner on November 30, 2026; see the [outside-list coverage plan](2026-11-27-prize-coverage-plan.md)).
+
 - **Breakthrough:** a goal worth working towards.
 - **Milestone:** a result we should see on the way to it. Milestones are how we tell how close the goal is.
 - **Paper:** a research paper is added as a partial step toward one milestone, or toward the breakthrough as a whole.
