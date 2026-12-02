@@ -284,12 +284,12 @@
  "page": {
   "id": "THR-12",
   "title": "Inverse design of nonequilibrium chemical reaction networks",
-  "definition": "A method derives buildable, fuel-driven chemical reaction networks from a specified function, such as switching or oscillation, and a dissipation budget. Before construction, it predicts concentration dynamics and irreversible free-energy loss under stated kinetic assumptions and driving conditions.",
+  "definition": "An inverse-design method takes a specified concentration response and a dissipation budget and returns molecular reactions, kinetics and driving conditions for a chemically driven network in solution. The response can be a time course, such as an oscillation, or a steady-state concentration as an input varies. Before assembly, the method predicts the response and bounds the irreversible free-energy loss at a specified temperature over a stated interval and system boundary.",
   "goal": {
-   "need": "In a DNA oscillator reported on 15 December 2017, three autocatalytic modules were characterised using 21 independently measured rate constants; component rates spanned a factor of 20. Joint inverse design addresses both the target concentration dynamics and the permitted irreversible loss of free energy.",
+   "need": "Single-use molecular controllers process one input round per preparation. Recharging enables another round, but leaves the free-energy cost of the required response to be determined separately. Specifying a dissipation budget alongside the response lets circuit builders judge before assembly whether a design can operate within its free-energy allowance for the intended interval. Repeated operation still depends on replenishing usable free energy and managing reaction waste.",
    "need_refs": [
-    1,
-    2
+    7,
+    6
    ],
    "figures": null,
    "statements": [
@@ -313,18 +313,17 @@
   },
   "completion": {
    "title": "An inverse-designed chemical network meets its function target and predicted dissipation bound in solution.",
-   "criterion": "For one isothermal network maintained away from equilibrium, a procedure takes a quantitative function target and dissipation budget as inputs and returns molecular reactions, kinetics and driving conditions. Before assembly, it predicts function and bounds total entropy production by Σmax, in J K−1, within that budget, over a specified interval and system boundary. The constructed network meets the function target and Σ ≤ Σmax including measurement uncertainty, accounting for fuel and waste exchanges. Kinetics may be characterised before assembly; fitting to the assembled network's output does not establish this test.",
+   "criterion": "For one chemically driven isothermal network in solution, supply a quantitative function target and a finite total entropy-production budget B in J K⁻¹ as design inputs. Before assembly, specify the molecular reactions, kinetics, driving conditions, boundary and observation interval, and predict the response and an entropy-production bound Σmax ≤ B. For that interval and boundary, measurements must meet the function target and put the upper uncertainty limit of total entropy production at or below Σmax. Account for fuel and waste exchanges and changes in stored free energy. Independently characterised kinetics may be used.",
    "set_by": "Atlas fallback; no outside body was found to have published a joint experimental acceptance test.",
    "set_by_kind": "atlas",
    "threshold_quote": null,
    "threshold_ref": null,
-   "basis": "Searches of ERC/CORDIS and NSF-funded molecular-programming objectives, IUPAC terminology, prize and benchmark queries, and thermodynamic CRN inverse-design papers found no joint experimental acceptance test. This fallback combines the programmes' predictive-theory and laboratory-implementation objectives. It establishes one demonstrated capability within stated assumptions.",
+   "basis": "The Atlas test couples experimental verification of a specified chemical function to verification of its advance dissipation bound in the same network. The programme objectives address predictive theory and molecular implementation, and the numerical polymer benchmark tests steady-state response in a model.",
    "refs": [
     2,
     3,
     4,
-    5,
-    6
+    5
    ],
    "threshold_checked": null
   },
@@ -335,14 +334,13 @@
    {
     "id": "m1",
     "title": "A driven kinetic model satisfies local detailed balance and nonnegative entropy production.",
-    "criterion": "For elementary reactions in an ideal dilute solution, forward and reverse molar fluxes obey RT ln(J+/J−) = −ΔrG, where ΔrG is the molar Gibbs energy of reaction. Entropy production is nonnegative, and chemical work obeys the open-network energy and entropy balances. Rao and Esposito established this framework on 22 December 2016. Liang et al., published on 26 October 2026, additionally derived bounds on stationary concentrations and reaction affinities from network structure and thermodynamic driving.",
-    "set_by": "Field thermodynamic-consistency convention: local detailed balance and the second law, formulated for open reaction networks by Rao and Esposito, Sections III.2–III.5.",
+    "criterion": "In a driven, homogeneous ideal dilute solution at fixed temperature and pressure, each elementary reaction must satisfy RT ln(J+/J−) = −ΔrG, where J+ and J− are the forward and reverse molar flux densities and ΔrG is the molar Gibbs energy of reaction. The entropy-production rate density σ must be nonnegative and satisfy Tσ = ẇchem − dg/dt, where ẇchem is the chemical-work rate density due to reservoir exchanges and g is the solution's Gibbs free-energy density.",
+    "set_by": "Open-network thermodynamic consistency convention in Rao and Esposito, equations 48, 55 and 78.",
     "set_by_kind": "community_convention",
     "threshold_quote": "The entropy production rate is a non-negative measure of the break of detailed balance in each chemical reaction.",
     "threshold_ref": 4,
     "refs": [
-     4,
-     6
+     4
     ],
     "status": "active",
     "replaced_by": [],
@@ -350,11 +348,11 @@
    },
    {
     "id": "m2",
-    "title": "A molecular implementation reproduces the dynamics specified by an abstract reaction network.",
-    "criterion": "An experimental molecular implementation behaves in accordance with its domain-level reaction model. Srinivas et al. compared fluorescence measurements and mechanistic modelling with their intended rock–paper–scissors reaction network. Their DNA-only Displacillator, reported on 15 December 2017, produced three batch cycles with a period of approximately 20 hours. Reaction-rate oscillations were measured directly; signal concentrations were inferred through the model.",
-    "set_by": "Srinivas et al., Science, experimental-realisation criterion and Displacillator comparison. This published test concerns DNA implementation and specifies no universal numerical agreement tolerance.",
+    "title": "A DNA implementation reproduces the dynamics specified by an abstract reaction network.",
+    "criterion": "Realize an abstract reaction network by DNA strand displacement in solution. Measured concentration or reaction-rate time courses must reproduce the dynamical behavior specified by the domain-level model. For an oscillator with a specified order of peaks and minima, the measured time courses must reproduce that order.",
+    "set_by": "Srinivas et al., Science, experimental-realization criterion and comparison in Figure 4.",
     "set_by_kind": "protocol",
-    "threshold_quote": "The success of an experimental realization is determined by how well the system behaves in accordance with the domain-level model.",
+    "threshold_quote": "behaves in accordance with the domain-level model",
     "threshold_ref": 1,
     "refs": [
      1
@@ -365,11 +363,11 @@
    },
    {
     "id": "m3",
-    "title": "An inverse-designed reaction-network model fits a target response with R² ≥ 0.98 and passes dynamical tests.",
-    "criterion": "For a thermodynamically consistent polymer-reaction model, the dynamically verified input–output curve has R² ≥ 0.98. Along the ordered input grid, every point must converge with max|dcᵢ/dt| ≤ 10−4; the RMS difference from the fitted steady-state curve must be <10−2, in model units, subject to Appendix B.6's integration limits. Tuccio et al. reported successful examples among 4,500 training runs: 9 topologies × 10 target complexities × 50 targets. Posted on 15 September 2026, this preprint is not peer reviewed.",
+    "title": "A polymer reaction model fits a steady-state response with R² ≥ 0.98 and passes ODE verification.",
+    "criterion": "A thermodynamically consistent polymer-reaction model must attain R² ≥ 0.98 for its ODE-verified steady-state concentration response against the target. Sweep the ordered input grid, starting at the first fitted root and continuing from the preceding converged ODE state. At every point, maxᵢ|dcᵢ/dt| must be ≤ 10⁻⁴, and the root-mean-square difference between the ODE and fitted readouts must be < 10⁻². Use Kvaerno5 with absolute and relative tolerances of 10⁻⁶, a maximum integration time of 5 × 10⁶ model time units and a 180 s wall-clock limit per point.",
     "set_by": "Tuccio, Rocks and Goldford, arXiv:2609.17339v1, Figure 2 and Appendices B.6 and E.3. The published scope is steady-state input–output fitting in polymer-reaction models.",
     "set_by_kind": "protocol",
-    "threshold_quote": "A run counts as a success when it reaches $R^{2}\\geq 0.98$ and survives a quasistatic verification of the dynamics",
+    "threshold_quote": "$R^{2}\\geq 0.98$ and survives a quasistatic verification of the dynamics",
     "threshold_ref": 5,
     "refs": [
      5
@@ -381,7 +379,7 @@
    {
     "id": "m4",
     "title": "A network generated from function and dissipation inputs delivers its predicted function in solution.",
-    "criterion": "A network generated from a quantitative function target and a finite dissipation budget is assembled in solution. Its measured concentration dynamics satisfy the advance function target, using kinetics and driving conditions determined before assembly. Agreement holds over the operating conditions and observation interval specified by the design. This stage validates the functional prediction; experimental validation of the entropy-production bound remains the completion test.",
+    "criterion": "Publish a solution experiment for one network generated from a quantitative function target and a finite dissipation budget. Specify the predicted concentration response, kinetics, driving conditions and observation interval before assembly. The measured response must meet the function target over that interval at the specified operating conditions.",
     "set_by": "Atlas fallback; no outside experimental-stage criterion joining thermodynamic inverse design to laboratory function was found in the programme objectives or cited design studies.",
     "set_by_kind": "atlas",
     "threshold_quote": null,
@@ -400,7 +398,7 @@
   "measures": [],
   "not_found": [
    "No experimental report was identified in which a function target and dissipation budget jointly generated a molecular network and both predictions were validated.",
-   "The IUPAC Gold Book page and PDF for oscillating reaction could not be opened because they returned HTTP 403."
+   "Searches of ERC and NSF programme objectives, IUPAC terminology, prizes and published benchmarks found no field-wide experimental acceptance test for jointly designed function and dissipation."
   ],
   "references": [
    {
@@ -514,11 +512,53 @@
     "issue": "8081",
     "pages": "639-647",
     "citation_source": "crossref"
+   },
+   {
+    "id": 9,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/2608.24200v1",
+    "doi": null,
+    "title": "A minimal thermodynamically consistent chemical oscillator",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 10,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/2310.08336",
+    "doi": null,
+    "title": "Thermodynamics of growth in open chemical reaction networks",
+    "authors": "",
+    "container": null,
+    "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12917258/",
+    "doi": "10.1038/s41467-026-68488-z",
+    "title": "Continuously tunable multistability in DNA replication networks",
+    "authors": "Zhong R, Fu Y, Jiang S, Wang S, Yue L, Tan W",
+    "container": "Nat Commun",
+    "year": "2026",
+    "volume": "17",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
    }
   ],
   "milestone_order": [
-   "m1",
    "m2",
+   "m1",
    "m3",
    "m4"
   ],
@@ -527,272 +567,363 @@
     "milestone": "m2",
     "case": null,
     "verdict": "met",
-    "finding": "DNA Displacillator: reaction-rate peak and minimum order matched the intended oscillator under 3 initial conditions.",
-    "detail": "The batch oscillator completed 3 cycles with an approximately 20-hour period. Reaction rates were measured by fluorescence; signal concentrations were inferred using a mechanistic model. Fuel depletion eventually reduced the rate.",
+    "finding": "The DNA rock-paper-scissors oscillator reproduced the expected order of reaction-rate peaks and minima under all 3 tested initial conditions.",
+    "detail": "Oscillations diminished as the DNA fuels were depleted. The authors inferred free signal-strand concentrations from the mechanistic model.",
     "quote": "The order in which the reaction rates\nreached peaks and minima was consistent with\nthe ideal rock-paper-scissors dynamics, for each of\nthe three initial concentrations of signal species.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": null,
+    "verdict": "partial",
+    "finding": "Driven polymerization model with a general derivation for all reversible steps. Equation 15 gives the directional rate ratio.",
+    "detail": "The model represents chemical driving as a bias in the activation barriers. It specifies monomer inflow and species dilution, while leaving the chemical work of the coupled fuel reactions unquantified.",
+    "quote": "The transition-state energy cancels from this expression. The directional\nbias is therefore controlled by the standard chemical potentials and the\nthermodynamic drive.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m3",
     "case": null,
-    "verdict": "partial",
-    "finding": "In a 128-target polymer-network study, the fully trainable control achieved a 73% success rate.",
-    "detail": "Success required R² ≥ 0.98 and quasistatic ODE verification. The supplied text does not establish that R² was calculated on the dynamically verified curve or specify the convergence and RMS thresholds in Appendix B.6.",
-    "quote": "The control where all three parameter classes are trainable performs best at\n73\n%\n73%\n.",
-    "checked": false,
+    "verdict": "met",
+    "finding": "Polymerization models passed the R² ≥ 0.98 threshold with quasistatic ODE verification in a study of 4,500 training runs.",
+    "detail": "Equation 58 writes R² using the fitted-root readout. The verdict follows Appendix E.3’s explicit statement that the ODE-verified response must reach the threshold.",
+    "quote": "The ODE verified response reaches\nR\n2\n≥\n0.98\nR^{2}\\geq 0.98\n.",
+    "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
     "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "met",
-    "finding": "Open-network thermodynamic framework; no experimental sample; entropy production ≥ 0.",
-    "detail": "For elementary reactions in ideal dilute solutions, the framework relates flux ratios to reaction Gibbs energies and establishes energy and entropy balances for networks driven by time-dependent chemostats.",
-    "quote": "We further show that the entropy production of complex balanced networks (i.e. networks which relax to special kinds of nonequilibrium steady states) splits into two non-negative contributions:",
+    "finding": "For chemostat-driven mass-action networks, the model satisfies local detailed balance and σ ≥ 0. Sample size is inapplicable to the general derivation.",
+    "detail": "The derivation covers transient dynamics with time-dependent reservoir concentrations.",
+    "quote": "T\\dot{S}_{\\mathrm{i}}=\\dot{W}_{\\mathrm{c}}-\\mathrm{d}_{t}{G}\\geq 0\\,.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
     "ref": 4,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
-    "milestone": "m4",
+    "milestone": "m2",
     "case": null,
-    "verdict": "partial",
-    "finding": "One compiler-designed DNA oscillator worked on its first experimental attempt.",
-    "detail": "The compiler takes a formal reaction network as input, but no dissipation budget is reported. The mechanistic model of the original oscillator included parameters fitted to its experimental data.",
-    "quote": "The\ncompiler was tested by successfully designing\na new oscillator that worked on the first try.",
+    "verdict": "met",
+    "finding": "A two-input DNA winner-take-all circuit reproduced modeled output dynamics across six input combinations.",
+    "detail": "The measured outputs showed a small bias toward Y₂ for near-balanced inputs, consistent with the difference in kinetics between the two restoration gates.",
+    "quote": "The fluorescence kinetics experiments confirmed the correct circuit computation for six input combinations, with similar behaviour observed after reset",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 7,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": null,
+    "verdict": "met",
+    "finding": "The DNA strand-displacement classifier produced the model-specified winning output in all 72 representative tests after training.",
+    "detail": "Figures 6d and Extended Data Fig. 10 compare simulated and measured output trajectories. Agreement is assessed by the winner-take-all behavior.",
+    "quote": "we demonstrated successful classification in 72 representative tests after 3 distinct training processes",
+    "checked": true,
+    "confirmed": true,
+    "peer_reviewed": true,
+    "ref": 8,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m1",
     "case": null,
     "verdict": "partial",
-    "finding": "Nine simulated network topologies use energetically parameterized reversible kinetics.",
-    "detail": "The model includes reaction-specific thermodynamic drives, but the text does not establish nonnegative entropy production or the open-network energy and entropy balances.",
-    "quote": "Fitting in this representation keeps every learned network thermodynamically consistent while making explicit which physical degrees of freedom the computation actually uses.",
+    "finding": "One driven reversible oscillator model has an entropy-production rate density bounded below by 0.",
+    "detail": "The thermodynamic relations hold for the full reversible model. The supplied text establishes fixed temperature and volume, leaving the criterion's fixed-pressure condition unverified.",
+    "quote": "From the second law,\nΣ\n˙\n≥\n0\n\\dot{\\Sigma}\\geq 0",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 9,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
-    "milestone": "m4",
+    "milestone": "m1",
     "case": null,
     "verdict": "partial",
-    "finding": "Inverse-designed networks were tested in 4,500 training runs against steady-state function targets.",
-    "detail": "Successful fits passed numerical dynamical verification, but the study reports no assembly or measurements in solution and does not use a dissipation budget as a design input.",
-    "quote": "Here we inverse-design thermodynamically consistent chemical reaction networks whose steady-state response to an environmental input computes a target nonlinear function.",
+    "finding": "Chemostatted ideal dilute mass-action networks have an entropy-production rate density bounded below by 0 in a general derivation with no finite sample.",
+    "detail": "The equations establish both thermodynamic identities within the stated model. The fixed-pressure condition remains implicit.",
+    "quote": "T\\dot{\\Sigma}=\\dot{w}_{\\text{c}}-d_{t}{G}\\geq 0",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 5,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 10,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m2",
     "case": null,
-    "verdict": "met",
-    "finding": "A DNA neural network in one test tube processed 10 sequential input patterns, with fluorescence kinetics closely matching simulations.",
-    "detail": "The simulations assumed an ideal reset. Each experimental reset involved input inactivation, heating and cooling before a new pattern was introduced.",
-    "quote": "The fluorescence kinetics data closely matched the simulations (Fig.\n4e\n), indicating that the neural network reliably processed distinct inputs over time.",
+    "verdict": "partial",
+    "finding": "CTMN-1 duplex concentration time courses across five starting compositions gave a mean steady-state drift rate of 0.04% per hour.",
+    "detail": "The kinetic model was fitted to the molecular circuit's data. Tests at additional starting compositions checked its predictions for the same circuit.",
+    "quote": "corresponding to the mean drift rate of 0.04% h\n−1\n.",
     "checked": true,
     "confirmed": true,
     "peer_reviewed": true,
-    "ref": 7,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
-    "case": null,
-    "verdict": "met",
-    "finding": "A DNA neural network successfully classified 72 representative tests after molecular training.",
-    "detail": "Tests followed three distinct training processes. The paper also compares fluorescence kinetics with simulations of the reaction network.",
-    "quote": "Despite these challenges, we demonstrated successful classification in 72 representative tests after 3 distinct training processes (Fig.\n6d\nand Extended Data Fig.\n10\n), proving that engineered molecular systems can learn complex information-processing tasks.",
-    "checked": true,
-    "confirmed": true,
-    "peer_reviewed": true,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 11,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    }
   ],
   "judged": [
    {
     "url": "https://ar5iv.labs.arxiv.org/html/1602.07257v3",
-    "milestone": "m1",
-    "hash": "3b6a9e039b77",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "milestone": "m2",
+    "hash": "3e7063521b8f",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/1602.07257v3",
-    "milestone": "m2",
-    "hash": "968f8b7495cf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "milestone": "m1",
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/1602.07257v3",
     "milestone": "m3",
-    "hash": "1803f96f63f4",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "3d5175b81343",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/1602.07257v3",
     "milestone": "m4",
-    "hash": "687271aa903e",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5912d73be606",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://ar5iv.labs.arxiv.org/html/1602.07257v3",
     "milestone": "completion",
-    "hash": "dc1474da3089",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "f8f2e42c40ca",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.dna.caltech.edu/Papers/dynamical2017science.pdf",
     "milestone": "m2",
-    "hash": "968f8b7495cf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/2609.17339v1",
-    "milestone": "m3",
-    "hash": "1803f96f63f4",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/1602.07257v3",
-    "milestone": "m1",
-    "hash": "3b6a9e039b77",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/1602.07257v3",
-    "milestone": "m2",
-    "hash": "968f8b7495cf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/1602.07257v3",
-    "milestone": "m3",
-    "hash": "1803f96f63f4",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/1602.07257v3",
-    "milestone": "m4",
-    "hash": "687271aa903e",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/1602.07257v3",
-    "milestone": "completion",
-    "hash": "dc1474da3089",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "3e7063521b8f",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.dna.caltech.edu/Papers/dynamical2017science.pdf",
     "milestone": "m1",
-    "hash": "3b6a9e039b77",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.dna.caltech.edu/Papers/dynamical2017science.pdf",
     "milestone": "m3",
-    "hash": "1803f96f63f4",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "3d5175b81343",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.dna.caltech.edu/Papers/dynamical2017science.pdf",
     "milestone": "m4",
-    "hash": "687271aa903e",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5912d73be606",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://www.dna.caltech.edu/Papers/dynamical2017science.pdf",
     "milestone": "completion",
-    "hash": "dc1474da3089",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/2609.17339v1",
-    "milestone": "m1",
-    "hash": "3b6a9e039b77",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "f8f2e42c40ca",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2609.17339v1",
     "milestone": "m2",
-    "hash": "968f8b7495cf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "3e7063521b8f",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.17339v1",
+    "milestone": "m1",
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2609.17339v1",
+    "milestone": "m3",
+    "hash": "3d5175b81343",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2609.17339v1",
     "milestone": "m4",
-    "hash": "687271aa903e",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "5912d73be606",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2609.17339v1",
     "milestone": "completion",
-    "hash": "dc1474da3089",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "f8f2e42c40ca",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/1602.07257v3",
+    "milestone": "m2",
+    "hash": "3e7063521b8f",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/1602.07257v3",
+    "milestone": "m1",
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/1602.07257v3",
+    "milestone": "m3",
+    "hash": "3d5175b81343",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/1602.07257v3",
+    "milestone": "m4",
+    "hash": "5912d73be606",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/1602.07257v3",
+    "milestone": "completion",
+    "hash": "f8f2e42c40ca",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507696/",
     "milestone": "m2",
-    "hash": "968f8b7495cf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "3e7063521b8f",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507696/",
+    "milestone": "m1",
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507696/",
+    "milestone": "m3",
+    "hash": "3d5175b81343",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507696/",
+    "milestone": "m4",
+    "hash": "5912d73be606",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507696/",
+    "milestone": "completion",
+    "hash": "f8f2e42c40ca",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443606/",
     "milestone": "m2",
-    "hash": "968f8b7495cf",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "3e7063521b8f",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443606/",
+    "milestone": "m1",
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443606/",
+    "milestone": "m3",
+    "hash": "3d5175b81343",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443606/",
+    "milestone": "m4",
+    "hash": "5912d73be606",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12443606/",
+    "milestone": "completion",
+    "hash": "f8f2e42c40ca",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2608.24200v1",
+    "milestone": "m1",
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2310.08336",
+    "milestone": "m1",
+    "hash": "4d8e244db209",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12917258/",
+    "milestone": "m2",
+    "hash": "3e7063521b8f",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-15",
   "log": [
    {
@@ -859,8 +990,108 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 6 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "definition = \"An inverse-design method takes a specified concentration response and a dissipation budget and returns molecular reactions, kinetics and driving conditions for a chemically driven network in solution. The response can be a time course, such as an oscillation, or a steady-state concentration as an input varies. Before assembly, the method predicts the response and bounds the irreversible free-energy loss at a specified temperature over a stated interval and system boundary.\". Reason: The definition now includes steady-state responses and specifies the interval and boundary over which dissipation is bounded."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "goal.need = \"Single-use molecular controllers process one input round per preparation. Recharging enables another round, but leaves the free-energy cost of the required response to be determined separately. Specifying a dissipation budget alongside the response lets circuit builders judge before assembly whether a design can operate within its free-energy allowance for the intended interval. Repeated operation still depends on replenishing usable free energy and managing reaction waste.\". Reason: The need now quantifies a limit on using molecular controllers and explains what specifying a dissipation budget adds."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit completion: criterion = \"For one chemically driven isothermal network in solution, supply a quantitative function target and a finite total entropy-production budget B in J K\\u207b\\u00b9 as design inputs. Before assembly, specify the molecular reactions, kinetics, driving conditions, boundary and observation interval, and predict the response and an entropy-production bound \\u03a3max \\u2264 B. For that interval and boundary, measurements must meet the function target and put the upper uncertainty limit of total entropy production at or below \\u03a3max. Account for fuel and waste exchanges and changes in stored free energy. Independently characterised kinetics may be used.\"; basis = \"The Atlas test couples experimental verification of a specified chemical function to verification of its advance dissipation bound in the same network. The programme objectives address predictive theory and molecular implementation, and the numerical polymer benchmark tests steady-state response in a model.\"; refs = [2, 3, 4, 5]. Reason: The criterion now states how the experimental uncertainty limit, advance dissipation bound and input budget must relate over one interval and boundary."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m1: criterion = \"In a driven, homogeneous ideal dilute solution at fixed temperature and pressure, each elementary reaction must satisfy RT ln(J+/J\\u2212) = \\u2212\\u0394rG, where J+ and J\\u2212 are the forward and reverse molar flux densities and \\u0394rG is the molar Gibbs energy of reaction. The entropy-production rate density \\u03c3 must be nonnegative and satisfy T\\u03c3 = w\\u0307chem \\u2212 dg/dt, where w\\u0307chem is the chemical-work rate density due to reservoir exchanges and g is the solution's Gibbs free-energy density.\"; set_by = \"Open-network thermodynamic consistency convention in Rao and Esposito, equations 48, 55 and 78.\"; refs = [4]. Reason: The criterion gives the chemical-work balance explicitly and leaves published findings with their attached results."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m2: title = \"A DNA implementation reproduces the dynamics specified by an abstract reaction network.\"; criterion = \"Realize an abstract reaction network by DNA strand displacement in solution. Measured concentration or reaction-rate time courses must reproduce the dynamical behavior specified by the domain-level model. For an oscillator with a specified order of peaks and minima, the measured time courses must reproduce that order.\"; set_by = \"Srinivas et al., Science, experimental-realization criterion and comparison in Figure 4.\"; threshold_quote = \"behaves in accordance with the domain-level model\"; threshold_ref = 1. Reason: The criterion specifies the experimental agreement required by the DNA realization test without treating the reported period and cycle count as thresholds."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m3: title = \"A polymer reaction model fits a steady-state response with R\\u00b2 \\u2265 0.98 and passes ODE verification.\"; criterion = \"A thermodynamically consistent polymer-reaction model must attain R\\u00b2 \\u2265 0.98 for its ODE-verified steady-state concentration response against the target. Sweep the ordered input grid, starting at the first fitted root and continuing from the preceding converged ODE state. At every point, max\\u1d62|dc\\u1d62/dt| must be \\u2264 10\\u207b\\u2074, and the root-mean-square difference between the ODE and fitted readouts must be < 10\\u207b\\u00b2. Use Kvaerno5 with absolute and relative tolerances of 10\\u207b\\u2076, a maximum integration time of 5 \\u00d7 10\\u2076 model time units and a 180 s wall-clock limit per point.\"; threshold_quote = \"$R^{2}\\\\geq 0.98$ and survives a quasistatic verification of the dynamics\"; threshold_ref = 5. Reason: The criterion states the numerical verification limits and removes the reported training-run count."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m4: criterion = \"Publish a solution experiment for one network generated from a quantitative function target and a finite dissipation budget. Specify the predicted concentration response, kinetics, driving conditions and observation interval before assembly. The measured response must meet the function target over that interval at the specified operating conditions.\". Reason: The criterion identifies the published demonstration that establishes functional performance for a network designed with both inputs."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "reorder to ['m2', 'm1', 'm3', 'm4']. Reason: The display order starts with the laboratory demonstration and ends with experimental verification of function in the jointly designed network."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove not found 1. Reason: The IUPAC Gold Book definition is accessible in the official plain-text edition."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add not found: \"Searches of ERC and NSF programme objectives, IUPAC terminology, prizes and published benchmarks found no field-wide experimental acceptance test for jointly designed function and dissipation.\". Reason: The search for an outside authority and a joint acceptance test is distinct from the search for a demonstration."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Applied 10 of 10 proposed operations from THR-12-revise-20261202T135005389268Z; now version 2."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: completion, m1, m2, m3, m4."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 1 found, 1 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "definition is 477 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 6 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 3 candidates returned, 0 dropped as sources already used, 3 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 3 of 3 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: none. Replaced 9 earlier rows. Added 10 results: 7 from sources already used, 3 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 2 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 10 found, 0 not found, 0 with no readable copy."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-12-02"
  }
 }
