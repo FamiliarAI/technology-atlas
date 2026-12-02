@@ -1720,8 +1720,9 @@ def apply(name, keys=None, field=None, out=OUT, core=None, lists=None):
 
     A new entry becomes a record in its field, with the entries placed as the same folded
     into its note. Every entry gets a ledger row: `added` for a new one, `covered` for one an
-    existing or new record covers. An entry whose page is already in the ledger is left
-    alone. Nothing is committed here."""
+    existing or new record covers, `not_added` for one left out, recorded on the field the
+    review names as its `home` (the nearest Atlas field). An entry whose page is already in
+    the ledger is left alone. Nothing is committed here."""
     core = Path(core or records.CORE)
     rows = read(name, out)
     if rows is None:
@@ -1738,7 +1739,7 @@ def apply(name, keys=None, field=None, out=OUT, core=None, lists=None):
     by_key = {row['key']: row for row in rows}
     for row in batch:
         answer = placed[row['key']]
-        if answer['outcome'] == 'not_added':
+        if answer['outcome'] == 'not_added' and answer.get('home') not in data['fields']:
             raise ValueError(f'{row["key"]}: no home field is decided yet for entries not added')
         if answer['outcome'] == 'new' and answer['field'] == 'none':
             raise ValueError(f'{row["key"]}: needs the new field "{answer["new_field"]}" first')
@@ -1750,20 +1751,20 @@ def apply(name, keys=None, field=None, out=OUT, core=None, lists=None):
     stamp = date.today().isoformat()
     added, lines, record_of = {}, [], {}
 
-    def record(row, status, identifier, reason):
+    def record(row, status, identifier, reason, home=None):
         line = {
             'original_title': ledger_title(name, row, lists),
             'status': status,
-            'concept_ids': [identifier],
+            'concept_ids': [identifier] if identifier else [],
             'reason': reason,
             'url': row['url'],
         }
-        added.setdefault(identifier.rsplit('-', 1)[0], []).append(line)
+        added.setdefault(home or identifier.rsplit('-', 1)[0], []).append(line)
 
     for row in batch:
         answer = placed[row['key']]
         if row['url'] in done:
-            record_of[row['key']] = done[row['url']][1]['concept_ids'][0]
+            record_of[row['key']] = (done[row['url']][1]['concept_ids'] or [None])[0]
             lines.append(f'{row["key"]}: already in the ledger ({record_of[row["key"]]})')
             continue
         if answer['outcome'] == 'covered':
@@ -1788,6 +1789,10 @@ def apply(name, keys=None, field=None, out=OUT, core=None, lists=None):
             )
             record(row, 'added', identifier, answer['reason'])
             lines.append(f'{row["key"]}: new record {identifier}, {answer["title"]}')
+        elif answer['outcome'] == 'not_added':
+            record(row, 'not_added', None, answer['reason'], answer['home'])
+            lines.append(f'{row["key"]}: not added, recorded on {answer["home"]}')
+            continue
         else:
             continue
         record_of[row['key']] = identifier
@@ -1946,9 +1951,10 @@ def statement_proposal(name, row, page, reason, lists=None):
 def state_goals(name, keys=None, field=None, out=OUT, pages=None, core=None):
     """For each chosen entry that a page covers or that became a record of its own, add the
     entry's passage to that page's goal statements, through the same checks as any revision
-    (the passage is checked against a saved copy). A page holds at most five statements; a
-    full one is reported and left alone, as is a new record whose page is not yet written.
-    Nothing is committed here."""
+    (the passage is checked against a saved copy). A page holds at most pages.STATEMENTS
+    statements; a full one is reported and left alone, as is a new record whose page is not
+    yet written, and an entry that `confirm` found no longer fits the page, unless the owner
+    kept it there (`review.kept`). Nothing is committed here."""
     if pages is None:
         from . import page as pages
     spec = LISTS[name]
@@ -1982,12 +1988,18 @@ def state_goals(name, keys=None, field=None, out=OUT, pages=None, core=None):
             if not again['holds']:
                 lines.append(f'{identifier}: the page no longer covers {row["key"]}; none added')
                 continue
+        again = confirmations(name, out).get(row['key'])
+        kept = (answer.get('review') or {}).get('kept')
+        if again and again['recorded_on'] == identifier and not again['holds'] and not kept:
+            lines.append(f'{identifier}: the page no longer covers {row["key"]}; none added')
+            continue
         page = pages.load(identifier)
         if any(statement.get('quote') == row['text'] for statement in page['goal']['statements']):
             lines.append(f'{identifier}: already states the passage of {row["key"]}')
             continue
-        if len(page['goal']['statements']) >= 5:
-            lines.append(f'{identifier}: has five goal statements; none added for {row["key"]}')
+        if len(page['goal']['statements']) >= pages.STATEMENTS:
+            full = f'has {pages.STATEMENTS} goal statements'
+            lines.append(f'{identifier}: {full}; none added for {row["key"]}')
             continue
         if not row['text']:
             lines.append(f'{identifier}: {row["key"]} has no passage to quote')

@@ -427,6 +427,7 @@ class ApplyTests(unittest.TestCase):
 
     def test_state_goals_proposes_one_statement_per_covering_page(self):
         class Pages:
+            STATEMENTS = 8
             applied = []
             page = {'id': 'AER-02', 'version': 3, 'references': [{'id': 1, 'url': 'https://x.org'}]}
             page['goal'] = {'statements': [{}, {}]}
@@ -450,12 +451,26 @@ class ApplyTests(unittest.TestCase):
         statement = proposal['operations'][0]['statement']
         self.assertEqual((statement['quote'], statement['ref']), ('Probes described.', 2))
         self.assertIn('“Probes”', statement['context'])
-        pages.page['goal']['statements'] = [{}] * 5
+        pages.page['goal']['statements'] = [{}] * 8
         lines = prizes.state_goals('gap-map', **how)
-        self.assertIn('has five goal statements', lines[0])
+        self.assertIn('has 8 goal statements', lines[0])
         pages.page['goal']['statements'] = [{'quote': 'Probes described.'}, {}]
         lines = prizes.state_goals('gap-map', **how)
         self.assertIn('already states the passage', lines[0])
+        # Once confirm finds the page no longer covers the entry, nothing is added, unless the
+        # owner kept it there.
+        pages.page['goal']['statements'] = [{}, {}]
+        confirmed = {'key': 'a', 'recorded_on': 'AER-02', 'holds': False}
+        folder = Path(self.out.name) / 'placements'
+        (folder / 'gap-map.confirm.jsonl').write_text(json.dumps(confirmed) + '\n')
+        lines = prizes.state_goals('gap-map', **how)
+        self.assertIn('AER-02: the page no longer covers a; none added', lines)
+        placed = prizes.placements('gap-map', self.out.name)
+        placed['a']['review'] = {'kept': True}
+        text = ''.join(json.dumps(line) + '\n' for line in placed.values())
+        (folder / 'gap-map.jsonl').write_text(text)
+        lines = prizes.state_goals('gap-map', **how)
+        self.assertEqual(lines[0], 'AER-02: applied')
 
     def test_confirm_asks_again_with_the_recorded_page_shown_in_full(self):
         how = {'out': self.out.name, 'core': self.core}
@@ -477,6 +492,40 @@ class ApplyTests(unittest.TestCase):
         self.assertNotIn('Key: b', asked[0])
         saved = prizes.confirmations('gap-map', self.out.name)
         self.assertEqual(saved['a']['recorded_on'], 'AER-02')
+
+    def test_an_entry_not_added_is_recorded_on_its_home_field(self):
+        how = {'out': self.out.name, 'core': self.core}
+        left = answer('not_added', reason='A dataset, with no end state.')
+        prizes.place('gap-map', keys=['a'], call=lambda text: left, workers=1, **how)
+        with self.assertRaises(ValueError):
+            prizes.apply('gap-map', keys=['a'], **how)
+        placed = prizes.placements('gap-map', self.out.name)
+        placed['a']['home'] = 'AER'
+        text = ''.join(json.dumps(line) + '\n' for line in placed.values())
+        (Path(self.out.name) / 'placements' / 'gap-map.jsonl').write_text(text)
+        self.assertEqual(
+            prizes.apply('gap-map', keys=['a'], **how), ['a: not added, recorded on AER']
+        )
+        ledger = prizes.records.load(self.core)['fields']['AER']['original_dispositions']
+        self.assertEqual([(r['status'], r['concept_ids']) for r in ledger], [('not_added', [])])
+        again = prizes.apply('gap-map', keys=['a'], **how)
+        self.assertEqual(again, ['a: already in the ledger (None)'])
+
+    def test_a_new_field_starts_empty_and_takes_new_records(self):
+        prizes.records.new_field('ECL', 'Ecology', 'Ecosystems.', 'Gap Map entries.', self.core)
+        data = prizes.records.load(self.core)
+        self.assertEqual(data['fields']['ECL']['boundaries'], 'Ecosystems.')
+        self.assertNotEqual(data['fields']['ECL']['color'], data['fields']['AER']['color'])
+        # The copied AER-02 cites sources this small core lacks; nothing else is wrong.
+        self.assertEqual([p for p in prizes.records.check(data) if 'AER-02' not in p], [])
+        identifier = prizes.records.new_breakthrough(
+            'ECL', 'Tipping-point forecasts', core=self.core
+        )
+        self.assertEqual(identifier, 'ECL-01')
+        with self.assertRaises(FileExistsError):
+            prizes.records.new_field('ECL', 'Other', 's', 'r', self.core)
+        with self.assertRaises(ValueError):
+            prizes.records.new_field('ECX', 'ecology', 's', 'r', self.core)
 
     def test_apply_refuses_what_is_not_decided(self):
         how = {'out': self.out.name, 'core': self.core}

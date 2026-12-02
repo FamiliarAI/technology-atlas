@@ -338,6 +338,42 @@ SECTION_KEYS = (
 )
 
 
+def new_field(prefix, name, scope, reason, core=CORE):
+    """Start an empty field, to hold breakthroughs placed from an outside list.
+
+    The 66 imported fields come from the research pipeline (runbook). A field started here
+    has no researched breakthroughs of its own (owner, 2 December 2026: Climate and
+    Atmospheric Science and Ecology start with the Gap Map's entries); the pipeline can
+    research it later. `imported_from` records who started it and why.
+    """
+    core = Path(core)
+    if not (len(prefix) == 3 and prefix.isascii() and prefix.isalpha() and prefix.isupper()):
+        raise ValueError(f'Field ID is not three capital letters: {prefix}')
+    if (core / prefix).exists():
+        raise FileExistsError('Field already exists: ' + prefix)
+    name = ' '.join(name.split())
+    if any(field['name'].lower() == name.lower() for field in load(core)['fields'].values()):
+        raise ValueError(f'A field is already named {name}')
+    now = datetime.now(timezone.utc)
+    field = {
+        'id': prefix,
+        'name': name,
+        'color': next_color(prefix, core),
+        'as_of': now.date().isoformat(),
+        'boundaries': ' '.join(scope.split()),
+        'created_at': now.isoformat(),
+        'imported_from': {
+            'started_by_hand': ' '.join(reason.split()),
+            'imported_at': now.isoformat(),
+        },
+        'original_dispositions': [],
+        'reconciliation_change_log': [],
+    }
+    (core / prefix).mkdir(parents=True)
+    _json(core / prefix / 'field.json', field)
+    return prefix
+
+
 def new_breakthrough(prefix, title, note='', sources=(), reason='', core=CORE):
     """Add one breakthrough to an existing field, with the next free ID, and return it.
 
@@ -348,7 +384,7 @@ def new_breakthrough(prefix, title, note='', sources=(), reason='', core=CORE):
     """
     data = load(core)
     if prefix not in data['fields']:
-        raise ValueError(f'No field {prefix}; a new field goes through ingestion (runbook)')
+        raise ValueError(f'No field {prefix}; see new_field, or the runbook for a researched one')
     title = ' '.join(title.split())
     if not title:
         raise ValueError('A title is needed')

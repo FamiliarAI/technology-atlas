@@ -79,6 +79,9 @@ CANDIDATES = 24
 # limit cut it off (HLT-01, HLT-09, 16 November 2026).
 JUDGE_TEXT = 150000
 JUDGES = 4
+# Goal statements a page may hold. The writer is still asked for 2 to 5; the room above that is
+# for passages added from outside lists such as the Gap Map (owner, 2 December 2026).
+STATEMENTS = 8
 DEFINITION = [
     'title',
     'definition',
@@ -1197,8 +1200,8 @@ def problems(page):
         found.append('milestone ids must be m1, m2, ... in order')
     if not 3 <= len(ids) <= 6:
         found.append(f'{len(ids)} milestones; 3 to 6 are required')
-    if not 2 <= len(page['goal']['statements']) <= 5:
-        found.append('goal.statements needs 2 to 5 items')
+    if not 2 <= len(page['goal']['statements']) <= STATEMENTS:
+        found.append(f'goal.statements needs 2 to {STATEMENTS} items')
     if page['cases'] and not page['case_label']:
         found.append('cases given without case_label')
     return found
@@ -1254,8 +1257,8 @@ def validate(page):
         found.append('no active milestones')
     if page['milestone_structure'] not in ('sequence', 'parallel'):
         found.append('milestone_structure must be sequence or parallel')
-    if not 2 <= len(page['goal']['statements']) <= 5:
-        found.append('goal.statements needs 2 to 5 items')
+    if not 2 <= len(page['goal']['statements']) <= STATEMENTS:
+        found.append(f'goal.statements needs 2 to {STATEMENTS} items')
     if page['cases'] and not page['case_label']:
         found.append('cases given without case_label')
     if len(set(page['cases'])) != len(page['cases']):
@@ -2896,8 +2899,8 @@ def operate(page, op, numbers, removing=0):
         statement = dict(op['statement'] or {})
         if not statement:
             raise Invalid('no statement given')
-        if len(page['goal']['statements']) - removing >= 5:
-            raise Invalid('the entry already has 5 statements')
+        if len(page['goal']['statements']) - removing >= STATEMENTS:
+            raise Invalid(f'the entry already has {STATEMENTS} statements')
         statement['ref'] = renumber(statement['ref'], numbers)
         check_refs(page, [statement['ref']])
         page['goal']['statements'].append(statement)

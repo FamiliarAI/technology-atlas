@@ -75,7 +75,7 @@ Awards for a body of work (Abel, Turing, Wolf) yield one entry per result the ci
 
 For a programme or a published target, test 1 has a second use. When the matching page's completion test is Atlas-set (584 of 807 are) and the body's published target states the same goal, the placement proposes that target as the outside test, applied through `atlas.page revise`. This replaces an Atlas-set threshold with one an outside body set, which the page principles prefer. It is the main purpose of the published-target waves: most of their entries should change an existing page and add no new one.
 
-For a goal-list entry, test 1 passes when an existing page's completion test would be met by building what the entry describes; the Gap Map's passage is then added to that page's goal statements (a page holds at most five). Test 2 does not apply, because the entry states no result. Under test 3 the new breakthrough is created with the entry's text as its note and its resource links as sources, and `atlas.page define` researches the completion test and milestones. Test 4 applies when the entry is not a capability that a test can be written for.
+For a goal-list entry, test 1 passes when an existing page's completion test would be met by building what the entry describes; the Gap Map's passage is then added to that page's goal statements (a page holds at most eight since December 2, 2026; five before). Test 2 does not apply, because the entry states no result. Under test 3 the new breakthrough is created with the entry's text as its note and its resource links as sources, and `atlas.page define` researches the completion test and milestones. Test 4 applies when the entry is not a capability that a test can be written for.
 
 When two bodies set different thresholds for one goal, the page keeps one as its completion test and states the other as a milestone; the revision says which and why.
 
@@ -210,3 +210,15 @@ Decisions 1 to 13 are decided; decision 14 is open. On November 30, 2026 the own
 12. **The Gap Map as a source of goals.** Decided by the owner on November 30, 2026: its entries are placed as goals, and their targets come from the atlas's own research, not from the Gap Map.
 13. **Gap Map entry: capability or gap.** A gap names a problem ("Bioengineering is still done manually"); its capabilities name what could be built to close it ("AI-assisted programming of lab robots"). Decided by the owner on November 30, 2026: the capability is the entry (369), because a breakthrough is a capability and a test can be written for one. The gap's text is quoted as the reason it is a goal. Capabilities under one gap that an existing page or one another cover are placed on the same page.
 14. **New fields.** Open. Some Gap Map entries have no home field (step 1 results). Recommended: the placement table lists such entries under "no home field", and the owner decides each new field, because a field changes the sky map. Likely candidates: a climate and atmosphere field, and an ecology field. Metascience entries are mostly changes in how research is organised and are expected to be not added.
+
+## Owner decisions on the full Gap Map (December 2, 2026)
+
+All 369 entries are now in the ledger. The owner accepted these recommendations:
+- **Two new fields**, holding only Gap Map entries for now: Climate and Atmospheric Science (CLI, 16 records) and Ecology (ECL, 8). The research pipeline can add to them later.
+- **Placed in existing fields:** entries whose placement asked for a missing field that an existing one holds well. These are DNA-synthesis screening (GEN), auditable voting (CRY), executable policy (SWE), cohorts, biobanks and food composition (HLT), tutoring and teaching tools (HCI) and archaeology (GEO).
+- **Not added:** 125 entries, each recorded on its nearest Atlas field. Most are datasets, methods or ways of organising and funding research, or are about publishing, misinformation and governance, and none names an end state a test could check.
+- **Routes:** three fusion approaches go on NUC-01, three brain-imaging approaches on OPT-05 and two electron-microscopy approaches on NEU-02.
+- **Moved after the pages were written:** 12 entries became records of their own because `confirm` found a distinct capability, and one moved to CLM-11. Their passages were taken off the old pages. Where confirm disagreed with the review on any other entry, the review's call stands (`review.kept`).
+- **Widened:** NEU-23, BME-19 and AER-13, the pages written from entries they turned out narrower than, are revised to the entry's end state, keeping the old test as a milestone.
+- **Statement limit:** a page may hold eight goal statements, up from five. The writer is still asked for 2 to 5.
+
