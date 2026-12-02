@@ -305,11 +305,14 @@
  "page": {
   "id": "ROB-07",
   "title": "Contact dynamics models for zero-shot manipulation planning",
-  "definition": "A fixed dynamics model predicts the forces and object motion caused by robot contact and supplies those predictions to a planner for previously unseen real tasks involving rigid and deformable objects. It transfers without task-specific identification or real-robot fine-tuning, with prediction errors and uncertainty tested over the planner's prediction horizons.",
+  "definition": "For each candidate robot action sequence, one fixed contact dynamics model forecasts the contact forces and how the object will move or deform. A planner uses both forecasts to choose actions for previously unseen physical tasks involving rigid and deformable objects. The model is reused without task-specific parameter fitting or fine-tuning on the real robot. Force and motion forecasts, including their uncertainty bounds, are checked against measurements over the time spans used to choose actions.",
   "goal": {
-   "need": "ContactWorld trained each physical-task model on 50 demonstrations and evaluated 30 held-out conditions per task. Its Panda experiments covered four tasks. The results below quantify task-trained predictive planning; they do not establish transfer to unseen tasks or calibrated contact-force forecasts.",
+   "need": "Small and medium-sized manufacturers that frequently switch jobs face integration budgets that can be around three times the price of a collaborative robot system. Reusing reliable predictions when the job changes would reduce the need for new demonstrations and model fitting for operations such as connector insertion and flexible-cable routing. That benefit depends on sensing and control that meet each job’s tolerances. Fixturing and application-specific safety assessment still require separate work.",
    "need_refs": [
-    1
+    6,
+    8,
+    9,
+    10
    ],
    "figures": {
     "caption": "ContactWorld predictive planning on a Panda robot",
@@ -336,64 +339,55 @@
    },
    "statements": [
     {
-     "body": "National Institute of Standards and Technology",
-     "year": "2007",
-     "quote": "In order for simulation results to be valid for implementation, model accuracy is important.",
-     "context": "NIST's publication abstract addresses validation of robot simulation against physical experiments.",
-     "ref": 2,
-     "checked": false
-    },
-    {
-     "body": "NVIDIA",
-     "year": "2026",
-     "quote": "predict what’s likely to happen next, and generate actions for specific environments, embodiments, and tasks.",
-     "context": "The passage states requirements for physical AI systems, including robots.",
-     "ref": 3,
-     "checked": true
-    },
-    {
      "body": "Princeton University Intelligent Robot Motion Lab",
      "year": "Undated",
      "quote": "How do we rigorously quantify a world model's uncertainty for robust RL, planning, and evaluation?",
      "context": "A question in the laboratory's published world-model research roadmap; RL means reinforcement learning.",
-     "ref": 4,
+     "ref": 2,
      "checked": true
+    },
+    {
+     "body": "euROBIN Network of Excellence",
+     "year": "2025",
+     "quote": "Model-based manipulation of deformable objects.",
+     "context": "The Strategic Research Agenda lists this under its long-term open challenges in control and planning. It identifies the deformable-object part of the goal.",
+     "ref": 11,
+     "checked": null
     }
    ]
   },
   "completion": {
-   "title": "One frozen contact model passes force-and-motion-validated planning tests for rigid and deformable objects.",
-   "criterion": "A single model, fixed before evaluation, supports a planner that attains an outside protocol's task endpoints on unseen real tasks involving both rigid and deformable objects, without per-task system identification or real-robot fine-tuning. At the horizons used to choose actions, measured contact forces and object motion satisfy that protocol's prediction-error tolerances and uncertainty-coverage requirements. Reusable robot and sensor calibration is fixed beforehand. This provisional test cannot certify achievement until an external protocol supplies those acceptance requirements.",
-   "set_by": "Atlas; provisional synthesis because no external test covering the combined capability was found.",
+   "title": "One frozen model passes zero-shot USB insertion and elastic-clip removal with 90% joint forecast coverage.",
+   "criterion": "Use one frozen model to plan ContactWorld v3 Panda USB insertion and elastic-clip removal, with 30 held-out initial–goal pairs per task. Exclude both tasks from model fitting and system identification. At each planning horizon, compare force and object-motion forecasts with measurements under matching executed actions. Fix finite joint 90% regions before testing. They must cover both trajectories on at least 27 of 30 trials per task. At least one covered trial per task must reach the benchmark endpoint, with its terminal forecast region inside the endpoint acceptance set and its force envelope within independently measured nondamaging limits.",
+   "set_by": "Atlas, because no outside body publishes a test for the full capability.",
    "set_by_kind": "atlas",
-   "threshold_quote": null,
-   "threshold_ref": null,
-   "basis": "Searched ASME V&V 10's public scope, NIST simulation-validation guidance and ASTM F45.05 listings, and PointWorld and ContactWorld protocols. No combined acceptance test or common numerical force-and-motion tolerances was found. The test joins demonstrated task transfer to experimentally tested physical prediction, within a declared domain. The inspected results do not establish this combination.",
+   "threshold_quote": "nominal-90% joint coverage",
+   "threshold_ref": 7,
+   "basis": "ContactWorld v3 supplies the 30-trial hardware setup and the full-seating and secure-grasp-and-disengagement endpoints. The 90% nominal joint coverage level comes from a simulated rigid-box lifting study. Applying it to both ContactWorld tasks, requiring observed coverage on at least 27 trials per task and requiring forecast bounds to resolve the task endpoint and force limit are Atlas choices. The public ASME scope and the reviewed NIST, ASTM and research protocols did not supply a combined acceptance test.",
    "refs": [
-    5,
-    6,
-    7,
-    8,
     1,
-    2,
-    4
+    3,
+    4,
+    7,
+    12,
+    13
    ],
-   "threshold_checked": null
+   "threshold_checked": true
   },
   "case_label": "Object class",
   "cases": [
    "Rigid objects",
    "Deformable objects"
   ],
-  "milestone_structure": "sequence",
+  "milestone_structure": "parallel",
   "milestones": [
    {
     "id": "m1",
-    "title": "A predictive planner completes a hardware task after model training on 50 demonstrations of that task.",
-    "criterion": "Train on 50 demonstrations per task and evaluate 30 held-out initial–goal pairs. A rigid connector must be fully seated; an elastic clip must be grasped and disengaged from its fixture. ContactWorld reports 9/30 USB insertions and 18/30 clip removals using point clouds and tactile fields on a Panda robot. Its version dated 24 September 2026 is a preprint. These are trial-level endpoints; no suite-wide passing fraction is specified.",
-    "set_by": "ContactWorld authors, version 3, Sections V-B–D. These endpoints concern connector insertion and elastic-clip removal, respectively.",
+    "title": "A planner completes a physical contact task with a model trained on 50 demonstrations of that task.",
+    "criterion": "Train a dynamics model on 50 demonstrations of the task and use its forecasts to choose actions on the Panda over 30 held-out initial–goal pairs. For the rigid case, a successful trial fully seats the USB connector in its socket. For the deformable case, a successful trial securely grasps and disengages the elastic clip from its fixture. Demonstrate at least one successful trial for the applicable task.",
+    "set_by": "ContactWorld v3 authors, Sections V-B to V-D, for the hardware evaluation and trial endpoints.",
     "set_by_kind": "protocol",
-    "threshold_quote": "Elastic-clip removal is successful if the gripper securely grasps the clip and disengages it from the fixture.",
+    "threshold_quote": "fully seated in the target socket. Elastic-clip removal is successful if the gripper securely grasps the clip and disengages it from the fixture.",
     "threshold_ref": 1,
     "refs": [
      1
@@ -404,46 +398,43 @@
    },
    {
     "id": "m2",
-    "title": "One pretrained model plans rigid and deformable hardware tasks without additional training.",
-    "criterion": "Use one pretrained dynamics checkpoint with a planner that selects actions through predicted motion, without additional demonstrations or post-training. PointWorld reports rigid pushing with a book and tissue box, and deformable manipulation with scarf folding and pillow placement, on a Franka robot. Its protocol evaluates ten feasible initial configurations per task and counts unsafe plans as failures. The arXiv report dated 7 January 2026 evaluates motion prediction, without a contact-force prediction test.",
-    "set_by": "PointWorld authors, Section 5.4 and Appendix A.6. The protocol covers both object classes but specifies no aggregate passing fraction.",
+    "title": "One pretrained model completes rigid and deformable hardware tasks without post-training.",
+    "criterion": "Use one pretrained checkpoint and a shared planner on a physical Franka arm, with no additional demonstrations or post-training. Run ten kinematically feasible initial configurations per task. Test tissue-box and book pushing for rigid objects and scarf folding and pillow placement for deformable objects, with the deformable objects pre-grasped. Demonstrate attainment of each task objective in at least one trial. Count plans judged unsafe to execute as failures.",
+    "set_by": "PointWorld authors, CVPR 2026 paper Section 5.4 and supplementary Sections A.9.2–A.9.3, for the hardware evaluation and trial endpoints.",
     "set_by_kind": "protocol",
     "threshold_quote": "We consider the trial successful if the task objective is met.",
-    "threshold_ref": 8,
+    "threshold_ref": 12,
     "refs": [
-     8
+     5,
+     12,
+     13
     ],
     "status": "active",
     "replaced_by": [],
-    "threshold_checked": false
+    "threshold_checked": true
    },
    {
     "id": "m3",
-    "title": "A frozen contact model meets force and motion prediction limits while planning unseen hardware tasks.",
-    "criterion": "Within an object class, a frozen model drives a planner to externally specified endpoints on real tasks excluded from fitting, without per-task identification or fine-tuning. Its force and object-motion predictions meet an external task protocol's error tolerances and uncertainty-coverage requirements at the horizons used for planning. Separate models may establish this result for the two object classes. No inspected protocol supplies this joint acceptance test, and no inspected result establishes it.",
-    "set_by": "Atlas; provisional integration milestone. Searches of ASME/NIST guidance and the inspected manipulation protocols found no joint prediction-and-transfer acceptance threshold.",
+    "title": "A frozen model completes an unseen hardware task with 90% joint force-and-motion forecast coverage.",
+    "criterion": "Use a frozen model to plan the applicable ContactWorld v3 Panda task on 30 held-out pairs. Use USB insertion for rigid objects and elastic-clip removal for deformable objects. Exclude the task from model fitting and system identification. At each planning horizon, compare force and object-motion forecasts with measurements under matching executed actions. Fix finite joint 90% regions before testing. They must cover both trajectories on at least 27 of 30 trials. At least one covered trial must reach the benchmark endpoint, with its terminal forecast region inside the endpoint acceptance set and its force envelope within independently measured nondamaging limits.",
+    "set_by": "Atlas, because no outside body publishes the per-class hardware test. ContactWorld v3 supplies the tasks and trial design, and the simulated lifting protocol supplies the nominal coverage level.",
     "set_by_kind": "atlas",
-    "threshold_quote": null,
-    "threshold_ref": null,
+    "threshold_quote": "nominal-90% joint coverage",
+    "threshold_ref": 7,
     "refs": [
-     5,
-     6,
-     7,
-     4,
      1,
-     8
+     7
     ],
     "status": "active",
     "replaced_by": [],
-    "threshold_checked": null
+    "threshold_checked": true
    }
   ],
   "measures": [],
   "not_found": [
    "No external protocol was found setting joint force-error, motion-error, uncertainty-coverage and task-transfer acceptance thresholds for a shared rigid/deformable contact model.",
    "The full normative text of ASME V&V 10 was not retrieved; its public scope was accessible.",
-   "The publisher page for Trends and challenges in robot manipulation returned HTTP 403.",
-   "The CVPR 2026 PointWorld pages could not be opened; its arXiv text was accessible."
+   "No explicit dispute about the full goal was found in the euROBIN and U.S. robotics roadmaps or the reviewed NIST programme documents."
   ],
   "references": [
    {
@@ -462,34 +453,6 @@
    },
    {
     "id": 2,
-    "kind": "report",
-    "url": "https://www.nist.gov/publications/robot-simulation-physics-validation",
-    "doi": "10.1145/1660877.1660890",
-    "title": "Robot Simulation Physics Validation",
-    "authors": "Pepper C, Balakirsky S, Scrapper C",
-    "container": "Proceedings of the 2007 Workshop on Performance Metrics for Intelligent Systems",
-    "year": "2007",
-    "volume": null,
-    "issue": null,
-    "pages": "97-104",
-    "citation_source": "crossref"
-   },
-   {
-    "id": 3,
-    "kind": "web",
-    "url": "https://developer.nvidia.com/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3",
-    "doi": null,
-    "title": "Develop Physical AI Reasoning, World, and Action Models with NVIDIA Cosmos 3",
-    "authors": "Bhide A, Schwarz A.",
-    "container": "NVIDIA Technical Blog",
-    "year": "2026",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "model"
-   },
-   {
-    "id": 4,
     "kind": "web",
     "url": "https://irom-lab.princeton.edu/research/",
     "doi": null,
@@ -503,7 +466,7 @@
     "citation_source": "model"
    },
    {
-    "id": 5,
+    "id": 3,
     "kind": "web",
     "url": "https://www.asme.org/codes-standards/find-codes-standards/standard-for-verification-and-validation-in-computational-solid-mechanics/2019",
     "doi": null,
@@ -517,7 +480,7 @@
     "citation_source": "model"
    },
    {
-    "id": 6,
+    "id": 4,
     "kind": "web",
     "url": "https://www.nist.gov/programs-projects/grasping-manipulation-and-contact-safety-performance-robotic-systems",
     "doi": null,
@@ -531,21 +494,7 @@
     "citation_source": "model"
    },
    {
-    "id": 7,
-    "kind": "preprint",
-    "url": "https://arxiv.org/html/2510.16732v3",
-    "doi": "10.48550/arXiv.2510.16732",
-    "title": "A Comprehensive Survey on World Models for Embodied AI",
-    "authors": "Li X, He X, Zhang L, Wu M, Li X, Liu Y",
-    "container": "arXiv",
-    "year": "2025",
-    "volume": null,
-    "issue": null,
-    "pages": null,
-    "citation_source": "arxiv"
-   },
-   {
-    "id": 8,
+    "id": 5,
     "kind": "preprint",
     "url": "https://arxiv.org/html/2601.03782v1",
     "doi": "10.48550/arXiv.2601.03782",
@@ -559,7 +508,7 @@
     "citation_source": "arxiv"
    },
    {
-    "id": 9,
+    "id": 6,
     "kind": "report",
     "url": "https://alwaysleepy.github.io/MoRE-WM-site/assets/MoRE_CoRL2026.pdf",
     "doi": null,
@@ -567,6 +516,104 @@
     "authors": "",
     "container": null,
     "year": "",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 7,
+    "kind": "preprint",
+    "url": "https://arxiv.org/html/2609.09597v2",
+    "doi": "10.48550/arXiv.2609.09597",
+    "title": "Compact Visuotactile World Models for Lifting: Prediction, Reward Alignment, and Force Constraints",
+    "authors": "Qinzhen Ma",
+    "container": "arXiv",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 8,
+    "kind": "report",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ams/NIST.AMS.100-41.pdf",
+    "doi": "10.6028/NIST.AMS.100-41",
+    "title": "Best Practices for the Integration of Collaborative Robots into Workcells Within Small and Medium-Sized Manufacturing Operations",
+    "authors": "Horst JA, Messina ER, Marvel J",
+    "container": "NIST Advanced Manufacturing Series 100-41",
+    "year": "2021",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 9,
+    "kind": "web",
+    "url": "https://www.nist.gov/programs-projects/performance-emerging-technologies-robotics",
+    "doi": null,
+    "title": "Performance of Emerging Technologies for Robotics",
+    "authors": "National Institute of Standards and Technology",
+    "container": "NIST",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 10,
+    "kind": "web",
+    "url": "https://www.nist.gov/el/intelligent-systems-division-73500/robotic-grasping-and-manipulation-assembly/assembly",
+    "doi": null,
+    "title": "Assembly Performance Metrics and Test Methods",
+    "authors": "National Institute of Standards and Technology",
+    "container": "NIST",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 11,
+    "kind": "report",
+    "url": "https://www.eurobin-project.eu/images/euROBIN_strategic_agenda_2024.pdf#page=41",
+    "doi": null,
+    "title": "Europe Robotics Strategic Agenda",
+    "authors": "Aude Billard, Danica Kragic, Christophe Leroux, Alin Albu-Schaffer, Bradley Nelson, Anibal Ollero, Rachid Alami, Astrid Rosenthal-von der Pütten, Tamim Asfour, Davide Scaramuzza, Michael Beetz, Bruno Siciliano, Oliver Brock, Stefano Stramigioli, Wolfram Burgard, Bram Vanderborght, Gordon Cheng, Chiara Sabelli, Nicola Nosengo, Auke Ijspeert, Serena Ivaldi",
+    "container": "euROBIN Network of Excellence",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 12,
+    "kind": "report",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/supplemental/Huang_PointWorld_Scaling_3D_CVPR_2026_supplemental.pdf",
+    "doi": null,
+    "title": "Supplementary Material for POINTWORLD: Scaling 3D World Models for In-The-Wild Robotic Manipulation",
+    "authors": "Wenlong Huang, Yu-Wei Chao, Arsalan Mousavian, Ming-Yu Liu, Dieter Fox, Kaichun Mo, Li Fei-Fei",
+    "container": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "year": "2026",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 13,
+    "kind": "journal",
+    "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_PointWorld_Scaling_3D_World_Models_for_In-The-Wild_Robotic_Manipulation_CVPR_2026_paper.pdf",
+    "doi": null,
+    "title": "POINTWORLD: Scaling 3D World Models for In-The-Wild Robotic Manipulation",
+    "authors": "Wenlong Huang, Yu-Wei Chao, Arsalan Mousavian, Ming-Yu Liu, Dieter Fox, Kaichun Mo, Li Fei-Fei",
+    "container": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "year": "2026",
     "volume": null,
     "issue": null,
     "pages": null,
@@ -581,239 +628,260 @@
   "results": [
    {
     "milestone": "m2",
+    "case": "Rigid objects",
+    "verdict": "partial",
+    "finding": "One PointWorld checkpoint enabled rigid-body pushing on a Franka across two tested tasks. Trial counts and per-task success counts are unavailable in the supplied text.",
+    "detail": "Section 5.4 directs readers to Figure 8 for success rates. The supplied excerpt includes only the caption.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Deformable objects",
+    "verdict": "partial",
+    "finding": "One PointWorld checkpoint enabled deformable manipulation on a Franka across two tested tasks. Trial counts and per-task success counts are unavailable in the supplied text.",
+    "detail": "Section 5.4 directs readers to Figure 8 for success rates. The supplied excerpt includes only the caption and ends before the real-robot evaluation protocol.",
+    "quote": null,
+    "checked": null,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 5,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
+    "case": "Rigid objects",
+    "verdict": "met",
+    "finding": "The Panda’s PointCloud+TacFF planner fully seated the USB connector in 9 of 30 held-out trials.",
+    "detail": null,
+    "quote": "Relative to PointCloud-only, PointCloud+TacFF improves USB insertion from 2/30 to 9/30, elastic-clip removal from 9/30 to 18/30, valve rotation from 11/30 to 19/30, and ball sorting from 16/30 to 21/30.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m1",
     "case": "Deformable objects",
     "verdict": "met",
-    "finding": "PointWorld planned scarf folding and pillow placement on a Franka robot across 10 initial configurations per task; success rates are not given in the supplied text.",
-    "detail": "One pretrained checkpoint supplied predicted motion to an MPC planner without additional demonstrations or post-training. Unsafe plans counted as failures. The report does not test contact-force prediction.",
-    "quote": "With only the pre-trained model and a shared MPC framework,\nPointWorld\noptimizes actions for real‑world tasks: non‑prehensile pushing of rigid objects (tissue box, book), deformable manipulation (folding a scarf, placing a pillow)",
+    "finding": "The Panda’s PointCloud+TacFF planner securely grasped and disengaged the elastic clip in 18 of 30 held-out trials.",
+    "detail": null,
+    "quote": "Relative to PointCloud-only, PointCloud+TacFF improves USB insertion from 2/30 to 9/30, elastic-clip removal from 9/30 to 18/30, valve rotation from 11/30 to 19/30, and ball sorting from 16/30 to 21/30.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Rigid objects",
-    "verdict": "partial",
-    "finding": "Zero-shot planning was evaluated on 2 rigid-object pushing tasks; trial counts and success rates appear only in Figure 8.",
-    "detail": "The pretrained model planned without additional demonstrations or fine-tuning. The text does not report force-prediction errors or uncertainty coverage against an external protocol.",
-    "quote": null,
-    "checked": null,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Deformable objects",
-    "verdict": "partial",
-    "finding": "Zero-shot planning was evaluated on 2 deformable-object tasks; trial counts and success rates appear only in Figure 8.",
-    "detail": "The tasks were scarf folding and pillow placement. The text does not report force-prediction errors or uncertainty coverage against an external protocol.",
-    "quote": null,
-    "checked": null,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 8,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 1,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    },
    {
     "milestone": "m2",
     "case": "Rigid objects",
     "verdict": "partial",
-    "finding": "ContactWorld evaluated predictive planning in 900 physical rollouts across six contact-rich tasks.",
-    "detail": "The experiments include rigid-object tasks, but the text does not establish that one checkpoint planned both rigid and deformable tasks without additional training. Real-world demonstrations were collected.",
-    "quote": "We conduct 900 physical rollouts across six contact-rich tasks, two robot platforms, and three tactile sensors to evaluate whether the representation trends observed in simulation persist across physical settings.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m3",
-    "case": "Rigid objects",
-    "verdict": "partial",
-    "finding": "ContactWorld evaluated contact-rich predictive planning in 900 physical rollouts across six tasks.",
-    "detail": "The reported physical evaluation includes rigid-object tasks, but does not establish evaluation on tasks excluded from fitting or force and object-motion prediction errors and uncertainty coverage against an external protocol.",
-    "quote": "We conduct 900 physical rollouts across six contact-rich tasks, two robot platforms, and three tactile sensors to evaluate whether the representation trends observed in simulation persist across physical settings.",
-    "checked": true,
-    "confirmed": false,
-    "peer_reviewed": false,
-    "ref": 1,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
-   },
-   {
-    "milestone": "m2",
-    "case": "Deformable objects",
-    "verdict": "partial",
-    "finding": "MoRE real-robot deformable toy manipulation: lower Chamfer distance than baselines; sample size and numerical result not stated.",
-    "detail": "MPC selects actions using predicted point-cloud motion. The text does not establish that the same checkpoint was used for both hardware tasks or explicitly rule out task-specific post-training. The success-rate results appear in a figure whose values are not given in the supplied text.",
+    "finding": "MoRE achieved lower Chamfer distance than 2 baselines on physical rigid-box pushing. Trial count unreported.",
+    "detail": "Success was defined by a threshold on the Chamfer distance between the observed final point cloud and the goal. Figure 4 plots success versus the threshold.",
     "quote": "As shown in Fig. 4, our method consistently achieves lower CD compared to baselines.",
     "checked": true,
     "confirmed": false,
     "peer_reviewed": false,
-    "ref": 9,
-    "judged_by": "gpt-6.1-terra",
-    "judged_on": "2026-11-15"
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
+   },
+   {
+    "milestone": "m2",
+    "case": "Deformable objects",
+    "verdict": "partial",
+    "finding": "MoRE achieved lower Chamfer distance than 2 baselines on physical toy-sloth pose matching. Trial count unreported.",
+    "detail": "The planner used short probing interactions to obtain motion history for expert selection before planning.",
+    "quote": "As shown in Fig. 4, our method consistently achieves lower CD compared to baselines.",
+    "checked": true,
+    "confirmed": false,
+    "peer_reviewed": false,
+    "ref": 6,
+    "judged_by": "gpt-6.2-sol",
+    "judged_on": "2026-12-02"
    }
   ],
   "judged": [
    {
     "url": "https://arxiv.org/abs/2512.11908",
     "milestone": "m1",
-    "hash": "657b3cfb084d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "257e677ba6e1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.11908",
     "milestone": "m2",
-    "hash": "ceb82436e7be",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9a1cbb350ae1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.11908",
     "milestone": "m3",
-    "hash": "8d2064b876c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "24c1911fdf42",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2512.11908",
     "milestone": "completion",
-    "hash": "a9a5d38780cb",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1782eefb63d1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2605.28812",
     "milestone": "m1",
-    "hash": "657b3cfb084d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "257e677ba6e1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2605.28812",
     "milestone": "m2",
-    "hash": "ceb82436e7be",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9a1cbb350ae1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2605.28812",
     "milestone": "m3",
-    "hash": "8d2064b876c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "24c1911fdf42",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2605.28812",
     "milestone": "completion",
-    "hash": "a9a5d38780cb",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1782eefb63d1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2510.16732",
     "milestone": "m1",
-    "hash": "657b3cfb084d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "257e677ba6e1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2510.16732",
     "milestone": "m2",
-    "hash": "ceb82436e7be",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9a1cbb350ae1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2510.16732",
     "milestone": "m3",
-    "hash": "8d2064b876c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "24c1911fdf42",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/abs/2510.16732",
     "milestone": "completion",
-    "hash": "a9a5d38780cb",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/2606.13877v3",
-    "milestone": "m1",
-    "hash": "657b3cfb084d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
-   },
-   {
-    "url": "https://arxiv.org/html/2601.03782v1",
-    "milestone": "m2",
-    "hash": "ceb82436e7be",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1782eefb63d1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2601.03782v1",
     "milestone": "m1",
-    "hash": "657b3cfb084d",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "257e677ba6e1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2601.03782v1",
+    "milestone": "m2",
+    "hash": "9a1cbb350ae1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2601.03782v1",
     "milestone": "m3",
-    "hash": "8d2064b876c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "24c1911fdf42",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2601.03782v1",
     "milestone": "completion",
-    "hash": "a9a5d38780cb",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1782eefb63d1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://arxiv.org/html/2606.13877v3",
+    "milestone": "m1",
+    "hash": "257e677ba6e1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2606.13877v3",
     "milestone": "m2",
-    "hash": "ceb82436e7be",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9a1cbb350ae1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2606.13877v3",
     "milestone": "m3",
-    "hash": "8d2064b876c0",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "24c1911fdf42",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://arxiv.org/html/2606.13877v3",
     "milestone": "completion",
-    "hash": "a9a5d38780cb",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "1782eefb63d1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://alwaysleepy.github.io/MoRE-WM-site/assets/MoRE_CoRL2026.pdf",
+    "milestone": "m1",
+    "hash": "257e677ba6e1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    },
    {
     "url": "https://alwaysleepy.github.io/MoRE-WM-site/assets/MoRE_CoRL2026.pdf",
     "milestone": "m2",
-    "hash": "ceb82436e7be",
-    "date": "2026-11-15",
-    "by": "gpt-6.1-terra"
+    "hash": "9a1cbb350ae1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://alwaysleepy.github.io/MoRE-WM-site/assets/MoRE_CoRL2026.pdf",
+    "milestone": "m3",
+    "hash": "24c1911fdf42",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
+   },
+   {
+    "url": "https://alwaysleepy.github.io/MoRE-WM-site/assets/MoRE_CoRL2026.pdf",
+    "milestone": "completion",
+    "hash": "1782eefb63d1",
+    "date": "2026-12-02",
+    "by": "gpt-6.2-sol"
    }
   ],
-  "version": 1,
+  "version": 2,
   "accessed": "2026-11-14",
   "log": [
    {
@@ -880,8 +948,133 @@
     "date": "2026-11-15",
     "actor": "atlas.page",
     "action": "Checked result quotations against saved copies: 4 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "definition = \"For each candidate robot action sequence, one fixed contact dynamics model forecasts the contact forces and how the object will move or deform. A planner uses both forecasts to choose actions for previously unseen physical tasks involving rigid and deformable objects. The model is reused without task-specific parameter fitting or fine-tuning on the real robot. Force and motion forecasts, including their uncertainty bounds, are checked against measurements over the time spans used to choose actions.\". Reason: The definition can specify what the planner receives and explain the transfer and validation conditions in physical terms."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "goal.need = \"Small and medium-sized manufacturers that frequently switch jobs face integration budgets that can be around three times the price of a collaborative robot system. Reusing reliable predictions when the job changes would reduce the need for new demonstrations and model fitting for operations such as connector insertion and flexible-cable routing. That benefit depends on sensing and control that meet each job\\u2019s tolerances. Fixturing and application-specific safety assessment still require separate work.\". Reason: The existing rationale reports experiments and omits the setup burden and the benefit of reusing a model when manufacturing jobs change."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add statement by euROBIN Network of Excellence, 2025: \"Model-based manipulation of deformable objects.\". Reason: The euROBIN roadmap explicitly identifies model-based manipulation of deformable objects as an open challenge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit completion: title = \"One frozen model passes zero-shot USB insertion and elastic-clip removal with 90% joint forecast coverage.\"; criterion = \"Use one frozen model to plan ContactWorld v3 Panda USB insertion and elastic-clip removal, with 30 held-out initial\\u2013goal pairs per task. Exclude both tasks from model fitting and system identification. At each planning horizon, compare force and object-motion forecasts with measurements under matching executed actions. Fix finite joint 90% regions before testing. They must cover both trajectories on at least 27 of 30 trials per task. At least one covered trial per task must reach the benchmark endpoint, with its terminal forecast region inside the endpoint acceptance set and its force envelope within independently measured nondamaging limits.\"; set_by = \"Atlas, because no outside body publishes a test for the full capability.\"; set_by_kind = \"atlas\"; threshold_quote = \"nominal-90% joint coverage\"; threshold_ref = 10; basis = \"ContactWorld v3 supplies the 30-trial hardware setup and the full-seating and secure-grasp-and-disengagement endpoints. The 90% nominal joint coverage level comes from a simulated rigid-box lifting study. Applying it to both ContactWorld tasks, requiring observed coverage on at least 27 trials per task and requiring forecast bounds to resolve the task endpoint and force limit are Atlas choices. The public ASME scope and the reviewed NIST, ASTM and research protocols did not supply a combined acceptance test.\"; refs = [1, 5, 6, 10, 15, 16]. Reason: The old criterion depends on a future external protocol, so the revision specifies a named hardware demonstration with observable pass conditions."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m1: title = \"A planner completes a physical contact task with a model trained on 50 demonstrations of that task.\"; criterion = \"Train a dynamics model on 50 demonstrations of the task and use its forecasts to choose actions on the Panda over 30 held-out initial\\u2013goal pairs. For the rigid case, a successful trial fully seats the USB connector in its socket. For the deformable case, a successful trial securely grasps and disengages the elastic clip from its fixture. Demonstrate at least one successful trial for the applicable task.\"; set_by = \"ContactWorld v3 authors, Sections V-B to V-D, for the hardware evaluation and trial endpoints.\"; threshold_quote = \"fully seated in the target socket. Elastic-clip removal is successful if the gripper securely grasps the clip and disengages it from the fixture.\"; threshold_ref = 1. Reason: The criterion should state both physical pass conditions and the evaluation design without embedding the reported trial counts as results."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m2: title = \"One pretrained model completes rigid and deformable hardware tasks without post-training.\"; criterion = \"Use one pretrained checkpoint and a shared planner on a physical Franka arm, with no additional demonstrations or post-training. Run ten kinematically feasible initial configurations per task. Test tissue-box and book pushing for rigid objects and scarf folding and pillow placement for deformable objects, with the deformable objects pre-grasped. Demonstrate attainment of each task objective in at least one trial. Count plans judged unsafe to execute as failures.\"; set_by = \"PointWorld authors, CVPR 2026 paper Section 5.4 and supplementary Sections A.9.2\\u2013A.9.3, for the hardware evaluation and trial endpoints.\"; threshold_quote = \"We consider the trial successful if the task objective is met.\"; threshold_ref = 15; refs = [8, 15, 16]. Reason: The published PointWorld protocol supplies the physical tasks, feasible starts and success rule needed to replace the result-bearing preprint wording."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "edit m3: title = \"A frozen model completes an unseen hardware task with 90% joint force-and-motion forecast coverage.\"; criterion = \"Use a frozen model to plan the applicable ContactWorld v3 Panda task on 30 held-out pairs. Use USB insertion for rigid objects and elastic-clip removal for deformable objects. Exclude the task from model fitting and system identification. At each planning horizon, compare force and object-motion forecasts with measurements under matching executed actions. Fix finite joint 90% regions before testing. They must cover both trajectories on at least 27 of 30 trials. At least one covered trial must reach the benchmark endpoint, with its terminal forecast region inside the endpoint acceptance set and its force envelope within independently measured nondamaging limits.\"; set_by = \"Atlas, because no outside body publishes the per-class hardware test. ContactWorld v3 supplies the tasks and trial design, and the simulated lifting protocol supplies the nominal coverage level.\"; threshold_quote = \"nominal-90% joint coverage\"; threshold_ref = 10; refs = [1, 10]. Reason: The provisional per-class milestone needs a test whose outcome can be checked from a hardware report."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "structure = parallel. Reason: Cross-class transfer and within-class force-and-motion validation can be achieved independently before they are combined."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove not found 3. Reason: The CVPR 2026 PointWorld paper and its supplementary protocol are accessible through the Computer Vision Foundation."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove not found 2. Reason: The Science publisher page for Trends and challenges in robot manipulation is accessible."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "add not found: \"No explicit dispute about the full goal was found in the euROBIN and U.S. robotics roadmaps or the reviewed NIST programme documents.\". Reason: The roadmap and programme review found positions on parts of the goal and no explicit dispute about its full scope."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove statement 1. Reason: The Cosmos 3 announcement describes general physical AI capabilities and does not name contact-dynamics transfer or validation as a goal."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "remove statement 0. Reason: The 2007 paper calls for simulation validation and illustrates it with a response robot’s step test, outside the manipulation goal."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Applied 13 of 13 proposed operations from ROB-07-revise-20261202T125227315139Z; now version 2."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Criteria new or changed, to be judged by the next results run: completion, m1, m2, m3."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 1 from Crossref, 0 from PubMed, 0 from arXiv, 6 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked new or changed quotations against saved copies: 4 found, 0 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Structural problems after applying: references never cited: [2, 3, 7]"
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "definition is 503 characters, over its limit of 420; kept."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 6 sources the entry already uses against the milestones they had not been judged against (all, --all), without search."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 0 candidates returned, 0 dropped as sources already used, 0 to judge."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 of 0 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: none. Replaced 6 earlier rows. Added 6 results: 6 from sources already used, 0 from newly found sources."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 4 found, 0 not found, 0 with no readable copy."
+   },
+   {
+    "date": "2026-12-02",
+    "actor": "atlas.page",
+    "action": "Removed 3 references no longer cited; renumbered."
    }
   ],
-  "results_run": "2026-11-15"
+  "results_run": "2026-12-02"
  }
 }
