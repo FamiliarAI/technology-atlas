@@ -8,11 +8,17 @@ atlas/data/prizes/calls/ (one per placement or confirm call), and rewrites
 atlas/responses/pages/<ID>.jsonl and atlas/responses/lists/<list>.jsonl. Each line is one call:
 its run, step, time, model and parsed response; a call that returned nothing has
 `response: null` and the last line it printed as `failure`.
+
+atlas.page and atlas.prizes call `after_run` when they finish, and atlas.core.commit before it
+commits, so each run brings the files of the breakthroughs and lists it touched up to date and
+commits them with the records. A run with --no-commit leaves them for whoever commits the
+record: commit atlas/responses/pages/<ID>.jsonl with atlas/core/<FIELD>/<ID>.json.
 """
 
 import json
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -106,16 +112,33 @@ def list_of(folder, names):
     return 'other'
 
 
-def collect(page=PAGE, calls=CALLS, names=None):
-    """{'pages/<ID>.jsonl': [rows], 'lists/<list>.jsonl': [rows]}."""
-    out = {}
+def page_runs(page, identifiers=None, since=None):
+    """(run folder, ID, step) for the page runs, only these IDs or only runs started since."""
+    found = []
     for run in sorted(page.iterdir()) if page.exists() else []:
-        found = PAGE_RUN.match(run.name)
-        if not run.is_dir() or not found:
+        match = PAGE_RUN.match(run.name)
+        if not run.is_dir() or not match:
             continue
-        identifier, step = found.groups()
+        if identifiers is not None and match.group(1) not in identifiers:
+            continue
+        if since is not None and (stamp(run.name) or '') < since:
+            continue
+        found.append((run, match.group(1), match.group(2) or 'run'))
+    return found
+
+
+def collect_pages(page=PAGE, identifiers=None):
+    """{'pages/<ID>.jsonl': [rows]} for every ID, or only these."""
+    out = {}
+    for run, identifier, step in page_runs(page, identifiers):
         for folder in calls_in(run):
-            out.setdefault(f'pages/{identifier}.jsonl', []).append(line(run, folder, step or 'run'))
+            out.setdefault(f'pages/{identifier}.jsonl', []).append(line(run, folder, step))
+    return _ordered(out)
+
+
+def collect_lists(calls=CALLS, names=None):
+    """{'lists/<list>.jsonl': [rows]}, the list read from each call's prompt."""
+    out = {}
     names = list_names() if names is None else names
     for run in sorted(calls.iterdir()) if calls.exists() else []:
         if not run.is_dir() or not stamp(run.name):
@@ -124,13 +147,23 @@ def collect(page=PAGE, calls=CALLS, names=None):
         for folder in calls_in(run):
             row = line(run, folder, 'place', {'key': key})
             out.setdefault(f'lists/{list_of(folder, names)}.jsonl', []).append(row)
+    return _ordered(out)
+
+
+def _ordered(out):
     for rows in out.values():
         rows.sort(key=lambda row: (row['at'] or '', row['run']))
     return out
 
 
-def write(out, folder=OUT):
-    """Write every file and remove the ones no longer produced. Returns (files, calls, bytes)."""
+def collect(page=PAGE, calls=CALLS, names=None):
+    """{'pages/<ID>.jsonl': [rows], 'lists/<list>.jsonl': [rows]}."""
+    return {**collect_pages(page), **collect_lists(calls, names)}
+
+
+def write(out, folder=OUT, prune=('pages', 'lists')):
+    """Write every file; remove files no longer produced from the `prune` subfolders.
+    Returns (files, calls, bytes)."""
     written, size = set(), 0
     for name, rows in out.items():
         path = folder / name
@@ -140,10 +173,44 @@ def write(out, folder=OUT):
             path.write_text(text, encoding='utf-8')
         written.add(path)
         size += len(text.encode('utf-8'))
-    for path in folder.rglob('*.jsonl') if folder.exists() else []:
-        if path not in written:
-            path.unlink()
+    for sub in prune:
+        for path in (folder / sub).glob('*.jsonl') if (folder / sub).exists() else []:
+            if path not in written:
+                path.unlink()
     return len(written), sum(len(rows) for rows in out.values()), size
+
+
+def now():
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+# When this process started: every call folder made since belongs to its runs.
+STARTED = now()
+
+
+def after_run(since=None, page=PAGE, calls=CALLS, out=OUT, names=None):
+    """Bring atlas/responses up to date with the calls made since `since` (default: since this
+    process started): the
+    file of each breakthrough a page run touched, and the list files when placement calls were
+    made. Called when atlas.page and atlas.prizes finish; never raises. Returns what it
+    rewrote."""
+    since = since or STARTED
+    try:
+        identifiers = {identifier for _, identifier, _ in page_runs(page, since=since)}
+        done = sorted(f'pages/{i}.jsonl' for i in identifiers)
+        if identifiers:
+            write(collect_pages(page, identifiers), out, prune=())
+        placed = calls.exists() and any(
+            (stamp(run.name) or '') >= since for run in calls.iterdir() if run.is_dir()
+        )
+        if placed:
+            lists = collect_lists(calls, names)
+            write(lists, out, prune=('lists',))
+            done += sorted(lists)
+        return done
+    except Exception as error:  # noqa: BLE001 - keeping responses must never fail a run
+        print(f'atlas.calls: responses not updated: {type(error).__name__}: {error}', flush=True)
+        return []
 
 
 def main(argv=None):

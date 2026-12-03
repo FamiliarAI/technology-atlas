@@ -669,11 +669,12 @@ class AtlasTests(unittest.TestCase):
                     else:
                         self.assertEqual(git.call_count, 3)
                         self.assertEqual(
-                            git.call_args_list[0].args[0], ['git', 'add', 'atlas/core']
+                            git.call_args_list[0].args[0],
+                            ['git', 'add', 'atlas/core', 'atlas/responses'],
                         )
                         command = git.call_args_list[2].args[0]
                         self.assertEqual(command[:3], ['git', 'commit', '-m'])
-                        self.assertEqual(command[4:], ['--', 'atlas/core'])
+                        self.assertEqual(command[4:], ['--', 'atlas/core', 'atlas/responses'])
                         self.assertIn(args[0], command[3])
                         self.assertIn('\nModel: ', command[3])
                         self.assertIn(str(calls), command[3])

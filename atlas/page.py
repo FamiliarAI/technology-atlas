@@ -63,7 +63,7 @@ from ingestion.sources import (
 )
 from ingestion.sources import fetch as archive_fetch
 
-from . import batch as batches, brief as briefs, core as records, store
+from . import batch as batches, brief as briefs, calls as responses, core as records, store
 from .batch import ARCHIVE_LOCK
 from .copies import ADDED, Copy, choose, known_copies, normal
 from .core import CORE
@@ -3233,6 +3233,14 @@ def run_batch(step, identifiers, writer, workers=3, commit=True, replace=False, 
 
 
 def main(argv=None):
+    """Run one step, then bring atlas/responses up to date with the calls it made."""
+    try:
+        return run_step(argv)
+    finally:
+        responses.after_run()
+
+
+def run_step(argv=None):
     parser = argparse.ArgumentParser(description='Breakthrough pages as data (pilot).')
     steps = parser.add_subparsers(dest='step', required=True)
 

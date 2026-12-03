@@ -81,12 +81,15 @@ def write_progress(rows, core=CORE):
 
 
 def commit(message):
-    """Commit atlas/core and nothing else; no change is not an error."""
-    subprocess.run(['git', 'add', 'atlas/core'], cwd=ROOT, check=True)
-    if subprocess.run(
-        ['git', 'diff', '--cached', '--quiet', '--', 'atlas/core'], cwd=ROOT
-    ).returncode:
-        subprocess.run(['git', 'commit', '-m', message, '--', 'atlas/core'], cwd=ROOT, check=True)
+    """Commit atlas/core and the model responses of this process's runs (atlas/responses), and
+    nothing else; no change is not an error."""
+    from atlas import calls
+
+    calls.after_run()
+    paths = ['atlas/core', 'atlas/responses']
+    subprocess.run(['git', 'add', *paths], cwd=ROOT, check=True)
+    if subprocess.run(['git', 'diff', '--cached', '--quiet', '--', *paths], cwd=ROOT).returncode:
+        subprocess.run(['git', 'commit', '-m', message, '--', *paths], cwd=ROOT, check=True)
 
 
 def load(core=CORE):

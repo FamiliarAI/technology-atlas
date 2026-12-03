@@ -1,6 +1,8 @@
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
 
 from atlas import calls
@@ -53,6 +55,39 @@ class CallsTests(unittest.TestCase):
             (out / 'pages' / 'OLD-01.jsonl').write_text('{}\n')
             calls.write(calls.collect(page, lists, names), out)
             self.assertFalse((out / 'pages' / 'OLD-01.jsonl').exists())
+
+    def test_after_a_run_only_the_touched_files_are_rewritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            page, lists, out = tmp / 'page', tmp / 'calls', tmp / 'out'
+            model = {'provider': 'codex', 'model': 'gpt-6.2-sol'}
+            call(page / 'AER-01-define-20261101T000000Z' / 'attempt-1', model, {'n': 1})
+            call(page / 'AER-02-define-20261101T000000Z' / 'attempt-1', model, {'n': 2})
+            call(page / 'AER-02-results-20261203T020000Z' / 'judge-1', model, {'n': 3})
+            call(lists / 'amped-20261101T000000Z', model, {'outcome': 'new'})
+            (out / 'pages').mkdir(parents=True)
+            (out / 'pages' / 'AER-01.jsonl').write_text('kept\n')
+            names = [('DARPA programmes', 'darpa')]
+            done = calls.after_run('2026-12-03T01:00:00Z', page, lists, out, names)
+            self.assertEqual(done, ['pages/AER-02.jsonl'])
+            self.assertEqual((out / 'pages' / 'AER-01.jsonl').read_text(), 'kept\n')
+            rows = (out / 'pages' / 'AER-02.jsonl').read_text().splitlines()
+            self.assertEqual([json.loads(r)['response']['n'] for r in rows], [2, 3])
+            self.assertFalse((out / 'lists').exists())
+            call(lists / 'amped-20261203T020500Z', model, {'outcome': 'covered'})
+            done = calls.after_run('2026-12-03T02:01:00Z', page, lists, out, names)
+            self.assertEqual(done, ['lists/darpa.jsonl'])
+            self.assertEqual(len((out / 'lists' / 'darpa.jsonl').read_text().splitlines()), 2)
+
+    def test_a_failure_to_keep_responses_never_fails_the_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / 'page'
+            call(page / 'AER-01-define-20261203T020000Z' / 'attempt-1', {'model': 'x'}, {})
+            out = Path(tmp) / 'file'
+            out.write_text('not a folder')
+            with redirect_stdout(io.StringIO()) as said:
+                self.assertEqual(calls.after_run('2026-12-03T00:00:00Z', page, page, out, []), [])
+            self.assertIn('responses not updated', said.getvalue())
 
 
 if __name__ == '__main__':

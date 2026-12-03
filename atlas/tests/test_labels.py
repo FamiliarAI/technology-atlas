@@ -179,7 +179,9 @@ class LabelTests(unittest.TestCase):
             )
         )
         self.assertEqual(git.call_count, 3)
-        self.assertEqual(git.call_args_list[0].args[0], ['git', 'add', 'atlas/core'])
+        self.assertEqual(
+            git.call_args_list[0].args[0], ['git', 'add', 'atlas/core', 'atlas/responses']
+        )
 
     def test_main_reports_failure_continues_and_rebuilds_once(self):
         factory, rebuild, git = self.prepare_main()

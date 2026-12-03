@@ -173,7 +173,9 @@ No write/intake endpoints, authentication system, public redistribution, or host
 
 `atlas/responses/` keeps what every model call returned: `pages/<ID>.jsonl` for the page writers and judges (define, results, add, revise, date), `lists/<list>.jsonl` for placing and confirming outside-list entries. One line per call: `run`, `step`, `at`, `call`, `provider`, `model`, `effort`, and the parsed `response`. A call that returned nothing has `response: null` and `failure`, the refusal or error it printed. Prompts are left out: they hold the full text of the sources the judge read. The call folders themselves stay in the ignored `atlas/data/page/` and `atlas/data/prizes/calls/`.
 
-After a run, rebuild with `python3 -m atlas.calls` and commit `atlas/responses/`. It rewrites the files from the call folders on this computer, so run it here, where those folders are.
+This happens on its own. When `atlas.page` or `atlas.prizes` finishes a step, it rewrites the files of the breakthroughs and lists it made calls for. Every `atlas.core.commit` also commits `atlas/responses/` with `atlas/core/`. A run with `--no-commit` leaves the files written but uncommitted. A script that commits a record should add `atlas/responses/pages/<ID>.jsonl` beside `atlas/core/<FIELD>/<ID>.json`, as the page pools' `commit.sh` does.
+
+`python3 -m atlas.calls` rebuilds every file from the call folders. Run it on this computer, where those folders are, after a run made outside these commands, or to check that nothing was missed.
 
 ## Validation
 

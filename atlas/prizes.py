@@ -47,6 +47,7 @@ from pathlib import Path
 
 from ingestion.providers import Models
 
+from . import calls as responses
 from . import core as records
 from . import similar
 from .store import CONFIG
@@ -2096,6 +2097,14 @@ def placement_lines(rows):
 
 
 def main(argv=None):
+    """Run one step, then bring atlas/responses up to date with the calls it made."""
+    try:
+        return run_step(argv)
+    finally:
+        responses.after_run()
+
+
+def run_step(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     steps = parser.add_subparsers(dest='step', required=True)
     fetch = steps.add_parser('fetch', help='read lists from their publishers')
