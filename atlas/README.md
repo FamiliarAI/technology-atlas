@@ -169,6 +169,12 @@ API:
 
 No write/intake endpoints, authentication system, public redistribution, or hosted deployment are included in this first exploration prototype. A dated-progress submission flow and reviewed cross-field matching remain subsequent product work.
 
+### Model responses
+
+`atlas/responses/` keeps what every model call returned: `pages/<ID>.jsonl` for the page writers and judges (define, results, add, revise, date), `lists/<list>.jsonl` for placing and confirming outside-list entries. One line per call: `run`, `step`, `at`, `call`, `provider`, `model`, `effort`, and the parsed `response`. A call that returned nothing has `response: null` and `failure`, the refusal or error it printed. Prompts are left out: they hold the full text of the sources the judge read. The call folders themselves stay in the ignored `atlas/data/page/` and `atlas/data/prizes/calls/`.
+
+After a run, rebuild with `python3 -m atlas.calls` and commit `atlas/responses/`. It rewrites the files from the call folders on this computer, so run it here, where those folders are.
+
 ## Validation
 
 ```bash
