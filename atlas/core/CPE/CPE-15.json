@@ -21,9 +21,324 @@
    "reason": "Placed from DARPA programme: ScAN on 2026-12-02. MLC-11 measures absolute power at frontier-model competence. ScAN targets energy per inference on matched sensor tasks. The title reads “orders of magnitude” as at least a 100-fold energy reduction."
   }
  ],
- "models": {},
+ "models": {
+  "page": "gpt-6.2-sol"
+ },
  "sources": [],
  "provenance": {},
  "field": "CPE",
- "status": "active"
+ "status": "active",
+ "page": {
+  "id": "CPE-15",
+  "title": "Analog sensor neural inference at ≤1% of digital energy",
+  "definition": "A trained neural network makes predictions directly from a sensor’s varying voltage or current using analog computing circuits. Each prediction uses at most 1% of the energy a digital system uses for the same inference.",
+  "goal": {
+   "need": "Battery-powered cameras and microphones can spend much of their energy preparing data for a digital model. In one microcontroller benchmark, preparing each one-second sound sample used 0.917 mJ and running the model used 0.934 mJ. Processing raw signals directly avoids digitizing every sample and can let devices detect events locally for longer between charges. The benefit depends on processing accounting for a substantial share of power use and on predictions staying accurate as temperature and supply voltage vary.",
+   "need_refs": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "figures": {
+    "caption": "Dynamic energy per one-second audio sample on an Arduino Nano 33 BLE",
+    "columns": [
+     "Processing stage",
+     "Energy per sample"
+    ],
+    "rows": [
+     [
+      "Preparing the input features",
+      "0.917 mJ"
+     ],
+     [
+      "Running the neural network",
+      "0.934 mJ"
+     ]
+    ],
+    "note": "Four-class acoustic-scene benchmark with 16,240 test samples. The measurement starts with digital audio and excludes idle power.",
+    "ref": 3
+   },
+   "statements": [
+    {
+     "body": "Defense Advanced Research Projects Agency",
+     "year": "2024",
+     "quote": "at least 100x energy efficiency gains in the hardware alone",
+     "context": "ScAN Phase 1 target relative to state-of-the-art digital hardware.",
+     "ref": 1,
+     "checked": true
+    },
+    {
+     "body": "Semiconductor Research Corporation and Semiconductor Industry Association",
+     "year": "2021",
+     "quote": "in-sensor computing with image sensors feeding densely interconnected deep multilayer perceptron networks.",
+     "context": "The decadal plan identifies this architecture as a candidate for the speed and energy benefits of purely analog computing.",
+     "ref": 7,
+     "checked": true
+    },
+    {
+     "body": "Blumind",
+     "year": "2024",
+     "quote": "Our all-analog approach to AI reduces system power, up to 100x, while allowing for simpler lower cost analog sensor inputs.",
+     "context": "The smart-tire application brief addresses local classification of signals from accelerometers. The cited figure is a system-power claim.",
+     "ref": 8,
+     "checked": true
+    }
+   ]
+  },
+  "completion": {
+   "title": "A neural network uses ≤1% of digital energy per inference from a live analog sensor.",
+   "criterion": "Demonstrate a trained analog neural network operating directly on a live sensor’s electrical output before raw-signal digitization. On the same benchmark inputs and at the same input rate, its task score must equal or exceed that of a measured state-of-the-art digital implementation for the same class of device. The analog path must use at most 1% of the digital path’s mean joules per completed prediction. Measure both paths from the sensor output to the prediction, including conversion, preprocessing, inference, control and postprocessing.",
+   "set_by": "Technology Atlas, using the ScAN hardware energy target and task-level benchmarking conventions",
+   "set_by_kind": "atlas",
+   "threshold_quote": null,
+   "threshold_ref": null,
+   "basis": "ScAN, MLPerf Tiny, NeuroBench and the semiconductor roadmaps give no live-sensor pass test at 1%. ScAN supplies the numerical threshold and uses emulated sensor currents in its formal benchmark. Measuring both paths from the live sensor output to a prediction at the same input rate and task quality tests that threshold across the complete processing path.",
+   "refs": [
+    1,
+    3,
+    5,
+    6,
+    7
+   ],
+   "threshold_checked": null
+  },
+  "case_label": "Modality",
+  "cases": [
+   "Visual sensing",
+   "Acoustic sensing"
+  ],
+  "milestone_structure": "sequence",
+  "milestones": [
+   {
+    "id": "m1",
+    "title": "Analog sensor inference reaches 85% vision or 90% audio benchmark accuracy.",
+    "criterion": "In fabricated hardware, a trained network accepts analog sensor signals or electrical replays at its input and produces predictions on a benchmark’s held-out test set. Its highest-scoring prediction is correct for at least 85% of CIFAR-10 image classification examples or 90% of Speech Commands v2 keyword spotting examples, according to the modality tested.",
+    "set_by": "MLCommons, MLPerf Tiny v1.3 image classification and keyword spotting quality targets applied to an analog-input hardware demonstration",
+    "set_by_kind": "standards_body",
+    "threshold_quote": "An accuracy requirement of 90% is set",
+    "threshold_ref": 5,
+    "refs": [
+     5
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m2",
+    "title": "An analog sensor inference chip design equivalent to 1 million digital parameters is ready to fabricate.",
+    "criterion": "Complete a chip design ready to send to a foundry for an analog inference system that accepts sensor-equivalent analog signals and corresponds to a digital model with at least 1 million parameters. Simulate the design’s power efficiency and its sensitivity to manufacturing, supply-voltage and temperature variations.",
+    "set_by": "DARPA, ScAN solicitation HR001124S0022, Phase 1a. The program specifies an image-sensor benchmark.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "equivalent digital model of 1M parameters",
+    "threshold_ref": 1,
+    "refs": [
+     1,
+     6
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": true
+   },
+   {
+    "id": "m3",
+    "title": "Emulated sensor inference runs below 1 W with >200× power efficiency and ≥90% of digital accuracy.",
+    "criterion": "A fabricated analog network equivalent to at least 1 million digital parameters accepts emulated raw analog inputs. It demonstrates >200× power-efficiency gain over state-of-the-art digital hardware, <1 W total system power, ≥90% of digital inference accuracy, <16 ms latency and <5% accuracy degradation under the program’s variation test. Include peripheral circuits and pre- and postprocessing in system power and exclude the emulator. The published vision benchmark uses about 3,000 inputs from 32 × 32 color images in CIFAR-10 and CIFAR-100, or equivalent data, with 10 and 100 outputs.",
+    "set_by": "DARPA, ScAN solicitation HR001124S0022 as amended July 22, 2024, Phase 1b and Tables 1–2. The published workload is vision. Table 2 supplies the strict sensitivity inequality.",
+    "set_by_kind": "government_programme",
+    "threshold_quote": "the targeted power-efficiency gain (> 200x)",
+    "threshold_ref": 6,
+    "refs": [
+     1,
+     6
+    ],
+    "status": "active",
+    "replaced_by": [],
+    "threshold_checked": null
+   }
+  ],
+  "measures": [],
+  "not_found": [
+   "ScAN, MLPerf Tiny, NeuroBench and semiconductor roadmaps supplied no published pass test combining a live analog sensor with the 1% energy threshold.",
+   "Searches for direct-sensor hardware benchmarks found no published comparison meeting the complete test.",
+   "Searches of semiconductor roadmaps and professional society publications found no body that rejected this goal as infeasible or unworthwhile.",
+   "Searches for public ScAN results found no Phase 1b hardware report with measurements against all of the program’s targets."
+  ],
+  "references": [
+   {
+    "id": 1,
+    "kind": "report",
+    "url": "https://mmeconsortium.org/wp-content/uploads/2024/06/DARPA_SCAN.pdf",
+    "doi": null,
+    "title": "Broad Agency Announcement Scalable Analog Neural-networks (ScAN)",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "Microsystems Technology Office",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 2,
+    "kind": "web",
+    "url": "https://www.darpa.mil/research/programs/scan",
+    "doi": null,
+    "title": "ScAN",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "DARPA",
+    "year": "n.d.",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 3,
+    "kind": "journal",
+    "url": "https://physiologie.unibe.ch/PublicationPDF/Yik2025NeuroBench.pdf#page=23",
+    "doi": "10.1038/s41467-025-56739-4",
+    "title": "The neurobench framework for benchmarking neuromorphic computing algorithms and systems",
+    "authors": "Yik J, Van den Berghe K, den Blanken D, Bouhadjar Y, Fabre M, Hueber P, et al.",
+    "container": "Nat Commun",
+    "year": "2025",
+    "volume": "16",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 4,
+    "kind": "journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9617885/",
+    "doi": "10.1038/s41598-022-23100-4",
+    "title": "In-sensor neural network for high energy efficiency analog-to-information conversion",
+    "authors": "Sadasivuni S, Bhanushali SP, Banerjee I, Sanyal A",
+    "container": "Sci Rep",
+    "year": "2022",
+    "volume": "12",
+    "issue": "1",
+    "pages": null,
+    "citation_source": "crossref"
+   },
+   {
+    "id": 5,
+    "kind": "web",
+    "url": "https://mlcommons.org/2025/09/mlperf-tiny-v1-3-tech/",
+    "doi": null,
+    "title": "A New TinyML Streaming Benchmark for MLPerf Tiny v1.3",
+    "authors": "MLCommons",
+    "container": "MLCommons",
+    "year": "2025",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 6,
+    "kind": "report",
+    "url": "https://govtribe.com/file/government-file/hr001124s0022-hr001124s0022-amendment-01-dot-pdf",
+    "doi": null,
+    "title": "Broad Agency Announcement Scalable Analog Neural-networks (ScAN), as amended on July 22, 2024",
+    "authors": "Defense Advanced Research Projects Agency",
+    "container": "Microsystems Technology Office",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 7,
+    "kind": "report",
+    "url": "https://www.src.org/about/decadal-plan/decadal-plan-full-report.pdf#page=32",
+    "doi": null,
+    "title": "Decadal Plan for Semiconductors",
+    "authors": "Semiconductor Research Corporation; Semiconductor Industry Association",
+    "container": "Semiconductor Research Corporation",
+    "year": "2021",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   },
+   {
+    "id": 8,
+    "kind": "report",
+    "url": "https://blumind.ai/files/Blumind-Application-Brief-for-TPMS.pdf#page=1",
+    "doi": null,
+    "title": "All-analog AI for Smart Tires",
+    "authors": "Blumind",
+    "container": "Blumind",
+    "year": "2024",
+    "volume": null,
+    "issue": null,
+    "pages": null,
+    "citation_source": "model"
+   }
+  ],
+  "milestone_order": [
+   "m1",
+   "m2",
+   "m3"
+  ],
+  "results": [],
+  "judged": [
+   {
+    "url": "https://www.nature.com/articles/s41586-023-06558-8.pdf#page=5",
+    "milestone": "completion",
+    "hash": "a01474285286",
+    "date": "2026-12-03",
+    "by": "gpt-6.2-sol"
+   }
+  ],
+  "version": 1,
+  "accessed": "2026-12-03",
+  "log": [
+   {
+    "date": "2026-12-03",
+    "actor": "gpt-6.2-sol",
+    "action": "Wrote the base definition from web research (1 attempt(s))."
+   },
+   {
+    "date": "2026-12-03",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 2 from Crossref, 0 from PubMed, 0 from arXiv, 6 as the model gave them."
+   },
+   {
+    "date": "2026-12-03",
+    "actor": "atlas.page",
+    "action": "Checked goal statements and threshold quotations against saved copies: 5 found, 0 not found, 1 with no readable copy."
+   },
+   {
+    "date": "2026-12-03",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 0 sources the entry already uses against the milestones they had not been judged against, without search."
+   },
+   {
+    "date": "2026-12-03",
+    "actor": "gpt-6.2-sol",
+    "action": "Searched for results on the open cells: 2 candidates returned, 0 dropped as sources already used, 2 to judge."
+   },
+   {
+    "date": "2026-12-03",
+    "actor": "gpt-6.2-sol",
+    "action": "Judged 1 of 2 new candidates, without search. Skipped: 1 no readable saved copy. Dropped rows: 1 partial on completion. Replaced 0 earlier rows. Added 0 results: 0 from sources already used, 0 from newly found sources."
+   },
+   {
+    "date": "2026-12-03",
+    "actor": "atlas.page",
+    "action": "Filled citations from registries: 0 from Crossref, 0 from PubMed, 0 from arXiv, 0 as the model gave them."
+   },
+   {
+    "date": "2026-12-03",
+    "actor": "atlas.page",
+    "action": "Checked result quotations against saved copies: 0 found, 0 not found, 0 with no readable copy."
+   }
+  ],
+  "results_run": "2026-12-03"
+ }
 }
